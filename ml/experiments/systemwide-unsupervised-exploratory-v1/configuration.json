@@ -1,0 +1,42 @@
+{
+  "experiment": "systemwide-unsupervised-exploratory-v1",
+  "seed": 42,
+  "features": [
+    "quiz_avg",
+    "quiz_attempt_count",
+    "task_avg",
+    "submission_rate",
+    "late_submission_count",
+    "materials_accessed",
+    "material_session_count",
+    "reading_total_seconds",
+    "reading_avg_seconds",
+    "activity_count"
+  ],
+  "k_values": [
+    2,
+    3,
+    4
+  ],
+  "imputation": "median fitted on all 455 exploratory rows; no missingness indicators in X",
+  "scaling": "StandardScaler fitted on those same rows",
+  "kmeans": {
+    "init": "k-means++",
+    "n_init": 20,
+    "max_iter": 300,
+    "tol": 0.0001,
+    "algorithm": "lloyd",
+    "random_state": 42
+  },
+  "pca": {
+    "n_components": 2,
+    "svd_solver": "full",
+    "whiten": false
+  },
+  "fit_space": "ten imputed/standardized predictors; PCA is visualization only",
+  "thread_limit": 1,
+  "row_weighting": "one per student-class row; no dropping or deduplication",
+  "cluster_labels": "sklearn cluster integer + 1; arbitrary, not ordinal or academic-risk labels",
+  "primary_k": null,
+  "selection": "show all three; no automatic preferred k or supervised interpretation"
+}

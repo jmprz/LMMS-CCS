@@ -1,0 +1,183 @@
+{
+  "status": "passed_with_documented_source_and_provenance_limits",
+  "student_class_rows": 455,
+  "unique_students": 446,
+  "classes": 8,
+  "unique_student_class_pairs": 455,
+  "duplicate_pairs": 0,
+  "students_with_multiple_classes": 4,
+  "predictor_columns": [
+    "quiz_avg",
+    "quiz_attempt_count",
+    "task_avg",
+    "submission_rate",
+    "late_submission_count",
+    "materials_accessed",
+    "material_session_count",
+    "reading_total_seconds",
+    "reading_avg_seconds",
+    "activity_count"
+  ],
+  "predictor_count": 10,
+  "availability_flag_counts": {
+    "missing": 913,
+    "numeric_zero": 1578,
+    "numeric_nonzero": 1905,
+    "unavailable_source_exclusion": 154
+  },
+  "legitimate_zeros_preserved": 1578,
+  "nulls_or_withheld_values_replaced_with_zero": false,
+  "source_exclusion_rows": 77,
+  "source_exclusion_cells": 154,
+  "source_exclusion_policy": {
+    "policy": "No posttest outcome columns; when the unchanged current quiz aggregate includes an eligible mapped posttest, both quiz features are withheld, not recalculated with a different formula. Availability flags are descriptive metadata, never model inputs.",
+    "affected_student_class_rows": 77,
+    "withheld_predictors": [
+      "quiz_avg",
+      "quiz_attempt_count"
+    ],
+    "flag": "unavailable_source_exclusion"
+  },
+  "summary_rows_validated": 90,
+  "summary_numeric_comparisons": 900,
+  "dictionary_original_definitions_match": true,
+  "identifiers_exported": "Report-local student/class/row IDs only; no source identity/group crosswalk",
+  "program_categories": [
+    "BSCS",
+    "BSIT"
+  ],
+  "forbidden_columns_absent": [
+    "first_name",
+    "last_name",
+    "name",
+    "email",
+    "school_id",
+    "user_id",
+    "student_group_key",
+    "lab_session_id",
+    "class_code",
+    "subject_name",
+    "violation_count",
+    "current_academic_grade",
+    "academic_risk_status",
+    "final_outcome",
+    "outcome_score",
+    "outcome_percentage",
+    "experiment_group"
+  ],
+  "reporting_cutoff_at": "2026-11-06 12:27:36",
+  "timezone": "Asia/Manila",
+  "feature_version": "v5",
+  "all_rows_same_cutoff_and_version": true,
+  "labels_exported": false,
+  "training_or_inference_run": false,
+  "synthetic_rows_added": 0,
+  "known_fixture_or_unverified_roster_pairs": 0,
+  "universal_non_quiz_event_origin_proof_available": false,
+  "database_writes": "No DML/DDL; enforced READ ONLY snapshot; zero non-SELECT builder statements; rollback performed",
+  "coverage": [
+    {
+      "predictor": "quiz_avg",
+      "available_numeric_count": "185",
+      "missing_count": "270",
+      "zero_count": "2",
+      "missing_from_source_count": "193",
+      "withheld_source_exclusion_count": "77",
+      "completeness_percent": "40.66"
+    },
+    {
+      "predictor": "quiz_attempt_count",
+      "available_numeric_count": "378",
+      "missing_count": "77",
+      "zero_count": "193",
+      "missing_from_source_count": "0",
+      "withheld_source_exclusion_count": "77",
+      "completeness_percent": "83.08"
+    },
+    {
+      "predictor": "task_avg",
+      "available_numeric_count": "240",
+      "missing_count": "215",
+      "zero_count": "28",
+      "missing_from_source_count": "215",
+      "withheld_source_exclusion_count": "0",
+      "completeness_percent": "52.75"
+    },
+    {
+      "predictor": "submission_rate",
+      "available_numeric_count": "285",
+      "missing_count": "170",
+      "zero_count": "45",
+      "missing_from_source_count": "170",
+      "withheld_source_exclusion_count": "0",
+      "completeness_percent": "62.64"
+    },
+    {
+      "predictor": "late_submission_count",
+      "available_numeric_count": "455",
+      "missing_count": "0",
+      "zero_count": "313",
+      "missing_from_source_count": "0",
+      "withheld_source_exclusion_count": "0",
+      "completeness_percent": "100"
+    },
+    {
+      "predictor": "materials_accessed",
+      "available_numeric_count": "455",
+      "missing_count": "0",
+      "zero_count": "284",
+      "missing_from_source_count": "0",
+      "withheld_source_exclusion_count": "0",
+      "completeness_percent": "100"
+    },
+    {
+      "predictor": "material_session_count",
+      "available_numeric_count": "455",
+      "missing_count": "0",
+      "zero_count": "284",
+      "missing_from_source_count": "0",
+      "withheld_source_exclusion_count": "0",
+      "completeness_percent": "100"
+    },
+    {
+      "predictor": "reading_total_seconds",
+      "available_numeric_count": "455",
+      "missing_count": "0",
+      "zero_count": "335",
+      "missing_from_source_count": "0",
+      "withheld_source_exclusion_count": "0",
+      "completeness_percent": "100"
+    },
+    {
+      "predictor": "reading_avg_seconds",
+      "available_numeric_count": "120",
+      "missing_count": "335",
+      "zero_count": "0",
+      "missing_from_source_count": "335",
+      "withheld_source_exclusion_count": "0",
+      "completeness_percent": "26.37"
+    },
+    {
+      "predictor": "activity_count",
+      "available_numeric_count": "455",
+      "missing_count": "0",
+      "zero_count": "94",
+      "missing_from_source_count": "0",
+      "withheld_source_exclusion_count": "0",
+      "completeness_percent": "100"
+    }
+  ],
+  "descriptive_only": true,
+  "limitations": [
+    "All selected students matched local institutional/registration roster IDs; zero known fixture-registry matches and zero reviewed test-account patterns.",
+    "The schema has no explicit synthetic-origin flag for users or most event types. Roster matching cannot certify the origin of every historical event. No synthetic students or observations were generated or imported for this report.",
+    "Quiz is_simulated exclusion is the unchanged builder rule. Other legacy engagement rows have no equivalent universal origin/verification proof.",
+    "Two quiz fields withheld for 77 source-overlap rows, not recomputed under a different formula.",
+    "Current data/posttest restrictions differ from historical early-prediction OOP features.",
+    "Numeric legacy reading coverage is not verified active engagement.",
+    "Operational enrollment is not research-consent eligibility."
+  ],
+  "reported_feature_cells_checked_against_sanitized_builder_projection": 4550,
+  "existing_protected_files_checked": 657,
+  "existing_protected_files_changed": []
+}

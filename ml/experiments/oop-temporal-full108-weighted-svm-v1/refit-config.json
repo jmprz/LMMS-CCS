@@ -1,0 +1,15 @@
+{
+  "experiment": "oop-temporal-full108-weighted-svm-v1",
+  "dataset": "storage/app/risk-datasets/oop-temporal-labeled-v1.csv",
+  "schema": "storage/app/risk-datasets/oop-temporal-labeled-v1.schema.json",
+  "provenance": "storage/app/risk-datasets/oop-temporal-labeled-v1.provenance.json",
+  "output": "ml/experiments/oop-temporal-full108-weighted-svm-v1/outputs/refit-v1",
+  "algorithm": "svm",
+  "strategy": "class_weight",
+  "C": 1.0,
+  "gamma": "scale",
+  "seed": 42,
+  "fit_rows": 108,
+  "independent_holdout": false,
+  "deployment": false
+}

@@ -1,0 +1,211 @@
+{
+  "topic_mode": "question-level",
+  "seed": 42,
+  "students_per_group": {
+    "experimental": 58,
+    "control": 51
+  },
+  "recommendation_threshold": 70,
+  "topic_threshold": 70,
+  "topic_ranges": {
+    "1-10": "Docker Fundamentals",
+    "11-20": "Docker Images and Containers",
+    "21-30": "Docker Commands",
+    "31-40": "Docker Storage and Networking",
+    "41-50": "Dockerfile and Docker Compose"
+  },
+  "resources": [
+    {
+      "title": "Docker Fundamentals simulation reference",
+      "topic": "Docker Fundamentals",
+      "url": "https://docs.docker.com/",
+      "approved_for_simulation": true
+    },
+    {
+      "title": "Docker Images and Containers simulation reference",
+      "topic": "Docker Images and Containers",
+      "url": "https://docs.docker.com/",
+      "approved_for_simulation": true
+    },
+    {
+      "title": "Docker Commands simulation reference",
+      "topic": "Docker Commands",
+      "url": "https://docs.docker.com/",
+      "approved_for_simulation": true
+    },
+    {
+      "title": "Docker Storage and Networking simulation reference",
+      "topic": "Docker Storage and Networking",
+      "url": "https://docs.docker.com/",
+      "approved_for_simulation": true
+    },
+    {
+      "title": "Dockerfile and Compose simulation reference",
+      "topic": "Dockerfile and Docker Compose",
+      "url": "https://docs.docker.com/compose/",
+      "approved_for_simulation": true
+    }
+  ],
+  "year_level": 4,
+  "profiles": [
+    {
+      "pre": [
+        2,
+        7,
+        7,
+        7,
+        7
+      ],
+      "post": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "engagement": "full"
+    },
+    {
+      "pre": [
+        7,
+        2,
+        7,
+        7,
+        7
+      ],
+      "post": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "engagement": "none"
+    },
+    {
+      "pre": [
+        6,
+        7,
+        7,
+        7,
+        7
+      ],
+      "post": [
+        6,
+        7,
+        7,
+        7,
+        7
+      ],
+      "engagement": "partial"
+    },
+    {
+      "pre": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "post": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "engagement": "none"
+    },
+    {
+      "pre": [
+        8,
+        7,
+        7,
+        7,
+        7
+      ],
+      "post": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "engagement": "none"
+    },
+    {
+      "pre": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "post": [
+        9,
+        9,
+        9,
+        9,
+        9
+      ],
+      "engagement": "full"
+    },
+    {
+      "pre": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "post": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "unanswered": 10,
+      "engagement": "partial"
+    },
+    {
+      "pre": null,
+      "post": [
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "engagement": "none"
+    },
+    {
+      "pre": [
+        7,
+        7,
+        7,
+        7,
+        2
+      ],
+      "post": null,
+      "engagement": "full"
+    },
+    {
+      "pre": [
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "post": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "engagement": "none"
+    }
+  ]
+}

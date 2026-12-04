@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "base_seed": 42,
+  "common_random_numbers_across_scenarios": true,
+  "generation_repeated_per_scenario": 2,
+  "all_generated_rows_and_provenance_exactly_equal": true,
+  "no_model_fitting": true
+}

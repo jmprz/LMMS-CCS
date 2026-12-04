@@ -1,0 +1,566 @@
+{
+  "report_context": "Synthetic augmentation experiment — 86 genuine OOP development students; NOT 455 system-wide supervised training.",
+  "original_column_structure": "ml/reports/oop-temporal-10fold-adviser-v1/",
+  "metric_column_mapping": {
+    "Accuracy": "accuracy",
+    "Precision": "precision",
+    "Recall": "recall_sensitivity",
+    "Specificity": "specificity",
+    "F1-score": "f1",
+    "Balanced accuracy": "balanced_accuracy",
+    "ROC-AUC": "roc_auc"
+  },
+  "per_file": [
+    {
+      "output": "10fold_Logistic_Regression_none_(C=1_solver=lbfgs_max_iter=2000).csv",
+      "results_json_key": "logistic_regression__none",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 2000,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fold_metrics": "results.json/logistic_regression__none/cv/<fold>/metrics",
+      "summary_metrics": "results.json/logistic_regression__none/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_Logistic_Regression_modest_SMOTE_style_(C=1_solver=lbfgs_max_iter=2000).csv",
+      "results_json_key": "logistic_regression__modest",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 2000,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fold_metrics": "results.json/logistic_regression__modest/cv/<fold>/metrics",
+      "summary_metrics": "results.json/logistic_regression__modest/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_Logistic_Regression_larger_SMOTE_style_(C=1_solver=lbfgs_max_iter=2000).csv",
+      "results_json_key": "logistic_regression__larger",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 2000,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fold_metrics": "results.json/logistic_regression__larger/cv/<fold>/metrics",
+      "summary_metrics": "results.json/logistic_regression__larger/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_Decision_Tree_none_(criterion=gini_max_depth=None).csv",
+      "results_json_key": "decision_tree__none",
+      "hyperparameters": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "fold_metrics": "results.json/decision_tree__none/cv/<fold>/metrics",
+      "summary_metrics": "results.json/decision_tree__none/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_Decision_Tree_modest_SMOTE_style_(criterion=gini_max_depth=None).csv",
+      "results_json_key": "decision_tree__modest",
+      "hyperparameters": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "fold_metrics": "results.json/decision_tree__modest/cv/<fold>/metrics",
+      "summary_metrics": "results.json/decision_tree__modest/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_Decision_Tree_larger_SMOTE_style_(criterion=gini_max_depth=None).csv",
+      "results_json_key": "decision_tree__larger",
+      "hyperparameters": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "fold_metrics": "results.json/decision_tree__larger/cv/<fold>/metrics",
+      "summary_metrics": "results.json/decision_tree__larger/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_Random_Forest_none_(n=200_max_depth=None).csv",
+      "results_json_key": "random_forest__none",
+      "hyperparameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fold_metrics": "results.json/random_forest__none/cv/<fold>/metrics",
+      "summary_metrics": "results.json/random_forest__none/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_Random_Forest_modest_SMOTE_style_(n=200_max_depth=None).csv",
+      "results_json_key": "random_forest__modest",
+      "hyperparameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fold_metrics": "results.json/random_forest__modest/cv/<fold>/metrics",
+      "summary_metrics": "results.json/random_forest__modest/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_Random_Forest_larger_SMOTE_style_(n=200_max_depth=None).csv",
+      "results_json_key": "random_forest__larger",
+      "hyperparameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fold_metrics": "results.json/random_forest__larger/cv/<fold>/metrics",
+      "summary_metrics": "results.json/random_forest__larger/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_Gradient_Boosting_none_(n=100_learning_rate=0.1_max_depth=3).csv",
+      "results_json_key": "gradient_boosting__none",
+      "hyperparameters": {
+        "ccp_alpha": 0.0,
+        "criterion": "friedman_mse",
+        "init": null,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_depth": 3,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 100,
+        "n_iter_no_change": null,
+        "random_state": 42,
+        "subsample": 1.0,
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fold_metrics": "results.json/gradient_boosting__none/cv/<fold>/metrics",
+      "summary_metrics": "results.json/gradient_boosting__none/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_Gradient_Boosting_modest_SMOTE_style_(n=100_learning_rate=0.1_max_depth=3).csv",
+      "results_json_key": "gradient_boosting__modest",
+      "hyperparameters": {
+        "ccp_alpha": 0.0,
+        "criterion": "friedman_mse",
+        "init": null,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_depth": 3,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 100,
+        "n_iter_no_change": null,
+        "random_state": 42,
+        "subsample": 1.0,
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fold_metrics": "results.json/gradient_boosting__modest/cv/<fold>/metrics",
+      "summary_metrics": "results.json/gradient_boosting__modest/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_Gradient_Boosting_larger_SMOTE_style_(n=100_learning_rate=0.1_max_depth=3).csv",
+      "results_json_key": "gradient_boosting__larger",
+      "hyperparameters": {
+        "ccp_alpha": 0.0,
+        "criterion": "friedman_mse",
+        "init": null,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_depth": 3,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 100,
+        "n_iter_no_change": null,
+        "random_state": 42,
+        "subsample": 1.0,
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "fold_metrics": "results.json/gradient_boosting__larger/cv/<fold>/metrics",
+      "summary_metrics": "results.json/gradient_boosting__larger/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_SVM_none_(kernel=rbf_C=1_gamma=scale).csv",
+      "results_json_key": "svm__none",
+      "hyperparameters": {
+        "C": 1.0,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": null,
+        "coef0": 0.0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "rbf",
+        "max_iter": -1,
+        "probability": false,
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+      },
+      "fold_metrics": "results.json/svm__none/cv/<fold>/metrics",
+      "summary_metrics": "results.json/svm__none/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_SVM_modest_SMOTE_style_(kernel=rbf_C=1_gamma=scale).csv",
+      "results_json_key": "svm__modest",
+      "hyperparameters": {
+        "C": 1.0,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": null,
+        "coef0": 0.0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "rbf",
+        "max_iter": -1,
+        "probability": false,
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+      },
+      "fold_metrics": "results.json/svm__modest/cv/<fold>/metrics",
+      "summary_metrics": "results.json/svm__modest/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_SVM_larger_SMOTE_style_(kernel=rbf_C=1_gamma=scale).csv",
+      "results_json_key": "svm__larger",
+      "hyperparameters": {
+        "C": 1.0,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": null,
+        "coef0": 0.0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "rbf",
+        "max_iter": -1,
+        "probability": false,
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+      },
+      "fold_metrics": "results.json/svm__larger/cv/<fold>/metrics",
+      "summary_metrics": "results.json/svm__larger/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_KNN_none_(k=5_weights=uniform_p=2).csv",
+      "results_json_key": "knn__none",
+      "hyperparameters": {
+        "algorithm": "auto",
+        "leaf_size": 30,
+        "metric": "minkowski",
+        "metric_params": null,
+        "n_jobs": null,
+        "n_neighbors": 5,
+        "p": 2,
+        "weights": "uniform"
+      },
+      "fold_metrics": "results.json/knn__none/cv/<fold>/metrics",
+      "summary_metrics": "results.json/knn__none/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_KNN_modest_SMOTE_style_(k=5_weights=uniform_p=2).csv",
+      "results_json_key": "knn__modest",
+      "hyperparameters": {
+        "algorithm": "auto",
+        "leaf_size": 30,
+        "metric": "minkowski",
+        "metric_params": null,
+        "n_jobs": null,
+        "n_neighbors": 5,
+        "p": 2,
+        "weights": "uniform"
+      },
+      "fold_metrics": "results.json/knn__modest/cv/<fold>/metrics",
+      "summary_metrics": "results.json/knn__modest/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    },
+    {
+      "output": "10fold_KNN_larger_SMOTE_style_(k=5_weights=uniform_p=2).csv",
+      "results_json_key": "knn__larger",
+      "hyperparameters": {
+        "algorithm": "auto",
+        "leaf_size": 30,
+        "metric": "minkowski",
+        "metric_params": null,
+        "n_jobs": null,
+        "n_neighbors": 5,
+        "p": 2,
+        "weights": "uniform"
+      },
+      "fold_metrics": "results.json/knn__larger/cv/<fold>/metrics",
+      "summary_metrics": "results.json/knn__larger/cv_mean_metrics and cv_std_metrics",
+      "counts": "sample-size-and-balance.csv joined on arm + fold",
+      "independent_checks": [
+        "fold-results.csv",
+        "cv-summary.csv",
+        "historical baseline controls"
+      ]
+    }
+  ],
+  "input_sha256": {
+    "ml/experiments/oop-synthetic-augmentation-10fold-exploratory-v1/comparison-with-original-baseline.csv": "416dec581ff3f69a1dfebd5b1fc85d8e61834fcd7bdaa04b6c143ad50b5dc267",
+    "ml/experiments/oop-synthetic-augmentation-10fold-exploratory-v1/configuration.json": "e6bb96d7d3b0c1b1718cdc331c7adbda341d17637508cd14f348d99d2fef0c31",
+    "ml/experiments/oop-synthetic-augmentation-10fold-exploratory-v1/cv-summary.csv": "3ef716f641264a240f0964524f3bddb7ff22194690c5d53eacf41f4baafec9e3",
+    "ml/experiments/oop-synthetic-augmentation-10fold-exploratory-v1/fold-results.csv": "5a1e115b120d60832a999c687f5fc3af7e1fa2341e4d1ac2ae20d584ef73af6b",
+    "ml/experiments/oop-synthetic-augmentation-10fold-exploratory-v1/integrity.json": "da2afbac8df47fc969ae29aac2b05277b020ea69b237fcd7bbef6f90b3b55cd0",
+    "ml/experiments/oop-synthetic-augmentation-10fold-exploratory-v1/integrity.sha256": "5034aa1f4ad4b315c32d8c44d696e0664b03d966e7e0e5c2e14555b6afaf7e4f",
+    "ml/experiments/oop-synthetic-augmentation-10fold-exploratory-v1/manifest.json": "4e6502834416da688c7fcc26168376724dd5cc8eacb0482f2430f26ff531c77d",
+    "ml/experiments/oop-synthetic-augmentation-10fold-exploratory-v1/results.json": "d570155957b979ba854168f89019d6e4b11070233ab3771b1c2f2ca42389b2c3",
+    "ml/experiments/oop-synthetic-augmentation-10fold-exploratory-v1/sample-size-and-balance.csv": "b2b899a01f8dbbc9da3fb7692248470a9ef30114652ee2d899f70c7532a3fd61",
+    "ml/experiments/oop-synthetic-augmentation-10fold-exploratory-v1/split-indices.json": "fd95e574a2531bafd286fc690c775274807d9ee75ef7526e5f1941402ec1e8f6",
+    "ml/results/oop-temporal-10fold-v1/baseline/decision_tree.metrics.json": "6936b59281a5fb4a58ccc7231001762a879b85da2374c85ab8dde418bce263f4",
+    "ml/results/oop-temporal-10fold-v1/baseline/gradient_boosting.metrics.json": "2ae9ed6ab3147b356a06c4073c910e67263e715b87234ac3bbe6684a0427af47",
+    "ml/results/oop-temporal-10fold-v1/baseline/knn.metrics.json": "5580302e6e0fa2687065473a37169105d3c5c64edffec06f5a50a3410ade65b2",
+    "ml/results/oop-temporal-10fold-v1/baseline/logistic_regression.metrics.json": "0224781a49c3d7628900188a1eb7dd556a6069ecec7866eafc1d598cce54ba64",
+    "ml/results/oop-temporal-10fold-v1/baseline/random_forest.metrics.json": "ac01ca6daf43565b208934037af7434be0dfcff62942558ab3d2185f4e7c1d5f",
+    "ml/results/oop-temporal-10fold-v1/baseline/svm.metrics.json": "9cbe8b62793f35ec4a0be9ae7c773f18d9864b02397988adb3df5f806d00c190",
+    "ml/results/oop-temporal-baseline-v1/decision_tree.metrics.json": "e9affab06024808020eda8b1af08db6cd59ea21b733144094b1297ff25fb67e1",
+    "ml/results/oop-temporal-baseline-v1/gradient_boosting.metrics.json": "34720030133ccd95d8a3628ab514a1a0690eaf95f897057fc6270c865930768e",
+    "ml/results/oop-temporal-baseline-v1/knn.metrics.json": "e7e6235873ae7cb63bf122cb1fee2e2d04514a2d72d57a5c4dd6f0e46d257b5c",
+    "ml/results/oop-temporal-baseline-v1/logistic_regression.metrics.json": "b455baf0debfe1511dd81dc6c07581d9329fa9d904b5253ade2169d60f3cc9a1",
+    "ml/results/oop-temporal-baseline-v1/random_forest.metrics.json": "fa5bca7d865aa6fcc2ca89085f68af0f2aefcb4f3bb03253580a2fabe0c203a1",
+    "ml/results/oop-temporal-baseline-v1/svm.metrics.json": "939c5ed3a54e2e49f7fff3dad4ca50f4c55cba2a82fb25a7add6521a1b9e1514"
+  },
+  "combined": "180 fold rows only; no summary rows",
+  "comparison_summary": "18 algorithm/arm rows, recorded mean and population SD",
+  "historical_comparison": "126 algorithm/arm/metric rows; original five-fold and ten-fold no-augmentation baselines; ten-fold differences copied from saved comparison CSV",
+  "null_policy": "empty CSV cell means saved null/not applicable; zero preserved",
+  "count_summary_policy": "summary counts blank because no recorded count mean/SD is supplied"
+}

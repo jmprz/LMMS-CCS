@@ -1,0 +1,25 @@
+{
+  "algorithm": "SHA-256",
+  "artifact_sha256": {
+    "ml/results/oop-temporal-10fold-v1/baseline/logistic_regression.metrics.json": "0224781a49c3d7628900188a1eb7dd556a6069ecec7866eafc1d598cce54ba64",
+    "ml/results/oop-temporal-10fold-v1/baseline/decision_tree.metrics.json": "6936b59281a5fb4a58ccc7231001762a879b85da2374c85ab8dde418bce263f4",
+    "ml/results/oop-temporal-10fold-v1/baseline/random_forest.metrics.json": "ac01ca6daf43565b208934037af7434be0dfcff62942558ab3d2185f4e7c1d5f",
+    "ml/results/oop-temporal-10fold-v1/baseline/gradient_boosting.metrics.json": "2ae9ed6ab3147b356a06c4073c910e67263e715b87234ac3bbe6684a0427af47",
+    "ml/results/oop-temporal-10fold-v1/baseline/svm.metrics.json": "9cbe8b62793f35ec4a0be9ae7c773f18d9864b02397988adb3df5f806d00c190",
+    "ml/results/oop-temporal-10fold-v1/baseline/knn.metrics.json": "5580302e6e0fa2687065473a37169105d3c5c64edffec06f5a50a3410ade65b2",
+    "storage/app/risk-datasets/oop-temporal-labeled-v1.csv": "2968cb244e7ab89b38f35a1b54719d5f32cccec90373e254da8b0f397c549a92",
+    "storage/app/risk-datasets/oop-temporal-labeled-v1.schema.json": "87e402c03bb4a24934f5089ffd23c24d42375384766101283991d3d58892a95c",
+    "storage/app/risk-datasets/oop-temporal-labeled-v1.provenance.json": "0756487966cabce556dfd0980cc769198eb5f87fa055e20dff3130e960c1986b",
+    "storage/app/risk-datasets/oop-temporal-labeled-v1.evidence.json": "3a00b74e0b8188a1d380835224b530fc9e0a07e1da6e8102833028be7998a9ff",
+    "ml/tools/export_oop_temporal.php": "425ce8c0d647e94061383967337cdd74a8ea1c1ef40622c10cc049c798c4a76b",
+    "app/Services/ResearchOutcomePolicyService.php": "32385ee6a93407f0d46eb7bd1b46de46613b8e78287c6d2ce4e93c3abd20d0f7",
+    "docs/prospective-supervised-collection-spec.md": "c8d9e471a7b27f9319bf6c429e1471e3a00da8f6898858dbb8a2eccd25f9c5fa",
+    "docs/research-freeze-v5.md": "53708c295329ba90440007e784a34b33bc223432bc2009118683b6b9827ab34f",
+    "config/research_outcomes.php": "939e00e7d1abe1f7fe88ee35618adce20bdb792b05df988a258dc230e1e98d98",
+    "ml/results/oop-temporal-10fold-v1/integrity.json": "01d8c1e0d0b47dde31ff399ee49c762da63bac02537a33367401b734119aa553",
+    "ml/results/oop-temporal-10fold-v1/selection-policy.json": "fceaa9795981e6e29a7a569227663c85c8a5e591e3c941c45553f7abca2e2635"
+  },
+  "historical_tenfold_inventory_entries_verified": 135,
+  "reference_metrics": "Copied saved JSON fields only; no recomputation or model calls",
+  "database_audit": "Aggregate counts recorded from gated local read-only queries; no student identities exported"
+}

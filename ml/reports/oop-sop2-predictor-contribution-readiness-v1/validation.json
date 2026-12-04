@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "historical_tenfold_inventory_verified": 135,
+  "dataset_sha256_verified": "2968cb244e7ab89b38f35a1b54719d5f32cccec90373e254da8b0f397c549a92",
+  "feature_missingness_rechecked": true,
+  "source_hashes_unchanged": true,
+  "three_shortlist_models_are_rbf_and_fit_on_86": true,
+  "ranking_or_importance_values_generated": false,
+  "new_model_fits": 0,
+  "new_predictions": 0,
+  "database_access": false,
+  "discrepancies": []
+}

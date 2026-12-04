@@ -1,0 +1,301 @@
+LMMS-CCS — Run Bounded Training-Only Hyperparameter Tuning for Selected SVM Imbalance Candidates
+
+Context:
+
+The controlled imbalance experiment has completed successfully at:
+
+`ml/results/oop-temporal-imbalance-v1`
+
+It evaluated 22 valid model × strategy combinations while preserving the original 86/22 split and five training-only CV folds.
+
+The most promising candidates were:
+
+1. SVM + SMOTE
+   - Holdout recall: 0.80
+   - Holdout specificity: 0.7059
+   - Holdout F1: 0.571
+   - CV mean F1: approximately 0.632
+   - CV mean balanced accuracy: approximately 0.715
+
+2. SVM + balanced class weights
+   - Holdout recall: 0.80
+   - Holdout specificity: 0.7059
+   - Holdout F1: 0.571
+   - CV mean F1: approximately 0.597
+   - CV mean balanced accuracy: approximately 0.675
+
+SVM + SMOTE improved recall, F1 and balanced accuracy across all five training CV folds.
+
+No final thesis model has been selected.
+
+OBJECTIVE
+
+Perform a small, bounded hyperparameter comparison for ONLY:
+
+- SVM + SMOTE
+- SVM + balanced class weights
+
+Do not tune the other models.
+
+The objective is to identify whether modest SVM parameter adjustments improve training-only cross-validation performance without broad search or holdout-driven optimization.
+
+IMPORTANT EXPERIMENTAL RULE
+
+The 22-row holdout must NOT be used to select hyperparameters.
+
+Use ONLY the existing 86-row training partition and its grouped cross-validation folds for parameter selection.
+
+Do not repeatedly inspect holdout performance during tuning.
+
+Reuse the exact existing split from:
+
+`ml/results/oop-temporal-baseline-v1/split-indices.json`
+
+Expected:
+
+Training:
+- 86 rows
+- 32 at-risk
+- 54 not-at-risk
+
+Holdout:
+- 22 rows
+- 5 at-risk
+- 17 not-at-risk
+
+Zero student overlap must remain true.
+
+DATASET
+
+Use:
+
+`storage/app/risk-datasets/oop-temporal-labeled-v1.csv`
+
+with the existing reviewed schema and provenance.
+
+Use exactly the same 10 baseline predictors:
+
+- quiz_avg
+- quiz_attempt_count
+- task_avg
+- submission_rate
+- late_submission_count
+- materials_accessed
+- material_session_count
+- reading_total_seconds
+- reading_avg_seconds
+- activity_count
+
+Do not change the feature set.
+
+Do not use:
+- activity_duration_seconds
+- attendance_rate
+- identifiers
+- class IDs as X
+- experiment/control assignment
+- outcome/posttest fields
+- risk_reason
+- current academic grade
+- violation count
+- topic JSON
+- synthetic origin indicators
+
+PREPROCESSING
+
+Preserve the approved pipeline:
+
+- median imputation fitted only on training folds
+- scaling fitted only on training folds
+- legitimate zero values remain zero
+- resampling occurs only inside the training fold
+- validation folds are never resampled
+- final holdout is never resampled
+
+SVM + SMOTE must retain SMOTE inside the imbalanced-learn pipeline.
+
+SVM + balanced class weights must not use resampling.
+
+BOUNDED SEARCH
+
+Keep the search deliberately small.
+
+Inspect the existing baseline SVM configuration first and use it as the center/reference point.
+
+Evaluate only a limited set of reasonable SVM configurations.
+
+Suggested dimensions:
+
+- C: small set around the existing/default value
+- kernel: do not perform a broad kernel search; preferably retain the currently approved kernel unless there is a strong documented reason to test one additional standard kernel
+- gamma: small standard set only if applicable
+
+For example, if compatible with the existing implementation, a bounded search such as:
+
+C:
+- 0.5
+- 1.0
+- 2.0
+
+gamma:
+- `scale`
+- `auto`
+
+may be sufficient.
+
+Do NOT blindly use these values if they conflict with the current approved SVM pipeline. Inspect the existing configuration first.
+
+Do not perform:
+- large GridSearchCV sweeps
+- randomized search
+- Bayesian optimization
+- hundreds of combinations
+- seed search
+- threshold tuning
+- feature selection
+- synthetic FPROG augmentation
+
+CROSS-VALIDATION
+
+Reuse the existing five-fold StratifiedGroupKFold setup on the 86 training rows.
+
+All imputation, scaling, class weighting and SMOTE operations must be contained inside each training fold.
+
+Group leakage must remain zero.
+
+SELECTION CRITERIA
+
+Do not select by accuracy.
+
+Primary training-CV criteria:
+
+1. at-risk recall
+2. at-risk F1
+3. balanced accuracy
+4. ROC-AUC
+5. specificity
+6. CV variability/stability
+
+Prefer configurations that improve minority detection without collapsing specificity.
+
+Avoid selecting a configuration just because of one unusually strong fold.
+
+If two configurations are practically similar, prefer the simpler/less intervention-heavy configuration.
+
+HOLDOUT HANDLING
+
+After one preferred configuration per strategy has been selected using training-only CV:
+
+- fit it on the existing 86-row training partition
+- evaluate once on the untouched 22-row holdout
+- report the results
+
+Do not use holdout results to loop back and retune.
+
+OUTPUT
+
+Create a new result directory, for example:
+
+`ml/results/oop-temporal-svm-tuning-v1`
+
+Do not overwrite prior results.
+
+Produce:
+
+- `cv-search-results.csv`
+- `cv-search-results.json`
+- `selected-configurations.json`
+- `comparison.csv`
+- `comparison.json`
+- `confusion-matrices.json`
+- `manifest.json`
+- `split-indices.json`
+- `validation.json`
+- `limitations.txt`
+- final local pipeline joblibs if consistent with existing workflow
+- `report.md`
+
+The report must clearly separate:
+
+1. training-only CV selection results
+2. final one-time holdout evaluation
+
+REQUIRED REPORTING
+
+For every tested configuration provide training CV:
+
+- mean and population SD accuracy
+- precision
+- recall/sensitivity
+- specificity
+- F1
+- balanced accuracy
+- ROC-AUC
+
+For the selected candidate from each strategy report final holdout:
+
+- confusion matrix
+- accuracy
+- precision
+- recall/sensitivity
+- specificity
+- F1
+- balanced accuracy
+- ROC-AUC
+
+Also record:
+- parameters
+- strategy
+- seed
+- dependency versions
+- Git commit
+- dataset/schema/provenance hashes
+- original and effective class counts
+- exact reused split
+- SMOTE configuration where applicable
+
+IMPORTANT INTERPRETATION LIMITATIONS
+
+Preserve these limitations prominently:
+
+- only 108 total students
+- 86 training students
+- 22 holdout students
+- only 5 at-risk holdout students
+- each holdout at-risk classification changes recall by 20 percentage points
+
+Furthermore:
+
+- 36 of 37 at-risk cases represent verified later nonparticipation
+- only one represents below-70% performance
+
+Therefore this primarily models the combined research risk endpoint, especially later nonparticipation.
+
+Do not describe it as established prediction of failing grades.
+
+DECISION
+
+At the end of the report answer:
+
+1. Did bounded tuning materially improve either SVM strategy over its untuned version?
+2. Which candidate has the strongest training-CV evidence?
+3. Is SMOTE still justified over class weighting?
+4. Is one configuration sufficiently stable to move to final model selection?
+5. Is additional synthetic augmentation still necessary?
+
+Do NOT automatically declare the thesis final model unless explicitly authorized.
+
+TESTING AND SAFETY
+
+Run all relevant Python tests.
+
+Do not modify:
+- Laravel database
+- frozen v5 definition
+- research dataset
+- label policy
+- historical baseline
+- imbalance-v1 result directory
+- FPROG synthetic files
+
+Keep the experiment file-only and reproducible.

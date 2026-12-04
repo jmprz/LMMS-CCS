@@ -1,0 +1,8 @@
+{
+  "explained_variance_ratio": [
+    0.3084677757278298,
+    0.16086946960635182
+  ],
+  "cumulative_two_components": 0.46933724533418164,
+  "fit_space": "ten imputed/standardized predictors; PCA is visualization only"
+}

@@ -1,0 +1,32 @@
+{
+  "OOPRG_2A": {
+    "matched_students": 26,
+    "improved": {
+      "count": 12,
+      "percent_of_matched": 46.15384615384615
+    },
+    "unchanged": {
+      "count": 4,
+      "percent_of_matched": 15.384615384615385
+    },
+    "decreased": {
+      "count": 10,
+      "percent_of_matched": 38.46153846153846
+    }
+  },
+  "OOPRG_2B": {
+    "matched_students": 43,
+    "improved": {
+      "count": 22,
+      "percent_of_matched": 51.16279069767442
+    },
+    "unchanged": {
+      "count": 11,
+      "percent_of_matched": 25.58139534883721
+    },
+    "decreased": {
+      "count": 10,
+      "percent_of_matched": 23.25581395348837
+    }
+  }
+}

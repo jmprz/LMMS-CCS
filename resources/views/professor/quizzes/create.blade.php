@@ -40,10 +40,10 @@
                                 Learning Topic
                             </label>
 
-                            <select id="learning_topic_id" name="learning_topic_id" required
+                            <select id="learning_topic_id" name="learning_topic_id"
                                 class="w-full border-gray-200 bg-gray-50 rounded-2xl p-4 font-bold text-gray-900">
 
-                                <option value="">Select a learning topic</option>
+                                <option value="">No learning topic assigned</option>
 
                                 @foreach($learningTopics as $topic)
                                     <option value="{{ $topic->id }}" @selected(old('learning_topic_id') == $topic->id)>
@@ -144,6 +144,12 @@
                                 </div>
                             </div>
 
+                            <label class="mb-4 block text-xs font-bold text-gray-600">Optional question topic (new experiments only)
+                                <select x-model="question.learning_topic_id" :name="'questions['+qIndex+'][learning_topic_id]'" class="mt-2 w-full rounded-xl border-gray-200 text-sm">
+                                    <option value="">Legacy quiz-level topic only</option>
+                                    @foreach(($questionTopics ?? collect()) as $questionTopic)<option value="{{ $questionTopic->id }}">{{ $questionTopic->name }}</option>@endforeach
+                                </select>
+                            </label>
                             <template x-if="question.type === 'multiple' || question.type === 'select_all'">
                                 <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <template x-for="(option, oIndex) in question.options" :key="oIndex">
@@ -235,10 +241,10 @@
                     }
                 },
                 questions: [
-                    { type: 'multiple', text: '', points: 1, options: ['', '', '', ''], correct: 0 }
+                    { type: 'multiple', text: '', points: 1, learning_topic_id: '', options: ['', '', '', ''], correct: 0 }
                 ],
                 addQuestion() {
-                    this.questions.push({ type: 'multiple', text: '', points: 1, options: ['', '', '', ''], correct: 0 });
+                    this.questions.push({ type: 'multiple', text: '', points: 1, learning_topic_id: '', options: ['', '', '', ''], correct: 0 });
                 },
                 removeQuestion(index) {
                     if (this.questions.length > 1) this.questions.splice(index, 1);

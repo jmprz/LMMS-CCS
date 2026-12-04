@@ -1,0 +1,341 @@
+{
+  "status": "verified_read_only_local",
+  "audit_cutoff_at": "2026-11-07 18:54:18",
+  "timezone": "Asia/Manila",
+  "database": "lmms_ccs_db_prod_1018",
+  "experiment": {
+    "id": 1,
+    "status": "active",
+    "weak_topic_threshold": "70.00",
+    "intervention_starts_at": "2026-10-13 17:00:00",
+    "intervention_ends_at": "2026-10-24 17:00:00",
+    "created_at": "2026-10-13 17:33:21",
+    "updated_at": "2026-10-14 17:33:20"
+  },
+  "assessment_mappings": [
+    {
+      "assessment_type": "pretest",
+      "assessment_version": null,
+      "mapped_at": "2026-10-13 19:08:17",
+      "quiz_id": 8,
+      "subject_id": 8,
+      "learning_topic_id": 4,
+      "published_at": "2026-10-14 23:00:00",
+      "expires_at": "2026-10-15 06:00:00"
+    },
+    {
+      "assessment_type": "posttest",
+      "assessment_version": null,
+      "mapped_at": "2026-10-13 19:10:26",
+      "quiz_id": 9,
+      "subject_id": 8,
+      "learning_topic_id": 4,
+      "published_at": "2026-10-16 20:00:00",
+      "expires_at": "2026-10-17 07:59:00"
+    },
+    {
+      "assessment_type": "pretest",
+      "assessment_version": null,
+      "mapped_at": "2026-10-13 19:08:34",
+      "quiz_id": 10,
+      "subject_id": 4,
+      "learning_topic_id": 4,
+      "published_at": "2026-10-14 18:00:00",
+      "expires_at": "2026-10-15 01:00:00"
+    },
+    {
+      "assessment_type": "posttest",
+      "assessment_version": null,
+      "mapped_at": "2026-10-13 19:10:43",
+      "quiz_id": 11,
+      "subject_id": 4,
+      "learning_topic_id": 4,
+      "published_at": "2026-10-15 18:00:00",
+      "expires_at": "2026-10-16 01:00:00"
+    }
+  ],
+  "groups": {
+    "OOPRG_2A": {
+      "assignment": "experimental",
+      "flow": {
+        "assigned": 53,
+        "consented": 53,
+        "pretest": 45,
+        "posttest": 29,
+        "matched": 26,
+        "pre_only": 19,
+        "post_only": 3,
+        "neither": 5,
+        "improved": 12,
+        "unchanged": 4,
+        "decreased": 10,
+        "below70": 10,
+        "atleast70": 35,
+        "unknown_threshold": 8,
+        "below70_matched": 6,
+        "atleast70_matched": 20
+      },
+      "score_frequency_distributions": {
+        "matched_pre": {
+          "95": 5,
+          "70": 3,
+          "90": 1,
+          "85": 2,
+          "100": 4,
+          "65": 3,
+          "75": 5,
+          "60": 2,
+          "55": 1
+        },
+        "matched_post": {
+          "85": 10,
+          "90": 6,
+          "80": 5,
+          "60": 1,
+          "95": 2,
+          "70": 2
+        },
+        "matched_change": {
+          "-10": 3,
+          "15": 4,
+          "0": 4,
+          "20": 3,
+          "5": 3,
+          "-5": 5,
+          "-15": 2,
+          "30": 1,
+          "10": 1
+        },
+        "all_available_pre": {
+          "95": 6,
+          "70": 6,
+          "90": 2,
+          "60": 3,
+          "55": 2,
+          "80": 4,
+          "85": 4,
+          "100": 7,
+          "65": 4,
+          "45": 1,
+          "75": 6
+        },
+        "all_available_post": {
+          "85": 11,
+          "90": 8,
+          "80": 5,
+          "60": 1,
+          "95": 2,
+          "70": 2
+        },
+        "pre_with_missing_post": {
+          "60": 1,
+          "55": 1,
+          "80": 4,
+          "45": 1,
+          "100": 3,
+          "95": 1,
+          "70": 3,
+          "90": 1,
+          "75": 1,
+          "85": 2,
+          "65": 1
+        }
+      },
+      "exposure": {
+        "eligible_for_recommendations": 10,
+        "recommendation_rows": 40,
+        "generated_students": 10,
+        "displayed_students": 6,
+        "opened_students": 3,
+        "engaged_students": 3,
+        "recommendations_before_post_open": 36,
+        "generated_before_post_open_students": 9,
+        "displayed_before_post_open_students": 4,
+        "engaged_before_post_open_students": 1,
+        "timely_engaged_matched_students": 1,
+        "engagement_sessions": 12,
+        "reported_seconds": 71,
+        "engagement_sessions_before_post_open": 3,
+        "reported_seconds_before_post_open": 52,
+        "engagement_sessions_after_post_completion": 5,
+        "students_with_after_post_engagement": 1,
+        "recommendations_after_intervention_end": 4,
+        "recipients_after_intervention_end": 1,
+        "zero_duration_sessions": 3,
+        "other_recommendation_students": 0
+      }
+    },
+    "OOPRG_2B": {
+      "assignment": "control",
+      "flow": {
+        "assigned": 55,
+        "consented": 55,
+        "pretest": 51,
+        "posttest": 43,
+        "matched": 43,
+        "pre_only": 8,
+        "post_only": 0,
+        "neither": 4,
+        "improved": 22,
+        "unchanged": 11,
+        "decreased": 10,
+        "below70": 7,
+        "atleast70": 44,
+        "unknown_threshold": 4,
+        "below70_matched": 6,
+        "atleast70_matched": 37
+      },
+      "score_frequency_distributions": {
+        "matched_pre": {
+          "90": 9,
+          "75": 2,
+          "95": 6,
+          "100": 11,
+          "60": 2,
+          "85": 7,
+          "80": 2,
+          "45": 1,
+          "65": 1,
+          "50": 2
+        },
+        "matched_post": {
+          "95": 9,
+          "100": 18,
+          "90": 7,
+          "80": 7,
+          "75": 1,
+          "70": 1
+        },
+        "matched_change": {
+          "5": 5,
+          "25": 2,
+          "-5": 5,
+          "0": 11,
+          "-10": 2,
+          "10": 8,
+          "20": 2,
+          "30": 4,
+          "55": 1,
+          "-15": 2,
+          "-20": 1
+        },
+        "all_available_pre": {
+          "90": 10,
+          "100": 14,
+          "75": 3,
+          "85": 8,
+          "95": 6,
+          "60": 2,
+          "80": 2,
+          "45": 1,
+          "65": 2,
+          "50": 2,
+          "70": 1
+        },
+        "all_available_post": {
+          "95": 9,
+          "100": 18,
+          "90": 7,
+          "80": 7,
+          "75": 1,
+          "70": 1
+        },
+        "pre_with_missing_post": {
+          "100": 3,
+          "85": 1,
+          "90": 1,
+          "75": 1,
+          "65": 1,
+          "70": 1
+        }
+      },
+      "exposure": {
+        "eligible_for_recommendations": 0,
+        "recommendation_rows": 0,
+        "generated_students": 0,
+        "displayed_students": 0,
+        "opened_students": 0,
+        "engaged_students": 0,
+        "recommendations_before_post_open": 0,
+        "generated_before_post_open_students": 0,
+        "displayed_before_post_open_students": 0,
+        "engaged_before_post_open_students": 0,
+        "timely_engaged_matched_students": 0,
+        "engagement_sessions": 0,
+        "reported_seconds": 0,
+        "engagement_sessions_before_post_open": 0,
+        "reported_seconds_before_post_open": 0,
+        "engagement_sessions_after_post_completion": 0,
+        "students_with_after_post_engagement": 0,
+        "recommendations_after_intervention_end": 0,
+        "recipients_after_intervention_end": 0,
+        "zero_duration_sessions": 0,
+        "other_recommendation_students": 0
+      }
+    }
+  },
+  "quality": {
+    "invalid_numerical_attempts": 0,
+    "simulated_attempts_excluded": 0,
+    "repeat_student_quiz_pairs": 0,
+    "pretest_after_deadline": 1,
+    "late_pretest_with_posttest": 0,
+    "pretest_before_publish": 0,
+    "posttest_outside_window": 0,
+    "posttest_not_later_than_pretest": 0,
+    "missing_consent_before_pretest": 0,
+    "conflicting_assignments": 0,
+    "nonroster_attempts_excluded": 9,
+    "ownership_conflicts": 0,
+    "null_duration_sessions": 0,
+    "unclosed_sessions": 0
+  },
+  "exception_scan": [
+    {
+      "source": "activity_metadata",
+      "records": 0
+    },
+    {
+      "source": "attendance_exceptions",
+      "records": 0
+    }
+  ],
+  "independent_sql_matched_checks": [
+    {
+      "group_type": "control",
+      "matched_pairs": 43,
+      "pre_sum": "3715.00000",
+      "pre_sum_squares": 330125,
+      "post_sum": "3990.00000",
+      "post_sum_squares": 373250,
+      "change_sum": "275.00000",
+      "change_sum_squares": 10775,
+      "improved": "22",
+      "unchanged": "11",
+      "decreased": "10"
+    },
+    {
+      "group_type": "experimental",
+      "matched_pairs": 26,
+      "pre_sum": "2090.00000",
+      "pre_sum_squares": 173400,
+      "post_sum": "2180.00000",
+      "post_sum_squares": 184300,
+      "change_sum": "90.00000",
+      "change_sum_squares": 4050,
+      "improved": "12",
+      "unchanged": "4",
+      "decreased": "10"
+    }
+  ],
+  "source_record_fingerprints_sha256": {
+    "roster": "860d43c290f8811e6dfb3b6c6907aca50831da76a3ef674998fabac330406e8a",
+    "assessment_mappings": "8b042723ef1263d6f6b47831b8688e4a7d6511c4880ec9b59ef81e5bd4ddcaa7",
+    "assessment_attempts": "2b57f3c275adf2c495abfe6afa9421449cc6fa56036b67e064a9e6bdbf19fbd2",
+    "recommendations": "894bf67b18cdef03c1b1ff627288c897bfa687e9d20cb0049c05527293f144f2",
+    "engagements": "7ff3e4168bb7003598998275ac6f0d70b005d3265c06d5b60fc0e1798cf9d30d"
+  },
+  "source_record_fingerprint_note": "Digest of ordered private records retained only in memory; no row-level records or identities exported.",
+  "readonly_transaction_rolled_back": true,
+  "database_writes": 0
+}

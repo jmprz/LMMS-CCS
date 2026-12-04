@@ -1,0 +1,19 @@
+{
+  "algorithm": "SHA-256",
+  "artifact_sha256": {
+    "class-distribution-by-fold.csv": "67ab2367c8c4ec0347dda2ea77b053904d252450f574e3089a14151253f694ae",
+    "comparison-feature-missingness.csv": "effbdae745af31dd272526b4999f6bce232441c2256ded92bfab713f7238629b",
+    "comparison-with-oop-10fold.md": "6b1ab3ac1d6eafe08069fe812078bbdcaceaab1bbc2e5931ed5fc8ce542a278d",
+    "configuration.json": "9020444ed4282e88d7ae0b7a143973c1b8679b6da1292a45987641601f12e906",
+    "dataset-audit.json": "c0f6fa29e765b939ca92f37a0f31cc61280d0f6487a6627e94124e781d78829e",
+    "feature-availability-by-fold.csv": "b36a3912c79c80d35bafc6587af15b5b455dd3b2396580d6f4d55d218faada64",
+    "fold-assignments.csv": "7c3bc7545f798d71e6073368ea25e3038d7e6051431bd2c84202c4b15fa5c687",
+    "fold-summary-statistics.csv": "4308887863098a73932d72712f2aeab62de2606909235602196a788c0ef9ecf8",
+    "fold-summary.csv": "46cbe77913a8ade56db832c6f613f37b923f47cba5913fa40121048159868509",
+    "manifest.json": "e1ea7d3409e1cdcf729c2bb51dda41f9265785f28419789bbd543f9e69304080",
+    "README.md": "f900e09983982ca6a995b757e1026ccf68ffa2e0d1d9b1d041c8656ae8e194d8",
+    "source/prepare_systemwide_folds.py": "17c65c13cbd80066e25fb70f3264cd57b4d9e221dc381da066ef72e4abd6cddf",
+    "source/systemwide_readiness.py": "7e78031b0e59340aaaa1b6130b915a50ed8765b4e6830179305e99513bb9c8d4",
+    "validation.json": "872cf68f04b800f4ef48d4e1b4fb8f6f6e4c32d80a6a23051b94393e1aa3351e"
+  }
+}

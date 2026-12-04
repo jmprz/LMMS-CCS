@@ -1,0 +1,710 @@
+{
+  "status": "completed_separate_tenfold_comparison",
+  "run_timestamp_utc": "2026-11-05T18:24:16.256298+00:00",
+  "dataset_filename": "oop-temporal-labeled-v1.csv",
+  "dataset_sha256": "2968cb244e7ab89b38f35a1b54719d5f32cccec90373e254da8b0f397c549a92",
+  "feature_version": "v5",
+  "git_commit": "19af8e4abfb4daf3be2c1ae47488ddd2f2109a98",
+  "git_worktree_dirty": true,
+  "implementation_sha256": {
+    "__init__.py": "30c5bebb5a795ed663482cfc152c2d5e2ecae7cf4d969974a6bb28acc81d6312",
+    "__main__.py": "74fff10eb2bd330c92909b27a5a9ae84f41b3f268a5c04f51f849276919f19c6",
+    "dataset.py": "502a9aa97a2d4a5bef8d269d2da6e89b561a08aac76645f44b92b279db12ee3c",
+    "final_candidate.py": "5572d69ac2b6b60268dc1fb2f99539898d4f576a30a3c61468696a4cbd7676f4",
+    "imbalance.py": "e04012beadfe5b175e9990bb61c8ab013207891eea6f21d7052cb0a822a74f1e",
+    "inference.py": "c21286753df8c9208711b5a7fe9c2462687409b2ed73d170cc2b6ed563e35c50",
+    "modeling.py": "e20848c61f4af5d37c2fa8d0b05d9c27b974b2dd0f849ee5a61d41a3bb1deb1e",
+    "runner.py": "38b83669b05636bebd7cebd1caf112ca4ed4b3df7efbbfaaa8910799ab661cc2",
+    "synthetic.py": "2f069240fcc68c12f045cf0131e26946acce4118f64d584e0503c9eb5fff1b6c",
+    "synthetic_audit.py": "239e3b9d512498b105c1514f64d51582fa9beca32114d3e7a670b07e3dcdd463",
+    "synthetic_v2.py": "7340539fd8537e99ac31874995d8cdedc7102cd169e1d8af8576dc10f58950ad",
+    "temporal_baseline.py": "534c35fb19801c30a17b276d59499628c00c40594820173bea24703b47773237",
+    "temporal_dataset.py": "fa128c52e47868d5b0d1b948f97193c94b6777aeb417f5759a10e41c08d57072",
+    "temporal_imbalance.py": "0fa060781253179d36ccd70f594554d427e55d554bdf16a1351ece885673389c",
+    "temporal_svm_tuning.py": "741111d22e442a8d47e5d05aea43a0ef9120a82978933d122fbfb56696169b8a",
+    "temporal_tenfold.py": "89ad0d083fad9284d319765bc96b1554512c048f9aff6aa9daa761c981d6e8e0",
+    "contract.json": "563660db25a0b911af8bb36f658fdf5ce27bf537753349d8c1e4899ed78f190f",
+    "requirements.txt": "379de0ec202a314b51b9428d79c228cb6014ef4ca7f73e4c0c5494ea70379ce1",
+    "requirements-lock.txt": "5f406057e2a4920c5fc05309b9c06d8361aae3f00479c449bf8137a2d2dc40db"
+  },
+  "contract_sha256": "563660db25a0b911af8bb36f658fdf5ce27bf537753349d8c1e4899ed78f190f",
+  "random_seed": 42,
+  "predictors": [
+    "quiz_avg",
+    "quiz_attempt_count",
+    "task_avg",
+    "submission_rate",
+    "late_submission_count",
+    "materials_accessed",
+    "material_session_count",
+    "reading_total_seconds",
+    "reading_avg_seconds",
+    "activity_count"
+  ],
+  "target_mapping": {
+    "not_at_risk": 0,
+    "at_risk": 1
+  },
+  "target_counts": {
+    "not_at_risk": 71,
+    "at_risk": 37
+  },
+  "feature_cutoffs": [
+    "2026-10-15 17:59:59"
+  ],
+  "split_strategy": "Exact historical 86/22 outer split; audited ten-fold SGKF within saved training order",
+  "train": {
+    "rows": 86,
+    "unique_students": 86,
+    "target_counts": {
+      "not_at_risk": 54,
+      "at_risk": 32
+    },
+    "target_percentages": {
+      "not_at_risk": 62.7907,
+      "at_risk": 37.2093
+    },
+    "class_ids": [
+      "4",
+      "8"
+    ]
+  },
+  "test": {
+    "rows": 22,
+    "unique_students": 22,
+    "target_counts": {
+      "not_at_risk": 17,
+      "at_risk": 5
+    },
+    "target_percentages": {
+      "not_at_risk": 77.2727,
+      "at_risk": 22.7273
+    },
+    "class_ids": [
+      "4",
+      "8"
+    ]
+  },
+  "student_group_overlap": 0,
+  "partition_index_sha256": "83d7275a03d8e350daeacf61eaeec76eb6e644d8464288b4721ba3987a9d900f",
+  "cv_partitions": [
+    {
+      "train": {
+        "rows": 77,
+        "unique_students": 77,
+        "target_counts": {
+          "not_at_risk": 48,
+          "at_risk": 29
+        },
+        "target_percentages": {
+          "not_at_risk": 62.3377,
+          "at_risk": 37.6623
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      },
+      "validation": {
+        "rows": 9,
+        "unique_students": 9,
+        "target_counts": {
+          "not_at_risk": 6,
+          "at_risk": 3
+        },
+        "target_percentages": {
+          "not_at_risk": 66.6667,
+          "at_risk": 33.3333
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      }
+    },
+    {
+      "train": {
+        "rows": 77,
+        "unique_students": 77,
+        "target_counts": {
+          "not_at_risk": 49,
+          "at_risk": 28
+        },
+        "target_percentages": {
+          "not_at_risk": 63.6364,
+          "at_risk": 36.3636
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      },
+      "validation": {
+        "rows": 9,
+        "unique_students": 9,
+        "target_counts": {
+          "not_at_risk": 5,
+          "at_risk": 4
+        },
+        "target_percentages": {
+          "not_at_risk": 55.5556,
+          "at_risk": 44.4444
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      }
+    },
+    {
+      "train": {
+        "rows": 77,
+        "unique_students": 77,
+        "target_counts": {
+          "not_at_risk": 46,
+          "at_risk": 31
+        },
+        "target_percentages": {
+          "not_at_risk": 59.7403,
+          "at_risk": 40.2597
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      },
+      "validation": {
+        "rows": 9,
+        "unique_students": 9,
+        "target_counts": {
+          "not_at_risk": 8,
+          "at_risk": 1
+        },
+        "target_percentages": {
+          "not_at_risk": 88.8889,
+          "at_risk": 11.1111
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      }
+    },
+    {
+      "train": {
+        "rows": 77,
+        "unique_students": 77,
+        "target_counts": {
+          "not_at_risk": 47,
+          "at_risk": 30
+        },
+        "target_percentages": {
+          "not_at_risk": 61.039,
+          "at_risk": 38.961
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      },
+      "validation": {
+        "rows": 9,
+        "unique_students": 9,
+        "target_counts": {
+          "not_at_risk": 7,
+          "at_risk": 2
+        },
+        "target_percentages": {
+          "not_at_risk": 77.7778,
+          "at_risk": 22.2222
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      }
+    },
+    {
+      "train": {
+        "rows": 77,
+        "unique_students": 77,
+        "target_counts": {
+          "not_at_risk": 49,
+          "at_risk": 28
+        },
+        "target_percentages": {
+          "not_at_risk": 63.6364,
+          "at_risk": 36.3636
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      },
+      "validation": {
+        "rows": 9,
+        "unique_students": 9,
+        "target_counts": {
+          "not_at_risk": 5,
+          "at_risk": 4
+        },
+        "target_percentages": {
+          "not_at_risk": 55.5556,
+          "at_risk": 44.4444
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      }
+    },
+    {
+      "train": {
+        "rows": 77,
+        "unique_students": 77,
+        "target_counts": {
+          "not_at_risk": 50,
+          "at_risk": 27
+        },
+        "target_percentages": {
+          "not_at_risk": 64.9351,
+          "at_risk": 35.0649
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      },
+      "validation": {
+        "rows": 9,
+        "unique_students": 9,
+        "target_counts": {
+          "not_at_risk": 4,
+          "at_risk": 5
+        },
+        "target_percentages": {
+          "not_at_risk": 44.4444,
+          "at_risk": 55.5556
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      }
+    },
+    {
+      "train": {
+        "rows": 78,
+        "unique_students": 78,
+        "target_counts": {
+          "not_at_risk": 52,
+          "at_risk": 26
+        },
+        "target_percentages": {
+          "not_at_risk": 66.6667,
+          "at_risk": 33.3333
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      },
+      "validation": {
+        "rows": 8,
+        "unique_students": 8,
+        "target_counts": {
+          "not_at_risk": 2,
+          "at_risk": 6
+        },
+        "target_percentages": {
+          "not_at_risk": 25.0,
+          "at_risk": 75.0
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      }
+    },
+    {
+      "train": {
+        "rows": 78,
+        "unique_students": 78,
+        "target_counts": {
+          "not_at_risk": 47,
+          "at_risk": 31
+        },
+        "target_percentages": {
+          "not_at_risk": 60.2564,
+          "at_risk": 39.7436
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      },
+      "validation": {
+        "rows": 8,
+        "unique_students": 8,
+        "target_counts": {
+          "not_at_risk": 7,
+          "at_risk": 1
+        },
+        "target_percentages": {
+          "not_at_risk": 87.5,
+          "at_risk": 12.5
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      }
+    },
+    {
+      "train": {
+        "rows": 78,
+        "unique_students": 78,
+        "target_counts": {
+          "not_at_risk": 47,
+          "at_risk": 31
+        },
+        "target_percentages": {
+          "not_at_risk": 60.2564,
+          "at_risk": 39.7436
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      },
+      "validation": {
+        "rows": 8,
+        "unique_students": 8,
+        "target_counts": {
+          "not_at_risk": 7,
+          "at_risk": 1
+        },
+        "target_percentages": {
+          "not_at_risk": 87.5,
+          "at_risk": 12.5
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      }
+    },
+    {
+      "train": {
+        "rows": 78,
+        "unique_students": 78,
+        "target_counts": {
+          "not_at_risk": 51,
+          "at_risk": 27
+        },
+        "target_percentages": {
+          "not_at_risk": 65.3846,
+          "at_risk": 34.6154
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      },
+      "validation": {
+        "rows": 8,
+        "unique_students": 8,
+        "target_counts": {
+          "not_at_risk": 3,
+          "at_risk": 5
+        },
+        "target_percentages": {
+          "not_at_risk": 37.5,
+          "at_risk": 62.5
+        },
+        "class_ids": [
+          "4",
+          "8"
+        ]
+      }
+    }
+  ],
+  "topic_encoding": "pending; structured JSON not used as X",
+  "software": {
+    "python": "3.13.9",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "scipy": "1.16.2",
+    "scikit-learn": "1.7.2",
+    "imbalanced-learn": "0.14.0",
+    "joblib": "1.5.2",
+    "threadpoolctl": "3.6.0"
+  },
+  "real_total_rows": 108,
+  "real_unique_students": 108,
+  "real_train_rows": 86,
+  "real_test_rows": 22,
+  "real_train_at_risk": 32,
+  "real_train_not_at_risk": 54,
+  "real_test_at_risk": 5,
+  "real_test_not_at_risk": 17,
+  "test_synthetic_rows": 0,
+  "evaluation_resampled_rows": 0,
+  "participant_count_policy": "Unique real student groups only; effective training rows are not participants.",
+  "algorithms": {},
+  "files_created": [],
+  "experiment_version": "oop-temporal-10fold-v1",
+  "authorization": "User approved separate ten-fold experiment, 2026-11-06",
+  "cv_folds": 10,
+  "original_split_sha256": "a6e94b80e18869a21744dda2eb48bd41d9542b9398276d9e4d9fe3a533318990",
+  "audited_fold_positions_sha256": "afbf4f563f5412e934c318f87295ca3bf413b72f36eeb8b2f2557bf4cc293742",
+  "source_protection_count": 482,
+  "dataset_contract": "oop-temporal-v1",
+  "target_policy_version": "research-later-academic-v1",
+  "source_schema_training_authorized": false,
+  "selection_policy": {
+    "information": "Only training-fold validation metrics; no holdout input",
+    "specificity_guard": "Mean specificity >= same-strategy untuned mean minus 0.05",
+    "specificity_max_decrease": 0.05,
+    "priority": [
+      "recall_sensitivity",
+      "f1",
+      "balanced_accuracy",
+      "roc_auc",
+      "specificity"
+    ],
+    "practical_similarity_band": 0.02,
+    "stability_priority": [
+      "recall_sensitivity",
+      "f1",
+      "balanced_accuracy"
+    ],
+    "tie_break": "After CV means and SD similarity bands: smaller C (stronger regularization), then original gamma=scale",
+    "accuracy_used_for_selection": false,
+    "final_thesis_model_selection": false
+  },
+  "smote_approval": "experimental comparison only; pending adviser approval",
+  "database_access": "none",
+  "synthetic_fprog_rows": 0,
+  "limitations": [
+    "108 genuine students, two OOP classes, 86 training and 22 reused holdout; no external validation.",
+    "Five At-Risk holdout students; each changes recall by 20 percentage points. Repeated holdout inspection means this is not a new independent test.",
+    "36/37 At-Risk labels reflect later nonparticipation; one reflects below-70 performance. Not validated failing-grade prediction.",
+    "Validation folds have 8-9 students and 1-6 At-Risk cases; singleton-positive folds yield 0% or 100% recall. Class and intervention differences may confound results.",
+    "The same CV folds select and describe configurations; no nested CV. Population SD across dependent folds is not a confidence interval or significance test.",
+    "SMOTE remains experimental pending adviser approval. Interpolated/fractional feature combinations are not genuine additional students.",
+    "Resampling is training-only. No synthetic FPROG data; genuine validation and holdout only. Tree+SMOTE scaling preserves the historical preprocessing exception.",
+    "Pooled OOF classification metrics are descriptive, not selection criteria. Pooled ROC-AUC is unavailable across independently fitted score scales (especially SVM margins); per-fold AUC is retained.",
+    "No seed, threshold, kernel, feature or SMOTE-neighbor search; no full-cohort fit, model deployment or inference configuration change."
+  ],
+  "events": [
+    {
+      "event": "both_choices_locked_before_any_new_holdout_evaluation",
+      "at": "2026-11-05T18:24:34.749065+00:00",
+      "sha256": "fdff5668c01bb3d105246ccd330f5e3edf9f4731bda5c510582cb16385290ef4"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "baseline",
+      "variant": "logistic_regression",
+      "at": "2026-11-05T18:24:35.020448+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "baseline",
+      "variant": "decision_tree",
+      "at": "2026-11-05T18:24:35.045033+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "baseline",
+      "variant": "random_forest",
+      "at": "2026-11-05T18:24:35.318691+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "baseline",
+      "variant": "gradient_boosting",
+      "at": "2026-11-05T18:24:35.407680+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "baseline",
+      "variant": "svm",
+      "at": "2026-11-05T18:24:35.434445+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "baseline",
+      "variant": "knn",
+      "at": "2026-11-05T18:24:35.462584+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "logistic_regression__none",
+      "at": "2026-11-05T18:24:35.523787+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "logistic_regression__class_weight",
+      "at": "2026-11-05T18:24:35.551299+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "logistic_regression__random_over",
+      "at": "2026-11-05T18:24:35.579402+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "logistic_regression__smote",
+      "at": "2026-11-05T18:24:35.609123+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "decision_tree__none",
+      "at": "2026-11-05T18:24:35.628988+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "decision_tree__class_weight",
+      "at": "2026-11-05T18:24:35.653330+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "decision_tree__random_over",
+      "at": "2026-11-05T18:24:35.679483+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "decision_tree__smote",
+      "at": "2026-11-05T18:24:35.707265+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "random_forest__none",
+      "at": "2026-11-05T18:24:35.993834+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "random_forest__class_weight",
+      "at": "2026-11-05T18:24:36.290229+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "random_forest__random_over",
+      "at": "2026-11-05T18:24:36.567259+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "random_forest__smote",
+      "at": "2026-11-05T18:24:36.843075+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "gradient_boosting__none",
+      "at": "2026-11-05T18:24:36.926832+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "gradient_boosting__random_over",
+      "at": "2026-11-05T18:24:37.016473+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "gradient_boosting__smote",
+      "at": "2026-11-05T18:24:37.109918+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "svm__none",
+      "at": "2026-11-05T18:24:37.137495+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "svm__class_weight",
+      "at": "2026-11-05T18:24:37.163864+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "svm__random_over",
+      "at": "2026-11-05T18:24:37.191401+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "svm__smote",
+      "at": "2026-11-05T18:24:37.219553+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "knn__none",
+      "at": "2026-11-05T18:24:37.245141+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "knn__random_over",
+      "at": "2026-11-05T18:24:37.272446+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "imbalance",
+      "variant": "knn__smote",
+      "at": "2026-11-05T18:24:37.301857+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "tuning",
+      "variant": "class_weight",
+      "at": "2026-11-05T18:24:37.457409+00:00"
+    },
+    {
+      "event": "holdout_evaluated_after_selection_lock",
+      "stage": "tuning",
+      "variant": "smote",
+      "at": "2026-11-05T18:24:37.487549+00:00"
+    }
+  ],
+  "protected_inputs_unchanged": true,
+  "runtime_warnings": [],
+  "fit_counts": {
+    "baseline_cv": 60,
+    "imbalance_cv": 220,
+    "tuning_cv": 120,
+    "full_training_fits": 30
+  },
+  "model_deployment_changed": false,
+  "pooled_oof_used_for_selection": false,
+  "final_model_automatically_selected": false,
+  "unsupported_combinations": [
+    {
+      "algorithm": "gradient_boosting",
+      "strategy": "class_weight",
+      "status": "unsupported; not fitted"
+    },
+    {
+      "algorithm": "knn",
+      "strategy": "class_weight",
+      "status": "unsupported; not fitted"
+    }
+  ]
+}

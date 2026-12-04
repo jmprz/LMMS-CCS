@@ -1,0 +1,69 @@
+{
+  "status": "prepared_validated_not_fitted",
+  "experiment": "oop-temporal-full108-weighted-svm-v1",
+  "rows": 108,
+  "unique_students": 108,
+  "classes": 2,
+  "target_counts": {
+    "not_at_risk": 71,
+    "at_risk": 37
+  },
+  "predictors": [
+    "quiz_avg",
+    "quiz_attempt_count",
+    "task_avg",
+    "submission_rate",
+    "late_submission_count",
+    "materials_accessed",
+    "material_session_count",
+    "reading_total_seconds",
+    "reading_avg_seconds",
+    "activity_count"
+  ],
+  "feature_version": "v5",
+  "prediction_cutoff": "2026-10-15 17:59:59 Asia/Manila",
+  "strategy": "class_weight",
+  "parameters": {
+    "C": 1.0,
+    "break_ties": false,
+    "cache_size": 200,
+    "class_weight": "balanced",
+    "coef0": 0.0,
+    "decision_function_shape": "ovr",
+    "degree": 3,
+    "gamma": "scale",
+    "kernel": "rbf",
+    "max_iter": -1,
+    "probability": false,
+    "random_state": 42,
+    "shrinking": true,
+    "tol": 0.001,
+    "verbose": false
+  },
+  "software": {
+    "python": "3.13.9",
+    "numpy": "2.3.3",
+    "pandas": "2.3.3",
+    "scipy": "1.16.2",
+    "scikit-learn": "1.7.2",
+    "imbalanced-learn": "0.14.0",
+    "joblib": "1.5.2",
+    "threadpoolctl": "3.6.0"
+  },
+  "tenfold_artifacts_verified": 135,
+  "independent_holdout": false,
+  "historical_artifacts_verified": {
+    "oop-temporal-baseline-v1": 22,
+    "oop-temporal-imbalance-v1": 54,
+    "oop-temporal-svm-tuning-v1": 18,
+    "oop-temporal-final-candidate-v1": 12
+  },
+  "training_performed": false,
+  "deployment": false,
+  "output": "ml/experiments/oop-temporal-full108-weighted-svm-v1/outputs/refit-v1",
+  "validated_at": "2026-11-07T00:14:10.451321+08:00",
+  "fit_rows_completed": 0,
+  "proposed_fit_rows": 108,
+  "execution_approval": "not supplied; preparation only",
+  "config_sha256": "2ca265ef3bac68ee0ba5f63f2c1a77327e19bea2b738308986a65944bf1e30fb"
+}

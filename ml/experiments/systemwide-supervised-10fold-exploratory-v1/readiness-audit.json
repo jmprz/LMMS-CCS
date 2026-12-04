@@ -1,0 +1,182 @@
+{
+  "status": "blocked_additional_authorized_temporal_outcomes_absent",
+  "training_performed": false,
+  "labels_created": false,
+  "audit_timestamp": "2026-11-07 14:58:32 UTC+08",
+  "database": "lmms_ccs_db_prod_1018",
+  "confirmed_local_loopback_xampp": true,
+  "database_mode": "aggregate SELECTs in read-only consistent transactions; rolled back",
+  "production_access": false,
+  "active_student_class_rows": 455,
+  "unique_students": 446,
+  "active_classes": 8,
+  "approved_historical_labeled_rows": 108,
+  "additional_eligible_labeled_rows": 0,
+  "new_multi_subject_labeled_rows": 0,
+  "historical_target_counts": {
+    "not_at_risk": 71,
+    "at_risk": 37
+  },
+  "historical_reason_counts": {
+    "meets_threshold": 71,
+    "nonparticipation": 36,
+    "below_threshold": 1
+  },
+  "source_counts": {
+    "subject_grades": 0,
+    "academic_outcome_imports": 0,
+    "subject_grade_revisions": 0,
+    "research_experiments": 1,
+    "research_participants": 108,
+    "student_feature_snapshots": 0,
+    "prospective_registry_tables_present": 0
+  },
+  "source_posttest_checks": {
+    "non_simulated_attempts_at_or_before_original_cutoff": 0,
+    "invalid_record_checks": 0,
+    "detail_reconciliation_mismatches": 0
+  },
+  "adviser_direction": {
+    "performance_threshold": 70,
+    "direction": "gte",
+    "equality": "not_at_risk",
+    "authorization_scope": "Target-policy direction supplied by user; not evidence of additional participant authorization/consent"
+  },
+  "future_policy_not_configured": true,
+  "future_cutoff": null,
+  "future_required_quiz_ids": null,
+  "global_research_policy_enabled": false,
+  "institutional_grade_criterion_configured": false,
+  "classes": [
+    {
+      "class_code": "SYSADM_4C",
+      "active_enrolled_rows": 58,
+      "quizzes_created": 1,
+      "tasks_created": 0,
+      "recorded_consented_research_participants": 0,
+      "mapped_historical_posttests": 0,
+      "historical_approved_labeled_rows": 0,
+      "new_additional_eligible_labels": 0,
+      "future_published_quizzes": 0,
+      "comparable_target_today": "not_established",
+      "prospective_requirement": "new approval/eligible roster/consent, future required quiz and prospective v5 capture for any expansion",
+      "temporal_authorization_blocker": "September 11 quiz precedes inspected October v5 archives; no approved research roster"
+    },
+    {
+      "class_code": "AUTOMATA_4A",
+      "active_enrolled_rows": 49,
+      "quizzes_created": 0,
+      "tasks_created": 1,
+      "recorded_consented_research_participants": 0,
+      "mapped_historical_posttests": 0,
+      "historical_approved_labeled_rows": 0,
+      "new_additional_eligible_labels": 0,
+      "future_published_quizzes": 0,
+      "comparable_target_today": "not_established",
+      "prospective_requirement": "new approval/eligible roster/consent, future required quiz and prospective v5 capture for any expansion",
+      "temporal_authorization_blocker": "Task first available October 2; October 1 archive is v2; inspected October 3 v5 follows availability; no approved roster"
+    },
+    {
+      "class_code": "SYSADM_4B",
+      "active_enrolled_rows": 51,
+      "quizzes_created": 1,
+      "tasks_created": 1,
+      "recorded_consented_research_participants": 0,
+      "mapped_historical_posttests": 0,
+      "historical_approved_labeled_rows": 0,
+      "new_additional_eligible_labels": 0,
+      "future_published_quizzes": 0,
+      "comparable_target_today": "not_established",
+      "prospective_requirement": "new approval/eligible roster/consent, future required quiz and prospective v5 capture for any expansion",
+      "temporal_authorization_blocker": "September quiz/task precede inspected October v5 archives; no approved research roster"
+    },
+    {
+      "class_code": "OOPRG_2B",
+      "active_enrolled_rows": 59,
+      "quizzes_created": 2,
+      "tasks_created": 1,
+      "recorded_consented_research_participants": 55,
+      "mapped_historical_posttests": 1,
+      "historical_approved_labeled_rows": 55,
+      "new_additional_eligible_labels": 0,
+      "future_published_quizzes": 0,
+      "comparable_target_today": "existing_approved_OOP_cohort_only",
+      "prospective_requirement": "new approval/eligible roster/consent, future required quiz and prospective v5 capture for any expansion",
+      "temporal_authorization_blocker": "Existing 55-person historical cohort valid; four additional members outside approved roster"
+    },
+    {
+      "class_code": "FPROG_1C",
+      "active_enrolled_rows": 63,
+      "quizzes_created": 2,
+      "tasks_created": 1,
+      "recorded_consented_research_participants": 0,
+      "mapped_historical_posttests": 0,
+      "historical_approved_labeled_rows": 0,
+      "new_additional_eligible_labels": 0,
+      "future_published_quizzes": 0,
+      "comparable_target_today": "not_established",
+      "prospective_requirement": "new approval/eligible roster/consent, future required quiz and prospective v5 capture for any expansion",
+      "temporal_authorization_blocker": "September assessments precede inspected October v5 archives; task deadline earlier than creation; no approved roster"
+    },
+    {
+      "class_code": "SYSADM_4A",
+      "active_enrolled_rows": 58,
+      "quizzes_created": 1,
+      "tasks_created": 0,
+      "recorded_consented_research_participants": 0,
+      "mapped_historical_posttests": 0,
+      "historical_approved_labeled_rows": 0,
+      "new_additional_eligible_labels": 0,
+      "future_published_quizzes": 0,
+      "comparable_target_today": "not_established",
+      "prospective_requirement": "new approval/eligible roster/consent, future required quiz and prospective v5 capture for any expansion",
+      "temporal_authorization_blocker": "September quiz precedes inspected October v5 archives; no approved research roster or usable scored cohort established"
+    },
+    {
+      "class_code": "FPROG_1B",
+      "active_enrolled_rows": 63,
+      "quizzes_created": 0,
+      "tasks_created": 1,
+      "recorded_consented_research_participants": 0,
+      "mapped_historical_posttests": 0,
+      "historical_approved_labeled_rows": 0,
+      "new_additional_eligible_labels": 0,
+      "future_published_quizzes": 0,
+      "comparable_target_today": "not_established",
+      "prospective_requirement": "new approval/eligible roster/consent, future required quiz and prospective v5 capture for any expansion",
+      "temporal_authorization_blocker": "September task precedes inspected October v5 archives; no approved research roster"
+    },
+    {
+      "class_code": "OOPRG_2A",
+      "active_enrolled_rows": 54,
+      "quizzes_created": 2,
+      "tasks_created": 0,
+      "recorded_consented_research_participants": 53,
+      "mapped_historical_posttests": 1,
+      "historical_approved_labeled_rows": 53,
+      "new_additional_eligible_labels": 0,
+      "future_published_quizzes": 0,
+      "comparable_target_today": "existing_approved_OOP_cohort_only",
+      "prospective_requirement": "new approval/eligible roster/consent, future required quiz and prospective v5 capture for any expansion",
+      "temporal_authorization_blocker": "Existing 53-person historical cohort valid; one additional member outside approved roster"
+    }
+  ],
+  "original_exemption_search_scope": {
+    "withdrawal_or_decline": "Excluded by consented roster predicate",
+    "experiment_cancellation": "Active experiment verified",
+    "dedicated_exemption_schema": "No dedicated columns/tables found; stop if any appear",
+    "exception_activity_matches": 0,
+    "attendance_exception_matches": 0,
+    "protocol_exception_mentions": 0,
+    "offline_records": "No additional exemption documents supplied; absence is limited to inspected application records."
+  },
+  "blockers": [
+    "No additional documented research roster/consent/applicability",
+    "No verified pre-outcome v5 feature capture for additional candidate assessments",
+    "No future-published required quiz currently registered",
+    "Prospective registry/capture/export workflow not implemented",
+    "Class assessment comparability and exclusions still require documented review"
+  ],
+  "no_svm_or_clusters_used_as_labels": true,
+  "no_new_model_or_performance_metrics": true
+}

@@ -1,0 +1,17 @@
+108 genuine students, two OOP classes, 86 training and 22 reused holdout; no external validation.
+
+Five At-Risk holdout students; each changes recall by 20 percentage points. Repeated holdout inspection means this is not a new independent test.
+
+36/37 At-Risk labels reflect later nonparticipation; one reflects below-70 performance. Not validated failing-grade prediction.
+
+Validation folds have 8-9 students and 1-6 At-Risk cases; singleton-positive folds yield 0% or 100% recall. Class and intervention differences may confound results.
+
+The same CV folds select and describe configurations; no nested CV. Population SD across dependent folds is not a confidence interval or significance test.
+
+SMOTE remains experimental pending adviser approval. Interpolated/fractional feature combinations are not genuine additional students.
+
+Resampling is training-only. No synthetic FPROG data; genuine validation and holdout only. Tree+SMOTE scaling preserves the historical preprocessing exception.
+
+Pooled OOF classification metrics are descriptive, not selection criteria. Pooled ROC-AUC is unavailable across independently fitted score scales (especially SVM margins); per-fold AUC is retained.
+
+No seed, threshold, kernel, feature or SMOTE-neighbor search; no full-cohort fit, model deployment or inference configuration change.

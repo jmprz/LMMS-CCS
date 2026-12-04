@@ -1,0 +1,222 @@
+{
+  "logistic_regression__none": [
+    [
+      17,
+      0
+    ],
+    [
+      3,
+      2
+    ]
+  ],
+  "logistic_regression__class_weight": [
+    [
+      14,
+      3
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "logistic_regression__random_over": [
+    [
+      14,
+      3
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "logistic_regression__smote": [
+    [
+      13,
+      4
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "decision_tree__none": [
+    [
+      15,
+      2
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "decision_tree__class_weight": [
+    [
+      12,
+      5
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "decision_tree__random_over": [
+    [
+      15,
+      2
+    ],
+    [
+      3,
+      2
+    ]
+  ],
+  "decision_tree__smote": [
+    [
+      16,
+      1
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "random_forest__none": [
+    [
+      14,
+      3
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "random_forest__class_weight": [
+    [
+      14,
+      3
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "random_forest__random_over": [
+    [
+      13,
+      4
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "random_forest__smote": [
+    [
+      14,
+      3
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "gradient_boosting__none": [
+    [
+      16,
+      1
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "gradient_boosting__random_over": [
+    [
+      16,
+      1
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "gradient_boosting__smote": [
+    [
+      14,
+      3
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "svm__none": [
+    [
+      16,
+      1
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "svm__class_weight": [
+    [
+      12,
+      5
+    ],
+    [
+      1,
+      4
+    ]
+  ],
+  "svm__random_over": [
+    [
+      12,
+      5
+    ],
+    [
+      2,
+      3
+    ]
+  ],
+  "svm__smote": [
+    [
+      12,
+      5
+    ],
+    [
+      1,
+      4
+    ]
+  ],
+  "knn__none": [
+    [
+      16,
+      1
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "knn__random_over": [
+    [
+      16,
+      1
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "knn__smote": [
+    [
+      14,
+      3
+    ],
+    [
+      3,
+      2
+    ]
+  ]
+}

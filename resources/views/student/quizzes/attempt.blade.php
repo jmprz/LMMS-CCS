@@ -418,6 +418,11 @@
                     if (quizSection) quizSection.style.display = 'none';
                     if (resultsSection) {
                         resultsSection.style.display = 'flex';
+                        if (result.recommendation_warning) {
+                            const warning = document.createElement('p'); warning.setAttribute('role','alert');
+                            warning.className = 'rounded-xl bg-amber-50 p-4 text-sm text-amber-900';
+                            warning.textContent = result.recommendation_warning; resultsSection.appendChild(warning);
+                        }
                         resultsSection.removeAttribute('x-cloak');
                         // Manually set the score text
                         const scoreSpan = resultsSection.querySelector('[x-text="score"]');

@@ -1,336 +1,39 @@
 <x-app-layout>
-    <x-slot name="header"></x-slot>
-
-    @php
-        $experimentPayload = $experiments->map(fn($experiment) => [
-            'id' => $experiment->id,
-            'title' => $experiment->title,
-            'status' => $experiment->status,
-            'groups' => $experiment->groups->map(fn($group) => [
-                'id' => $group->id,
-                'type' => $group->group_type,
-                'recommendations_enabled' => (bool) $group->recommendations_enabled,
-                'class' => $group->labSession ? [
-                    'id' => $group->labSession->id,
-                    'subject_name' => $group->labSession->subject_name,
-                    'class_code' => $group->labSession->class_code,
-                    'program' => $group->labSession->program,
-                    'year_level' => $group->labSession->year_level,
-                    'section' => $group->labSession->section,
-                    'faculty_id' => $group->labSession->faculty_id,
-                    'faculty_name' => $group->labSession->faculty?->name,
-                    'student_count' => $group->labSession->students()->count(),
-                ] : null,
-            ])->values(),
-        ])->values();
-    @endphp
-
-    <div class="fixed inset-0 flex overflow-hidden bg-gray-100"
-         x-data="localQuizSimulator(@js($experimentPayload))">
-
-        <aside class="mt-[80px] hidden h-[calc(100vh-80px)] w-64 shrink-0 flex-col justify-between border-r border-gray-300 bg-white md:flex">
-            <nav class="mt-8 flex-1 space-y-2 overflow-y-auto px-4">
-                <p class="mb-2 px-4 text-[10px] font-black uppercase tracking-widest text-gray-400">System Admin</p>
-                <a href="{{ route('admin.dashboard') }}" class="flex items-center rounded-xl px-4 py-2.5 text-xs font-bold text-gray-600 hover:bg-gray-100"><i class="ri-dashboard-line mr-3 text-lg"></i>Dashboard</a>
-                <a href="{{ route('admin.classroom') }}" class="flex items-center rounded-xl px-4 py-2.5 text-xs font-bold text-gray-600 hover:bg-gray-100"><i class="ri-folder-5-line mr-3 text-lg"></i>Classroom</a>
-                <a href="{{ route('admin.users.index') }}" class="flex items-center rounded-xl px-4 py-2.5 text-xs font-bold text-gray-600 hover:bg-gray-100"><i class="ri-user-line mr-3 text-lg"></i>Users</a>
-                 <a href="{{ route('profile.edit') }}"
-                    class="flex items-center py-2.5 px-4 rounded-xl text-xs {{ request()->routeIs('profile.edit') ? 'bg-black text-white font-black' : 'text-gray-600 font-bold hover:bg-gray-100' }} transition">
-                    <i class="ri-settings-5-line mr-3 text-lg"></i> Settings
-                </a>
-                <div class="mx-4 border-t border-gray-100 pt-5 text-[10px] font-black uppercase tracking-widest text-gray-400">Learning Management</div>
-                <a href="{{ route('admin.learning-topics.index') }}" class="flex items-center rounded-xl px-4 py-2.5 text-xs font-bold text-gray-600 hover:bg-gray-100"><i class="ri-price-tag-3-line mr-3 text-lg"></i>Learning Topics</a>
-                <a href="{{ route('admin.learning-resources.index') }}" class="flex items-center rounded-xl px-4 py-2.5 text-xs font-bold text-gray-600 hover:bg-gray-100"><i class="ri-book-open-line mr-3 text-lg"></i>Resource Library</a>
-                <a href="{{ route('admin.research-experiments.index') }}" class="flex items-center rounded-xl px-4 py-2.5 text-xs font-bold text-gray-600 hover:bg-gray-100"><i class="ri-flask-line mr-3 text-lg"></i>Research Experiment</a>
-
-                 @if(app()->environment(['local', 'testing']))
-                    <a href="{{ route('admin.local-quiz-simulator.index') }}"
-                        class="flex items-center rounded-xl px-4 py-2.5 text-xs font-bold {{ request()->routeIs('admin.local-quiz-simulator.*') ? 'bg-[#383838] text-white font-black' : 'text-gray-600 hover:bg-gray-100' }}">
-                        <i class="ri-test-tube-line mr-3 text-lg"></i>
-                        Local Quiz Simulator
-                    </a>
-                @endif
-            </nav>
-            <div class="border-t border-gray-200 bg-gray-50 p-4">
-                <p class="truncate text-xs font-black text-gray-800">{{ auth()->user()->name }}</p>
-                <p class="mt-1 text-[9px] font-black uppercase tracking-widest text-amber-600">Local environment only</p>
-            </div>
-        </aside>
-
-        <main class="mt-[80px] min-w-0 flex-1 overflow-y-auto">
-            <div class="space-y-6 p-4 pb-20 sm:p-8">
-                <div class="rounded-2xl border border-amber-200 bg-amber-50 p-4">
-                    <div class="flex gap-3">
-                        <i class="ri-alert-line mt-0.5 text-xl text-amber-700"></i>
-                        <div>
-                            <p class="text-xs font-black uppercase tracking-widest text-amber-800">Synthetic test data only</p>
-                            <p class="mt-1 text-sm text-amber-900">This page creates synthetic quiz attempts for local testing. Never use these generated results as thesis respondent data.</p>
-                        </div>
-                    </div>
-                </div>
-
-                @if(session('success'))
-                    <div class="rounded-2xl border border-green-200 bg-green-50 p-4 text-sm font-semibold text-green-800">{{ session('success') }}</div>
-                @endif
-
-                @if($errors->any())
-                    <div class="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
-                        <p class="mb-2 font-black">Please review:</p>
-                        <ul class="list-disc space-y-1 pl-5">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>
-                    </div>
-                @endif
-
-                <div>
-                    <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">LMMS / Developer Tools</p>
-                    <h1 class="mt-2 text-3xl font-black uppercase tracking-tight text-[#383838]">Local Quiz Simulator</h1>
-                    <p class="mt-2 max-w-3xl text-sm text-gray-500">Create one equivalent quiz for two research sections, map both to the experiment, then automatically generate synthetic student attempts and run the recommendation pipeline.</p>
-                </div>
-
-                <form method="POST" action="{{ route('admin.local-quiz-simulator.store') }}" class="space-y-6">
-                    @csrf
-
-                    <section class="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
-                        <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">01 / Experiment and classes</p>
-                        <div class="mt-4 grid gap-4 lg:grid-cols-2">
-                            <label class="block">
-                                <span class="text-xs font-black uppercase text-gray-500">Research Experiment</span>
-                                <select name="experiment_id" x-model="experimentId" @change="resetGroups()" required class="mt-2 w-full rounded-xl border-gray-200 text-sm">
-                                    <option value="">Select experiment</option>
-                                    @foreach($experiments as $experiment)
-                                        <option value="{{ $experiment->id }}">{{ $experiment->title }} · {{ strtoupper($experiment->status) }}</option>
-                                    @endforeach
-                                </select>
-                            </label>
-
-                            <label class="block">
-                                <span class="text-xs font-black uppercase text-gray-500">Assessment purpose</span>
-                                <select name="assessment_type" class="mt-2 w-full rounded-xl border-gray-200 text-sm">
-                                    <option value="pretest">Pretest</option>
-                                    <option value="posttest">Posttest</option>
-                                </select>
-                            </label>
-                        </div>
-
-                        <div class="mt-4 grid gap-4 lg:grid-cols-2">
-                            <label class="block">
-                                <span class="text-xs font-black uppercase text-gray-500">Section 1</span>
-                                <select name="group_ids[]" x-model="groupA" required class="mt-2 w-full rounded-xl border-gray-200 text-sm">
-                                    <option value="">Select group</option>
-                                    <template x-for="g in groups" :key="g.id">
-                                        <option :value="g.id" :disabled="String(g.id) === String(groupB)" x-text="groupLabel(g)"></option>
-                                    </template>
-                                </select>
-                            </label>
-
-                            <label class="block">
-                                <span class="text-xs font-black uppercase text-gray-500">Section 2</span>
-                                <select name="group_ids[]" x-model="groupB" required class="mt-2 w-full rounded-xl border-gray-200 text-sm">
-                                    <option value="">Select group</option>
-                                    <template x-for="g in groups" :key="g.id">
-                                        <option :value="g.id" :disabled="String(g.id) === String(groupA)" x-text="groupLabel(g)"></option>
-                                    </template>
-                                </select>
-                            </label>
-                        </div>
-
-                        <div x-show="groupA && groupB" x-cloak class="mt-4 rounded-2xl bg-gray-50 p-4 text-xs text-gray-600">
-                            <p class="font-black uppercase tracking-wider text-gray-500">Validation</p>
-                            <p class="mt-2" x-text="compatibilityMessage"></p>
-                        </div>
-                    </section>
-
-                    <section class="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
-                        <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">02 / Quiz configuration</p>
-                        <div class="mt-4 grid gap-4 lg:grid-cols-3">
-                            <label class="lg:col-span-2 block">
-                                <span class="text-xs font-black uppercase text-gray-500">Quiz title</span>
-                                <input name="title" value="{{ old('title','System Administration Pretest') }}" required class="mt-2 w-full rounded-xl border-gray-200 text-sm">
-                            </label>
-                            <label class="block">
-                                <span class="text-xs font-black uppercase text-gray-500">Time limit</span>
-                                <input type="number" name="time_limit" min="1" max="240" value="{{ old('time_limit',30) }}" required class="mt-2 w-full rounded-xl border-gray-200 text-sm">
-                            </label>
-                        </div>
-
-                        <label class="mt-4 block">
-                            <span class="text-xs font-black uppercase text-gray-500">Learning topic</span>
-                            <select name="learning_topic_id" required class="mt-2 w-full rounded-xl border-gray-200 text-sm">
-                                <option value="">Select standardized topic</option>
-                                @foreach($topics as $topic)
-                                    <option value="{{ $topic->id }}">{{ $topic->name }}</option>
-                                @endforeach
-                            </select>
-                            <span class="mt-1 block text-[11px] text-gray-400">The current LMMS quiz model supports one standardized learning topic per quiz.</span>
-                        </label>
-                    </section>
-
-                    <section class="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                                <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">03 / Questions</p>
-                                <h2 class="mt-1 text-xl font-black text-gray-900">Build test quiz</h2>
-                            </div>
-                            <button type="button" @click="addQuestion()" class="rounded-xl border border-gray-300 px-4 py-2.5 text-xs font-black uppercase text-gray-700 hover:bg-gray-50"><i class="ri-add-line mr-1"></i>Add Question</button>
-                        </div>
-
-                        <div class="mt-5 space-y-4">
-                            <template x-for="(q,index) in questions" :key="q.uid">
-                                <div class="rounded-2xl border border-gray-200 bg-gray-50/70 p-4 sm:p-5">
-                                    <div class="flex flex-wrap items-center justify-between gap-3">
-                                        <div class="flex items-center gap-2">
-                                            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#383838] text-xs font-black text-white" x-text="index+1"></span>
-                                            <select x-model="q.type" :name="`questions[${index}][type]`" @change="normalizeQuestion(q)" class="rounded-xl border-gray-200 text-xs font-black uppercase">
-                                                <option value="multiple">Multiple Choice</option>
-                                                <option value="true_false">True / False</option>
-                                                <option value="select_all">Select All</option>
-                                            </select>
-                                        </div>
-                                        <div class="flex items-center gap-2">
-                                            <input type="number" min="1" max="100" x-model="q.points" :name="`questions[${index}][points]`" class="w-20 rounded-xl border-gray-200 text-xs" title="Points">
-                                            <button type="button" @click="removeQuestion(index)" :disabled="questions.length===1" class="rounded-lg px-2 py-2 text-red-600 disabled:opacity-30"><i class="ri-delete-bin-line"></i></button>
-                                        </div>
-                                    </div>
-
-                                    <textarea x-model="q.text" :name="`questions[${index}][text]`" required rows="2" placeholder="Question text..." class="mt-4 w-full rounded-xl border-gray-200 bg-white text-sm"></textarea>
-
-                                    <div class="mt-4 space-y-2">
-                                        <template x-for="(option,oIndex) in q.options" :key="oIndex">
-                                            <div class="flex items-center gap-3">
-                                                <template x-if="q.type !== 'select_all'">
-                                                    <input type="radio" :name="`correct_visual_${index}`" :checked="String(q.correct)===String(oIndex) || String(q.correct)===String(option)" @change="q.correct = q.type === 'true_false' ? option : oIndex" class="rounded-full border-gray-300 text-gray-900">
-                                                </template>
-                                                <template x-if="q.type === 'select_all'">
-                                                    <input type="checkbox" :checked="q.corrects.includes(oIndex)" @change="toggleCorrect(q,oIndex)" class="rounded border-gray-300 text-gray-900">
-                                                </template>
-                                                <input x-model="q.options[oIndex]" :name="`questions[${index}][options][${oIndex}]`" :readonly="q.type==='true_false'" required class="min-w-0 flex-1 rounded-xl border-gray-200 bg-white text-sm">
-                                            </div>
-                                        </template>
-                                    </div>
-
-                                    <input x-show="q.type !== 'select_all'" type="hidden" :name="`questions[${index}][correct_option]`" :value="q.correct">
-                                    <template x-if="q.type === 'select_all'">
-                                        <div>
-                                            <template x-for="correctIndex in q.corrects" :key="correctIndex">
-                                                <input type="hidden" :name="`questions[${index}][correct_options][]`" :value="correctIndex">
-                                            </template>
-                                        </div>
-                                    </template>
-                                </div>
-                            </template>
-                        </div>
-                    </section>
-
-                    <button type="submit" :disabled="!compatible" class="w-full rounded-2xl bg-[#383838] px-6 py-4 text-sm font-black uppercase tracking-widest text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-40">
-                        Create Paired Local Test Quiz
-                    </button>
-                </form>
-
-                <section class="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm sm:p-7">
-                    <div>
-                        <p class="text-[10px] font-black uppercase tracking-widest text-gray-400">04 / Simulation runner</p>
-                        <h2 class="mt-1 text-xl font-black text-gray-900">Recent local test quizzes</h2>
-                        <p class="mt-2 text-xs text-gray-500">Each pair represents cloned quiz content assigned to two separate sections.</p>
-                    </div>
-
-                    <div class="mt-5 space-y-4">
-                        @forelse($recentPairs as $pairTitle => $pair)
-                            @if($pair->count() >= 2)
-                                @php($pairIds = $pair->take(2)->pluck('id')->values())
-                                <div class="rounded-2xl border border-gray-200 p-4 sm:p-5">
-                                    <div class="flex flex-wrap items-start justify-between gap-4">
-                                        <div>
-                                            <p class="text-sm font-black text-gray-900">{{ $pairTitle }}</p>
-                                            <div class="mt-2 flex flex-wrap gap-2">
-                                                @foreach($pair->take(2) as $quiz)
-                                                    <span class="rounded-lg bg-gray-100 px-2.5 py-1 text-[10px] font-black uppercase text-gray-600">{{ $quiz->labSession?->program }} {{ $quiz->labSession?->year_level }}{{ $quiz->labSession?->section }} · {{ $quiz->labSession?->students()->count() }} students</span>
-                                                @endforeach
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <div class="mt-4 grid gap-3 lg:grid-cols-[1fr_auto_auto]">
-                                        <form method="POST" action="{{ route('admin.local-quiz-simulator.simulate') }}" class="contents">
-                                            @csrf
-                                            @foreach($pairIds as $id)<input type="hidden" name="quiz_ids[]" value="{{ $id }}">@endforeach
-                                            <select name="performance_mode" class="rounded-xl border-gray-200 text-sm">
-                                                <option value="random_answers">Literal random answers</option>
-                                                <option value="mixed" selected>Mixed performance</option>
-                                                <option value="mostly_low">Mostly low scores</option>
-                                                <option value="mostly_high">Mostly high scores</option>
-                                            </select>
-                                            <label class="flex items-center gap-2 rounded-xl border border-gray-200 px-3 text-xs font-bold text-gray-600"><input type="checkbox" name="replace_existing" value="1" class="rounded"> Replace old synthetic attempts</label>
-                                            <button class="rounded-xl bg-green-700 px-4 py-3 text-xs font-black uppercase text-white" onclick="return confirm('Generate synthetic attempts for every enrolled student in both sections?')"><i class="ri-play-line mr-1"></i>Run Simulation</button>
-                                        </form>
-                                    </div>
-
-                                    <form method="POST" action="{{ route('admin.local-quiz-simulator.reset') }}" class="mt-3 text-right" onsubmit="return confirm('Delete only synthetic attempts and recommendations for this quiz pair?')">
-                                        @csrf @method('DELETE')
-                                        @foreach($pairIds as $id)<input type="hidden" name="quiz_ids[]" value="{{ $id }}">@endforeach
-                                        <button class="text-[10px] font-black uppercase text-red-600 underline">Reset synthetic results</button>
-                                    </form>
-                                </div>
-                            @endif
-                        @empty
-                            <div class="rounded-2xl border-2 border-dashed border-gray-200 py-12 text-center text-sm text-gray-400">No local test quiz pairs yet.</div>
-                        @endforelse
-                    </div>
-                </section>
-            </div>
-        </main>
-    </div>
-
-    <script>
-        function localQuizSimulator(experiments) {
-            return {
-                experiments,
-                experimentId: '',
-                groupA: '',
-                groupB: '',
-                questions: [
-                    { uid: Date.now(), type: 'multiple', text: '', points: 1, options: ['', '', '', ''], correct: 0, corrects: [] }
-                ],
-                get groups() {
-                    const e = this.experiments.find(x => String(x.id) === String(this.experimentId));
-                    return e ? e.groups.filter(g => g.class) : [];
-                },
-                get selectedA() { return this.groups.find(g => String(g.id) === String(this.groupA)); },
-                get selectedB() { return this.groups.find(g => String(g.id) === String(this.groupB)); },
-                get compatible() {
-                    if (!this.selectedA || !this.selectedB) return false;
-                    return this.selectedA.class.subject_name === this.selectedB.class.subject_name &&
-                           String(this.selectedA.class.faculty_id) === String(this.selectedB.class.faculty_id);
-                },
-                get compatibilityMessage() {
-                    if (!this.selectedA || !this.selectedB) return 'Select two classes.';
-                    if (this.compatible) return `Compatible: ${this.selectedA.class.subject_name} · Prof. ${this.selectedA.class.faculty_name ?? 'Unknown'}`;
-                    return 'Not compatible: both sections must use the same exact subject name and professor.';
-                },
-                groupLabel(g) {
-                    const c = g.class;
-                    if (!c) return 'Unavailable class';
-                    return `${g.type.toUpperCase()} · ${c.program ?? ''} ${c.year_level ?? ''}${c.section ?? ''} · ${c.subject_name} · ${c.student_count} students`;
-                },
-                resetGroups() { this.groupA=''; this.groupB=''; },
-                addQuestion() {
-                    this.questions.push({ uid: Date.now()+Math.random(), type: 'multiple', text: '', points: 1, options: ['', '', '', ''], correct: 0, corrects: [] });
-                },
-                removeQuestion(index) { if (this.questions.length > 1) this.questions.splice(index,1); },
-                normalizeQuestion(q) {
-                    q.corrects = [];
-                    if (q.type === 'true_false') {
-                        q.options = ['True','False'];
-                        q.correct = 'True';
-                    } else {
-                        q.options = ['', '', '', ''];
-                        q.correct = 0;
-                    }
-                },
-                toggleCorrect(q,index) {
-                    if (q.corrects.includes(index)) q.corrects = q.corrects.filter(i => i !== index);
-                    else q.corrects.push(index);
-                }
-            }
-        }
-    </script>
-    <style>[x-cloak]{display:none!important}</style>
-</x-app-layout>
+<x-slot name="header"></x-slot>
+@php($experimentPayload=$experiments->map(fn($e)=>['id'=>$e->id,'title'=>$e->title,'threshold'=>$e->weak_topic_threshold,'groups'=>$e->groups->map(fn($g)=>['id'=>$g->id,'type'=>$g->group_type,'faculty_id'=>$g->labSession?->faculty_id,'subject_key'=>strtoupper(\Illuminate\Support\Str::slug($g->labSession?->subject_name ?? '', '_')),'label'=>$g->group_type.' · '.$g->labSession?->class_code.' · '.($g->labSession?->students_count??0).' enrolled','count'=>$g->labSession?->students_count??0])->values()])->values())
+@php($topicPayload=$topics->map(fn($t)=>['id'=>$t->id,'name'=>$t->name,'subject_key'=>$t->subject_key,'created_by'=>$t->created_by,'owner_role'=>$t->creator?->role])->values())
+<script src="{{ asset('js/local-experiment-automation.js') }}"></script>
+<div class="fixed inset-0 flex overflow-hidden bg-gray-100" x-data="localExperimentAutomation(@js($experimentPayload), @js($preview['specification'] ?? null), @js(\Illuminate\Support\Arr::except(session()->getOldInput(), ['_token','token','confirmation'])), @js(session('simulation_upload_source')), @js($topicPayload))">
+@include('admin.local-quiz-simulator.sidebar')
+<main class="mt-[80px] min-w-0 flex-1 overflow-y-auto"><div class="space-y-6 p-4 pb-20 sm:p-8">
+<div><p class="text-xs font-bold text-gray-500">LMMS / Developer Tools</p><h1 class="mt-2 text-2xl font-black text-gray-800">Local Quiz Simulator</h1><p class="mt-2 text-sm text-gray-500">Select an experiment and its classes, import or enter questions, map topics, then run. Existing students are roster references only; all responses stay in private simulation files.</p></div>
+<p class="rounded-2xl border border-amber-200 bg-amber-50 p-4 font-bold text-amber-900">SIMULATION &mdash; NOT RESEARCH DATA. Hypothetical responses only. No accounts, classes, genuine scores or consent records are created or changed.</p>
+@if(session('success'))<p class="rounded-xl bg-green-50 p-4 text-green-800">{{ session('success') }}</p>@endif
+@if($errors->any())<ul class="rounded-xl bg-red-50 p-4 text-red-800">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>@endif
+<p x-show="error" x-text="error" role="alert" class="rounded-xl bg-red-50 p-4 text-red-800"></p>
+@if($preview && ($preview['specification']['engine'] ?? null) === \App\Services\RosterQuizSimulation::ENGINE)
+<section class="rounded-3xl border bg-white p-6"><h2 class="text-lg font-bold">Examination preview · no genuine records changed</h2><p class="my-3 text-sm">{{ $preview['specification']['exam']['question_count'] }} questions · {{ $preview['specification']['exam']['choice_count'] }} choices · {{ $preview['specification']['exam']['correct_count'] }} correct choices · {{ $preview['specification']['exam']['total_points'] }} points. Purpose: {{ $preview['specification']['configuration']['purpose'] }}. Roster references: {{ implode(' / ', $preview['specification']['reference']['counts']) }}. Recommendation threshold: {{ $preview['specification']['configuration']['recommendation_threshold'] }}%.</p>
+@foreach($preview['specification']['warnings'] as $warning)<p class="text-xs text-amber-800">{{ $warning }}</p>@endforeach
+<details class="my-3"><summary class="cursor-pointer font-semibold">Review exact examination and mappings (admin only)</summary>@foreach($preview['specification']['exam']['questions'] as $q)<div class="my-3 rounded-xl border p-3 text-sm"><p>{{ $q['number'] }}. {{ $q['text'] }} ({{ $q['points'] }} points)</p>@foreach($q['options'] as $letter=>$text)<p>{{ $letter }}. {{ $text }}</p>@endforeach<p class="font-semibold">Correct choices: {{ implode(', ',$q['answers']) }} · Topic: {{ $preview['specification']['exam']['topics'][$q['number']] ?? 'Legacy composite' }}</p></div>@endforeach</details>
+<form method="POST" action="{{ route('admin.local-quiz-simulator.store') }}">@csrf<input type="hidden" name="token" value="{{ $preview['token'] }}"><label class="flex gap-2 text-sm"><input name="confirmation" type="checkbox" value="1" required>I confirm hypothetical responses for this enrolled roster, stored separately from genuine assessments.</label><button class="mt-3 rounded-xl bg-gray-800 px-4 py-2 font-semibold text-white">Run Simulation</button></form></section>
+@endif
+<form method="POST" action="{{ route('admin.local-quiz-simulator.preview') }}" @submit="prepare($event)" class="space-y-6">@csrf<input type="hidden" name="engine" value="roster-reference-v1"><input type="hidden" name="payload"><input type="hidden" name="input_method" :value="method">
+<section class="rounded-3xl border bg-white p-6"><h2 class="font-bold">1. Existing research experiment and reference groups</h2><p class="mt-2 text-sm text-gray-500">Create the reference experiment with the existing New Experiment button. Its original status, consent, assignments and settings are never modified here.</p><a href="{{ route('admin.research-experiments.index') }}" class="text-sm font-bold text-blue-700 underline">Open Research Experiment</a>
+<div class="mt-4 grid gap-4 md:grid-cols-3"><label>Experiment<select name="experiment_id" x-model="experimentId" @change="groupA='';groupB=''" required class="mt-2 w-full rounded-xl border-gray-200"><option value="">Select experiment</option>@foreach($experiments as $e)<option value="{{ $e->id }}">{{ $e->title }} · {{ $e->status }}</option>@endforeach</select></label>
+@foreach(['A','B'] as $letter)<label>Reference group {{ $letter }}<select name="group_ids[]" x-model="group{{ $letter }}" required class="mt-2 w-full rounded-xl border-gray-200"><option value="">Select assigned group</option><template x-for="g in groups" :key="g.id"><option :value="g.id" x-text="g.label"></option></template></select></label>@endforeach</div><p class="mt-3 text-sm" x-text="selected?'Reference overall threshold: '+selected.threshold+'% (unchanged)':''"></p>
+</section>
+<section class="rounded-3xl border bg-white p-6"><h2 class="font-bold">2. Examination input and editable preview</h2><div class="my-3 flex gap-4"><label><input type="radio" x-model="method" value="manual"> Manual question entry</label><label><input type="radio" x-model="method" value="txt"> Import from TXT</label></div>
+<div x-show="method==='txt'" class="space-y-3 rounded-xl bg-gray-50 p-4"><input type="file" accept=".txt,text/plain" x-ref="examFile" aria-label="Private TXT examination"><label>Points per imported question <input type="number" x-ref="importPoints" min="1" max="100" value="1" class="w-20 rounded-xl border-gray-200"></label><button type="button" :disabled="busy" @click="importFile($refs.examFile,@js(route('admin.local-quiz-simulator.import')),@js(csrf_token()),$refs.importPoints.value)" class="rounded-xl border px-4 py-2">Validate and Preview TXT</button><p class="text-sm">1–200 numbered items, four A–D choices and a Markdown answer-key table. UTF-8 / Windows newlines supported. Upload stays private.</p><template x-if="upload"><p class="text-sm font-semibold" x-text="upload.filename+' · '+upload.question_count+' questions · '+upload.choice_count+' choices · '+upload.correct_count+' valid keys · '+upload.total_points+' points. Preview only.'"></p></template></div>
+<label class="mt-4 block">Topic mapping<select name="topic_mode" x-model="mode" class="ml-3 rounded-xl border-gray-200"><option value="quiz-level-composite">Legacy quiz-level composite</option><option value="question-level">Question-level topics</option></select></label>
+<datalist id="scoped-simulation-topics">@foreach($topics as $topic)<option value="{{ $topic->name }}">{{ $topic->subject_key ?? 'Legacy global topic' }}</option>@endforeach</datalist>
+<div x-show="mode==='question-level'" class="my-4 space-y-3 rounded-xl bg-blue-50 p-4"><p class="text-sm">Type a topic name for automatic authorized resolution, or select an exact compatible catalog entry. Shared administrator topics are allowed. If names are ambiguous, choose the exact existing topic. The genuine topic catalog is never changed.</p><div class="flex flex-wrap gap-2"><input type="number" min="1" x-model="rangeStart" aria-label="First question" class="w-24 rounded-xl border-gray-200"><input type="number" min="1" x-model="rangeEnd" aria-label="Last question" class="w-24 rounded-xl border-gray-200"><input x-model="rangeTopic" @input="rangeTopicId=''" list="scoped-simulation-topics" placeholder="Topic" class="rounded-xl border-gray-200"><select x-model="rangeTopicId" @change="chooseRangeTopic()" aria-label="Existing topic for bulk range" class="rounded-xl border-gray-200"><option value="">Automatic by name</option><template x-for="t in compatibleTopics" :key="t.id"><option :value="t.id" x-text="'#'+t.id+' '+t.name+' ('+(t.subject_key||'shared admin catalog')+'; '+t.owner_role+')'"></option></template></select><button @click="applyRange()" type="button" class="rounded-xl border bg-white px-3 py-2">Assign Range</button></div><p class="text-sm" x-text="mappingComplete?'Mapping complete':questions.filter(q=>q.topic.trim()).length+' / '+questions.length+' items mapped'"></p><p class="text-xs">Docker ranges: 1-10 Fundamentals; 11-20 Images and Containers; 21-30 Commands; 31-40 Storage and Networking; 41-50 Dockerfile and Docker Compose. Enter the intended topic names explicitly.</p></div>
+<div class="max-h-[36rem] space-y-3 overflow-y-auto"><template x-for="(q,i) in questions" :key="i"><div class="rounded-xl border p-4"><div class="flex gap-3"><strong x-text="'Question '+(i+1)"></strong><button type="button" @click="if(questions.length>1){questions.splice(i,1);ranges=[]}" class="ml-auto text-sm text-red-700">Remove</button></div><textarea x-model="q.text" required maxlength="4000" placeholder="Original question text" class="my-3 w-full rounded-xl border-gray-200"></textarea><div class="flex flex-wrap gap-3"><select x-model="q.type" @change="q.answers=['A']" class="rounded-xl border-gray-200"><option value="multiple">Multiple choice</option><option value="true_false">True / false</option><option value="select_all">Select all</option></select><label>Points <input type="number" min="1" max="100" x-model.number="q.points" class="w-20 rounded-xl border-gray-200"></label><input x-show="mode==='question-level'" x-model="q.topic" @input="q.topic_id='';ranges=[]" list="scoped-simulation-topics" placeholder="Question topic" class="rounded-xl border-gray-200"><select x-show="mode==='question-level'" x-model="q.topic_id" @change="chooseTopic(q)" aria-label="Compatible existing question topic" class="rounded-xl border-gray-200"><option value="">Automatic by name</option><template x-for="t in compatibleTopics" :key="t.id"><option :value="t.id" x-text="'#'+t.id+' '+t.name+' ('+(t.subject_key||'shared admin catalog')+'; '+t.owner_role+')'"></option></template></select></div><template x-for="(option,j) in q.options" :key="j"><label class="mt-2 flex items-center gap-3"><input type="checkbox" :value="String.fromCharCode(65+j)" x-model="q.answers" aria-label="Correct choice"><span x-text="String.fromCharCode(65+j)"></span><input x-model="q.options[j]" required maxlength="255" class="w-full rounded-xl border-gray-200"></label></template><div class="mt-3 flex flex-wrap gap-2"><button type="button" @click="if(q.options.length<8)q.options.push('')" class="rounded-lg border px-3 py-1 text-xs">Add Choice</button><button type="button" @click="if(q.options.length>2){q.answers=q.answers.filter(a=>a!==String.fromCharCode(64+q.options.length));q.options.pop()}" class="rounded-lg border px-3 py-1 text-xs">Remove Last Choice</button><button type="button" x-show="q.type==='true_false'" @click="q.options=['True','False'];q.answers=['A']" class="rounded-lg border px-3 py-1 text-xs">Explicitly replace with True / False choices</button></div><p class="mt-2 text-xs text-gray-500">Select one correct choice for multiple/true-false; multiple choices for select-all. To use true/false, edit choices accordingly. No source wording is rewritten automatically.</p></div></template></div><button type="button" @click="add()" class="mt-3 rounded-xl border px-4 py-2">Add Question</button><p class="mt-3 text-sm" x-text="questions.length+' questions · '+points+' total points'"></p>
+</section>
+<section class="rounded-3xl border bg-white p-6"><h2 class="font-bold">3. Simulate assessments</h2>
+<label class="mt-4 block">Assessment purpose<select name="purpose" class="mt-2 w-full rounded-xl border-gray-200"><option value="both">Both pre-test and post-test</option><option value="pretest" @selected(old('purpose')==='pretest')>Pre-test only</option><option value="posttest" @selected(old('purpose')==='posttest')>Post-test only</option></select></label>
+<p class="mt-3 text-sm text-gray-500">All enrolled student-role memberships in the selected classes are referenced. Simulation timing is automatic and execution is immediate. No database initialization, additional accounts or separate login is needed.</p>
+<details class="mt-4"><summary class="cursor-pointer font-semibold">Optional simulation settings</summary><div class="mt-3 space-y-3"><label class="block">Reproducible seed <input name="seed" type="number" min="0" max="2147483647" value="{{ old('seed',42) }}" class="rounded-xl border-gray-200"></label><label class="block"><input type="checkbox" name="missing_scenarios" value="1" @checked(old('missing_scenarios',1))> Include missing pre/post responses</label><label class="block"><input type="checkbox" name="engagement_scenarios" value="1" @checked(old('engagement_scenarios',1))> Simulate full / partial / no resource engagement</label><p class="text-xs text-gray-500">Identical scenario rules apply to both groups. Only matching resources are suggested; none are invented. Resource use is simulated, not actual student activity.</p></div></details></section>
+<button class="rounded-xl bg-gray-800 px-5 py-3 font-bold text-white" :disabled="busy">Review and Run Simulation</button>
+</form>
+<section class="rounded-3xl border bg-white p-6"><h2 class="font-bold">Simulation History / Isolated Run History</h2><div class="overflow-x-auto"><table class="mt-4 w-full text-left text-sm"><thead><tr><th class="p-3">Run</th><th>State</th><th>Roster / synthetic counts</th><th>Actions</th></tr></thead><tbody>@forelse($history as $run)<tr class="border-t"><td class="p-3">{{ $run['run_id'] }}</td><td>{{ $run['state'] }}</td><td>{{ implode(' / ',$run['counts']) }}</td><td><a class="font-bold text-blue-700 underline" href="{{ route(!empty($run['archive'])?'admin.local-quiz-simulator.archive':'admin.local-quiz-simulator.results',$run['run_id']) }}">View Simulation Results</a></td></tr>@empty<tr><td colspan="4" class="p-5 text-gray-500">No completed web runs. Previous simulations remain available as read-only reports.</td></tr>@endforelse</tbody></table></div></section>
+</div></main></div></x-app-layout>

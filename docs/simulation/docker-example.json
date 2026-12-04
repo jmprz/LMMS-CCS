@@ -1,0 +1,15 @@
+{
+  "topic_mode": "quiz-level-composite",
+  "subject_name": "Systems Administration and Maintenance",
+  "quiz_topic": "Docker Comprehensive Assessment",
+  "program": "BSIT",
+  "recommendation_threshold": 70,
+  "time_limit": 60,
+  "resources": [
+    {
+      "title": "Docker Getting Started — simulation mapping",
+      "url": "https://docs.docker.com/get-started/",
+      "approved_for_simulation": true
+    }
+  ]
+}

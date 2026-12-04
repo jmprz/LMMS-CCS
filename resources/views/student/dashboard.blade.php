@@ -269,6 +269,10 @@
                     </p>
                 </div>
 
+                @if(app()->environment('local') && in_array(request()->ip(), ['127.0.0.1', '::1'], true))
+                    @include('research-ml.dashboard-card', ['support' => $riskSupport ?? null])
+                @endif
+
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
 
                     <div class="lg:col-span-2 space-y-6">

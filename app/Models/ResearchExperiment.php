@@ -17,11 +17,13 @@ class ResearchExperiment extends Model
         'intervention_ends_at',
         'status',
         'created_by',
+        'personalization_policy',
     ];
 
     protected function casts(): array
     {
         return [
+            'personalization_policy' => 'array',
             'weak_topic_threshold' => 'decimal:2',
             'intervention_starts_at' => 'datetime',
             'intervention_ends_at' => 'datetime',

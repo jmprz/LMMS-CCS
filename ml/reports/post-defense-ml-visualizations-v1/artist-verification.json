@@ -1,0 +1,719 @@
+[
+  {
+    "figure": "figure-4-1-baseline-performance",
+    "kind": "bar_widths",
+    "metric": "recall_sensitivity",
+    "candidates": [
+      "logistic_regression",
+      "decision_tree",
+      "random_forest",
+      "gradient_boosting",
+      "svm",
+      "knn"
+    ],
+    "values": [
+      0.2966666666666667,
+      0.21833333333333332,
+      0.41500000000000004,
+      0.37,
+      0.3916666666666667,
+      0.5816666666666667
+    ]
+  },
+  {
+    "figure": "figure-4-1-baseline-performance",
+    "kind": "bar_widths",
+    "metric": "balanced_accuracy",
+    "candidates": [
+      "logistic_regression",
+      "decision_tree",
+      "random_forest",
+      "gradient_boosting",
+      "svm",
+      "knn"
+    ],
+    "values": [
+      0.5722619047619047,
+      0.45791666666666664,
+      0.5658928571428572,
+      0.49458333333333326,
+      0.6022023809523811,
+      0.6529761904761905
+    ]
+  },
+  {
+    "figure": "figure-4-1-baseline-performance",
+    "kind": "bar_widths",
+    "metric": "f1",
+    "candidates": [
+      "logistic_regression",
+      "decision_tree",
+      "random_forest",
+      "gradient_boosting",
+      "svm",
+      "knn"
+    ],
+    "values": [
+      0.2966666666666667,
+      0.19444444444444442,
+      0.40499999999999997,
+      0.3362121212121212,
+      0.3488095238095238,
+      0.44666666666666666
+    ]
+  },
+  {
+    "figure": "figure-4-2-svm-strategies",
+    "kind": "bar_widths",
+    "metric": "recall_sensitivity",
+    "candidates": [
+      "svm_random_over",
+      "svm_selected_smote",
+      "svm_selected_weighted"
+    ],
+    "values": [
+      0.755,
+      0.7466666666666667,
+      0.7216666666666667
+    ]
+  },
+  {
+    "figure": "figure-4-2-svm-strategies",
+    "kind": "bar_widths",
+    "metric": "balanced_accuracy",
+    "candidates": [
+      "svm_random_over",
+      "svm_selected_smote",
+      "svm_selected_weighted"
+    ],
+    "values": [
+      0.6523214285714285,
+      0.6681547619047619,
+      0.6456547619047619
+    ]
+  },
+  {
+    "figure": "figure-4-2-svm-strategies",
+    "kind": "bar_widths",
+    "metric": "f1",
+    "candidates": [
+      "svm_random_over",
+      "svm_selected_smote",
+      "svm_selected_weighted"
+    ],
+    "values": [
+      0.5032539682539683,
+      0.4921428571428571,
+      0.46992063492063496
+    ]
+  },
+  {
+    "figure": "figure-4-3-smote-pooled-oof-confusion",
+    "kind": "heatmap_array",
+    "values": [
+      [
+        32,
+        22
+      ],
+      [
+        11,
+        21
+      ]
+    ]
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "logistic_regression",
+    "metric": "recall_sensitivity",
+    "values": [
+      0.0,
+      0.25,
+      0.0,
+      0.5,
+      0.25,
+      0.2,
+      0.16666666666666666,
+      1.0,
+      0.0,
+      0.6
+    ],
+    "mean": 0.2966666666666667
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "decision_tree",
+    "metric": "recall_sensitivity",
+    "values": [
+      0.0,
+      0.25,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.3333333333333333,
+      1.0,
+      0.0,
+      0.6
+    ],
+    "mean": 0.21833333333333332
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "random_forest",
+    "metric": "recall_sensitivity",
+    "values": [
+      0.0,
+      0.5,
+      0.0,
+      0.5,
+      0.25,
+      0.6,
+      0.5,
+      1.0,
+      0.0,
+      0.8
+    ],
+    "mean": 0.41500000000000004
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "gradient_boosting",
+    "metric": "recall_sensitivity",
+    "values": [
+      0.0,
+      0.5,
+      0.0,
+      0.5,
+      0.0,
+      0.6,
+      0.5,
+      1.0,
+      0.0,
+      0.6
+    ],
+    "mean": 0.37
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "svm",
+    "metric": "recall_sensitivity",
+    "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.5,
+      0.25,
+      0.4,
+      0.16666666666666666,
+      1.0,
+      1.0,
+      0.6
+    ],
+    "mean": 0.3916666666666667
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "knn",
+    "metric": "recall_sensitivity",
+    "values": [
+      0.0,
+      0.75,
+      1.0,
+      0.5,
+      0.0,
+      0.6,
+      0.16666666666666666,
+      1.0,
+      1.0,
+      0.8
+    ],
+    "mean": 0.5816666666666667
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "svm_random_over",
+    "metric": "recall_sensitivity",
+    "values": [
+      0.3333333333333333,
+      0.75,
+      1.0,
+      1.0,
+      0.5,
+      1.0,
+      0.16666666666666666,
+      1.0,
+      1.0,
+      0.8
+    ],
+    "mean": 0.755
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "svm_selected_smote",
+    "metric": "recall_sensitivity",
+    "values": [
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.5,
+      1.0,
+      0.16666666666666666,
+      1.0,
+      1.0,
+      0.8
+    ],
+    "mean": 0.7466666666666667
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "svm_selected_weighted",
+    "metric": "recall_sensitivity",
+    "values": [
+      0.0,
+      0.75,
+      1.0,
+      1.0,
+      0.5,
+      1.0,
+      0.16666666666666666,
+      1.0,
+      1.0,
+      0.8
+    ],
+    "mean": 0.7216666666666667
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "logistic_regression",
+    "metric": "balanced_accuracy",
+    "values": [
+      0.5,
+      0.625,
+      0.375,
+      0.6785714285714286,
+      0.525,
+      0.6,
+      0.3333333333333333,
+      0.7857142857142857,
+      0.5,
+      0.8
+    ],
+    "mean": 0.5722619047619047
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "decision_tree",
+    "metric": "balanced_accuracy",
+    "values": [
+      0.4166666666666667,
+      0.525,
+      0.1875,
+      0.42857142857142855,
+      0.4,
+      0.5,
+      0.41666666666666663,
+      0.8571428571428572,
+      0.21428571428571427,
+      0.6333333333333333
+    ],
+    "mean": 0.45791666666666664
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "random_forest",
+    "metric": "balanced_accuracy",
+    "values": [
+      0.4166666666666667,
+      0.55,
+      0.3125,
+      0.75,
+      0.525,
+      0.8,
+      0.5,
+      0.7857142857142857,
+      0.2857142857142857,
+      0.7333333333333334
+    ],
+    "mean": 0.5658928571428572
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "gradient_boosting",
+    "metric": "balanced_accuracy",
+    "values": [
+      0.25,
+      0.55,
+      0.3125,
+      0.6785714285714286,
+      0.4,
+      0.8,
+      0.25,
+      0.7857142857142857,
+      0.2857142857142857,
+      0.6333333333333333
+    ],
+    "mean": 0.49458333333333326
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "svm",
+    "metric": "balanced_accuracy",
+    "values": [
+      0.5,
+      0.5,
+      0.4375,
+      0.75,
+      0.525,
+      0.7,
+      0.3333333333333333,
+      0.9285714285714286,
+      0.7142857142857143,
+      0.6333333333333333
+    ],
+    "mean": 0.6022023809523811
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "knn",
+    "metric": "balanced_accuracy",
+    "values": [
+      0.4166666666666667,
+      0.775,
+      0.875,
+      0.75,
+      0.4,
+      0.675,
+      0.3333333333333333,
+      0.8571428571428572,
+      0.7142857142857143,
+      0.7333333333333334
+    ],
+    "mean": 0.6529761904761905
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "svm_random_over",
+    "metric": "balanced_accuracy",
+    "values": [
+      0.5833333333333334,
+      0.575,
+      0.8125,
+      0.7857142857142857,
+      0.45,
+      0.75,
+      0.3333333333333333,
+      0.7857142857142857,
+      0.7142857142857143,
+      0.7333333333333334
+    ],
+    "mean": 0.6523214285714285
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "svm_selected_smote",
+    "metric": "balanced_accuracy",
+    "values": [
+      0.4166666666666667,
+      0.9,
+      0.8125,
+      0.7857142857142857,
+      0.45,
+      0.75,
+      0.3333333333333333,
+      0.7857142857142857,
+      0.7142857142857143,
+      0.7333333333333334
+    ],
+    "mean": 0.6681547619047619
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "svm_selected_weighted",
+    "metric": "balanced_accuracy",
+    "values": [
+      0.4166666666666667,
+      0.675,
+      0.8125,
+      0.7857142857142857,
+      0.45,
+      0.75,
+      0.3333333333333333,
+      0.7857142857142857,
+      0.7142857142857143,
+      0.7333333333333334
+    ],
+    "mean": 0.6456547619047619
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "logistic_regression",
+    "metric": "f1",
+    "values": [
+      0.0,
+      0.4,
+      0.0,
+      0.5,
+      0.3333333333333333,
+      0.3333333333333333,
+      0.25,
+      0.4,
+      0.0,
+      0.75
+    ],
+    "mean": 0.2966666666666667
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "decision_tree",
+    "metric": "f1",
+    "values": [
+      0.0,
+      0.3333333333333333,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.4444444444444444,
+      0.5,
+      0.0,
+      0.6666666666666666
+    ],
+    "mean": 0.19444444444444442
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "random_forest",
+    "metric": "f1",
+    "values": [
+      0.0,
+      0.5,
+      0.0,
+      0.6666666666666666,
+      0.3333333333333333,
+      0.75,
+      0.6,
+      0.4,
+      0.0,
+      0.8
+    ],
+    "mean": 0.40499999999999997
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "gradient_boosting",
+    "metric": "f1",
+    "values": [
+      0.0,
+      0.5,
+      0.0,
+      0.5,
+      0.0,
+      0.75,
+      0.5454545454545454,
+      0.4,
+      0.0,
+      0.6666666666666666
+    ],
+    "mean": 0.3362121212121212
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "svm",
+    "metric": "f1",
+    "values": [
+      0.0,
+      0.0,
+      0.0,
+      0.6666666666666666,
+      0.3333333333333333,
+      0.5714285714285714,
+      0.25,
+      0.6666666666666666,
+      0.3333333333333333,
+      0.6666666666666666
+    ],
+    "mean": 0.3488095238095238
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "knn",
+    "metric": "f1",
+    "values": [
+      0.0,
+      0.75,
+      0.5,
+      0.6666666666666666,
+      0.0,
+      0.6666666666666666,
+      0.25,
+      0.5,
+      0.3333333333333333,
+      0.8
+    ],
+    "mean": 0.44666666666666666
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "svm_random_over",
+    "metric": "f1",
+    "values": [
+      0.4,
+      0.6,
+      0.4,
+      0.5714285714285714,
+      0.4444444444444444,
+      0.8333333333333334,
+      0.25,
+      0.4,
+      0.3333333333333333,
+      0.8
+    ],
+    "mean": 0.5032539682539683
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "svm_selected_smote",
+    "metric": "f1",
+    "values": [
+      0.0,
+      0.8888888888888888,
+      0.4,
+      0.5714285714285714,
+      0.4444444444444444,
+      0.8333333333333334,
+      0.25,
+      0.4,
+      0.3333333333333333,
+      0.8
+    ],
+    "mean": 0.4921428571428571
+  },
+  {
+    "figure": "figure-4-4-fold-variability",
+    "kind": "fold_points_and_mean",
+    "candidate": "svm_selected_weighted",
+    "metric": "f1",
+    "values": [
+      0.0,
+      0.6666666666666666,
+      0.4,
+      0.5714285714285714,
+      0.4444444444444444,
+      0.8333333333333334,
+      0.25,
+      0.4,
+      0.3333333333333333,
+      0.8
+    ],
+    "mean": 0.46992063492063496
+  },
+  {
+    "figure": "figure-4-5-smote-permutation-importance",
+    "kind": "importance_points_and_sd",
+    "metric": "recall_sensitivity",
+    "features": [
+      "late_submission_count",
+      "quiz_attempt_count",
+      "reading_avg_seconds",
+      "reading_total_seconds",
+      "task_avg",
+      "activity_count",
+      "submission_rate",
+      "quiz_avg",
+      "material_session_count",
+      "materials_accessed"
+    ],
+    "values_pp": [
+      14.679999999999998,
+      7.906666666666666,
+      1.025,
+      0.975,
+      2.4149999999999996,
+      0.8749999999999999,
+      -0.25999999999999995,
+      0.0,
+      -1.7499999999999998,
+      0.7349999999999993
+    ],
+    "fold_population_sd_pp": [
+      19.92806061813342,
+      21.456896327288344,
+      3.075,
+      2.9250000000000003,
+      3.952850237486869,
+      1.8208857734630144,
+      0.7799999999999999,
+      0.0,
+      5.250000000000001,
+      8.053075499459815
+    ]
+  },
+  {
+    "figure": "figure-4-5-smote-permutation-importance",
+    "kind": "importance_points_and_sd",
+    "metric": "balanced_accuracy",
+    "features": [
+      "late_submission_count",
+      "quiz_attempt_count",
+      "reading_avg_seconds",
+      "reading_total_seconds",
+      "task_avg",
+      "activity_count",
+      "submission_rate",
+      "quiz_avg",
+      "material_session_count",
+      "materials_accessed"
+    ],
+    "values_pp": [
+      10.119702380952381,
+      6.8723809523809525,
+      1.0296428571428575,
+      0.8015476190476196,
+      0.6976785714285714,
+      0.27458333333333335,
+      0.18666666666666698,
+      -0.49880952380952376,
+      -1.4657142857142855,
+      -1.8450000000000004
+    ],
+    "fold_population_sd_pp": [
+      11.597957264189061,
+      11.649558371919984,
+      2.1554037750902904,
+      1.89460012967395,
+      2.031810487820744,
+      0.8017698521604145,
+      0.560000000000001,
+      1.3170180578207153,
+      3.306736784696554,
+      9.109849065709048
+    ]
+  }
+]

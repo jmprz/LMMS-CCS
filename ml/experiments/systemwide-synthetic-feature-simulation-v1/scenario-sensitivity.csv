@@ -1,0 +1,4 @@
+scenario_id,seed,real_rows,unique_real_students,task_overlay_rows,simulated_overlay_cells,source_missing_cells,effective_missing_cells,source_numeric_profiles,effective_numeric_profiles,hypothetical_new_task_opportunities_per_class,hypothetical_participation_p
+sparse_new_opportunities,42,455,446,170,264,1067,803,191,262,2,0.35
+moderate_new_opportunities,42,455,446,170,333,1067,734,191,316,3,0.65
+dense_new_opportunities,42,455,446,170,340,1067,727,191,320,4,0.9

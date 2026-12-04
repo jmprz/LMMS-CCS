@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "baseline_reconstruction_discrepancies": 0,
+  "model_fits": 30,
+  "additional_fits_during_verification": 0,
+  "signed_drop_values_independently_checked": 210000,
+  "fold_feature_records_checked": 300,
+  "summary_records_checked": 210,
+  "genuine_validation_perturbation_sets": 30000,
+  "permutations_validated": 10000,
+  "metrics_per_set": 7,
+  "independent_aggregation_tolerance": 1e-14,
+  "protected_source_files_verified": 866,
+  "protected_source_files_changed": 0,
+  "tiny_floating_point_metric_records": 49,
+  "constant_feature_roundoff_records": [
+    {
+      "candidate": "svm_selected_smote",
+      "fold": 2,
+      "feature": "quiz_attempt_count",
+      "metric": "roc_auc",
+      "maximum_absolute_drop": 1.1102230246251565e-16
+    },
+    {
+      "candidate": "svm_selected_smote",
+      "fold": 2,
+      "feature": "submission_rate",
+      "metric": "roc_auc",
+      "maximum_absolute_drop": 1.1102230246251565e-16
+    },
+    {
+      "candidate": "svm_selected_smote",
+      "fold": 4,
+      "feature": "submission_rate",
+      "metric": "roc_auc",
+      "maximum_absolute_drop": 1.1102230246251565e-16
+    },
+    {
+      "candidate": "svm_selected_smote",
+      "fold": 5,
+      "feature": "task_avg",
+      "metric": "roc_auc",
+      "maximum_absolute_drop": 5.551115123125783e-17
+    },
+    {
+      "candidate": "svm_selected_weighted",
+      "fold": 2,
+      "feature": "quiz_attempt_count",
+      "metric": "roc_auc",
+      "maximum_absolute_drop": 1.1102230246251565e-16
+    },
+    {
+      "candidate": "svm_selected_weighted",
+      "fold": 2,
+      "feature": "submission_rate",
+      "metric": "roc_auc",
+      "maximum_absolute_drop": 1.1102230246251565e-16
+    },
+    {
+      "candidate": "svm_selected_weighted",
+      "fold": 4,
+      "feature": "submission_rate",
+      "metric": "roc_auc",
+      "maximum_absolute_drop": 1.1102230246251565e-16
+    }
+  ],
+  "numeric_caveat": "Raw signed drops, including negative values and approximately 1e-16 AUC roundoff, are retained. Values below the 1e-12 baseline reproduction tolerance have no substantive interpretation; near-zero exact rank/sign counts are numerically fragile. No clipping or effect-significance threshold is applied.",
+  "validation_students": "86 genuine development students; 8-9 per fold; no synthetic or holdout evaluation rows",
+  "new_labels": 0,
+  "database_access": false,
+  "configuration_finalized": false
+}

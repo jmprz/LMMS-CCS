@@ -1,0 +1,4457 @@
+[
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_avg",
+    "feature_b": "quiz_attempt_count",
+    "pairwise_available_n": 75,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_avg",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 37,
+    "pearson": 0.14170248818624553,
+    "spearman": 0.18884163713358074,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 38,
+    "pearson": 0.21582730508036482,
+    "spearman": 0.21514153757574792,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 75,
+    "pearson": 0.24152214459346882,
+    "spearman": 0.2799609854458204,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 75,
+    "pearson": 0.1176877758515745,
+    "spearman": 0.13246981683903353,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 75,
+    "pearson": 0.2130981734558891,
+    "spearman": 0.16527981330053013,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 75,
+    "pearson": 0.20852172826995552,
+    "spearman": 0.22611644353127458,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 21,
+    "pearson": 0.22603707148424138,
+    "spearman": 0.07044987372055635,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 75,
+    "pearson": 0.34124763192693947,
+    "spearman": 0.37651094520925865,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 40,
+    "pearson": -0.09092135975639659,
+    "spearman": -0.05542148981288751,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 42,
+    "pearson": 0.3083274062967552,
+    "spearman": 0.308327406296755,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 86,
+    "pearson": 0.2089897163715045,
+    "spearman": 0.2089897163715047,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 86,
+    "pearson": 0.2660913333822609,
+    "spearman": 0.26609133338226076,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 86,
+    "pearson": 0.20912341200998047,
+    "spearman": 0.26258390871380255,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 86,
+    "pearson": 0.08614070205786004,
+    "spearman": 0.2084001069427673,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 21,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 86,
+    "pearson": 0.567740828699894,
+    "spearman": 0.5614796848697312,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "task_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 40,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "task_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 40,
+    "pearson": 0.06573827785585623,
+    "spearman": 0.1274987584868838,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "task_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 40,
+    "pearson": -0.06895671107174106,
+    "spearman": -0.06241241010485602,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "task_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 40,
+    "pearson": 0.06158512356993345,
+    "spearman": -0.037747175895650145,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "task_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 40,
+    "pearson": -0.1264130334359925,
+    "spearman": 0.06565023034680703,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "task_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 8,
+    "pearson": -0.5696592090804312,
+    "spearman": -0.1259881576697424,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "task_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 40,
+    "pearson": 0.07664860846552828,
+    "spearman": 0.04586604799442998,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "submission_rate",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 42,
+    "pearson": 0.8062257748298552,
+    "spearman": 0.806225774829855,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "submission_rate",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 42,
+    "pearson": 0.13319885691653283,
+    "spearman": 0.13319885691653274,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "submission_rate",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 42,
+    "pearson": 0.0977355554850442,
+    "spearman": 0.13227845578042988,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 42,
+    "pearson": 0.05782358162049568,
+    "spearman": 0.1076763804116331,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 8,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "submission_rate",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 42,
+    "pearson": 0.45659183588708385,
+    "spearman": 0.4347075770139692,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "late_submission_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 86,
+    "pearson": -0.08462108916100489,
+    "spearman": -0.08462108916100501,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "late_submission_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 86,
+    "pearson": -0.047419733400015186,
+    "spearman": -0.0880813282097284,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 86,
+    "pearson": 0.1205269380554029,
+    "spearman": -0.0546536850407302,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 21,
+    "pearson": 0.26731756965444164,
+    "spearman": 0.15389066307718666,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "late_submission_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 86,
+    "pearson": 0.535999006218498,
+    "spearman": 0.605209271822373,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "materials_accessed",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 86,
+    "pearson": 0.7859083922495076,
+    "spearman": 0.9868187188816874,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 86,
+    "pearson": 0.32372607165717904,
+    "spearman": 0.7831901336049321,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 21,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "materials_accessed",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 86,
+    "pearson": 0.5541870960927138,
+    "spearman": 0.537857560850538,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 86,
+    "pearson": 0.3730581278505265,
+    "spearman": 0.7864476315337066,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 21,
+    "pearson": -0.13617377238196118,
+    "spearman": -0.3085817105156709,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "material_session_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 86,
+    "pearson": 0.6618952962346379,
+    "spearman": 0.5646695092789916,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 21,
+    "pearson": 0.9363315831650357,
+    "spearman": 0.9446982623787074,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 86,
+    "pearson": 0.3538663509681388,
+    "spearman": 0.6367040695743892,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "development_86",
+    "feature_a": "reading_avg_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 21,
+    "pearson": 0.021592055488786187,
+    "spearman": 0.03713089503448662,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_avg",
+    "feature_b": "quiz_attempt_count",
+    "pairwise_available_n": 66,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_avg",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 29,
+    "pearson": 0.006179863662124079,
+    "spearman": -0.004413417216248304,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 30,
+    "pearson": 0.21093324464449123,
+    "spearman": 0.21803799657701511,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 66,
+    "pearson": 0.16914559484941166,
+    "spearman": 0.20341672149146653,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 66,
+    "pearson": 0.12245291751042225,
+    "spearman": 0.1379242112644275,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 66,
+    "pearson": 0.19831401087891276,
+    "spearman": 0.16585978168695203,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 66,
+    "pearson": 0.1926962097469633,
+    "spearman": 0.21817873142747263,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": 0.2580983880428418,
+    "spearman": 0.05521486530042348,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 66,
+    "pearson": 0.29129797725101897,
+    "spearman": 0.320563905711464,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 32,
+    "pearson": -0.11261415696280586,
+    "spearman": -0.07702283825049336,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 34,
+    "pearson": 0.2966830519819648,
+    "spearman": 0.296683051981965,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.18378646877737426,
+    "spearman": 0.18378646877737448,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 77,
+    "pearson": 0.28306925853614895,
+    "spearman": 0.28306925853614895,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.2457470280448489,
+    "spearman": 0.2795584227924423,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.08449009508040238,
+    "spearman": 0.22288165547682934,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.6001661589619222,
+    "spearman": 0.5810800499306249,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "task_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 32,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "task_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 32,
+    "pearson": 0.06694262847269351,
+    "spearman": 0.12903225806451613,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "task_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 32,
+    "pearson": -0.05868830272850544,
+    "spearman": -0.05184758473652126,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "task_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 32,
+    "pearson": -0.006174865919173581,
+    "spearman": -0.037096774193548385,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "task_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 32,
+    "pearson": -0.20970706943467649,
+    "spearman": -0.010710119959905928,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "task_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 6,
+    "pearson": -0.5385235731522473,
+    "spearman": -0.20701966780270628,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "task_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 32,
+    "pearson": -0.02119572417038131,
+    "spearman": -0.03076588129347751,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "submission_rate",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 34,
+    "pearson": 0.8036375634160796,
+    "spearman": 0.8036375634160796,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "submission_rate",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 34,
+    "pearson": 0.1386750490563073,
+    "spearman": 0.1386750490563073,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "submission_rate",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 34,
+    "pearson": 0.13144640351332187,
+    "spearman": 0.138129235668458,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 34,
+    "pearson": 0.05757876866233768,
+    "spearman": 0.11502484955530108,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 6,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "submission_rate",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 34,
+    "pearson": 0.5411970812583573,
+    "spearman": 0.46912954091960357,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "late_submission_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 77,
+    "pearson": -0.11677925099125226,
+    "spearman": -0.11677925099125226,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "late_submission_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": -0.1489448004107234,
+    "spearman": -0.1276618410379929,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.10440388059508884,
+    "spearman": -0.072286998380015,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": 0.3251431376515575,
+    "spearman": 0.15511146450629376,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "late_submission_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.5137268374446481,
+    "spearman": 0.5750082177964729,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "materials_accessed",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.8681515941211473,
+    "spearman": 0.9875972553082507,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.2984785261293668,
+    "spearman": 0.7873749930650508,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "materials_accessed",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.556035360366196,
+    "spearman": 0.5371596382270858,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.18883559400713865,
+    "spearman": 0.7810727604992507,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": -0.2298049934080589,
+    "spearman": -0.5414353243013249,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "material_session_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.6029699392888196,
+    "spearman": 0.5600484723593702,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": 0.9997932194196414,
+    "spearman": 0.9313998578254556,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.25452770658818097,
+    "spearman": 0.6358671756181364,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_1",
+    "feature_a": "reading_avg_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 19,
+    "pearson": 0.03853301159055406,
+    "spearman": -0.04409036855872402,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_avg",
+    "feature_b": "quiz_attempt_count",
+    "pairwise_available_n": 66,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_avg",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 33,
+    "pearson": 0.29176506816248243,
+    "spearman": 0.2945204524254082,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 34,
+    "pearson": 0.25605229761659015,
+    "spearman": 0.2476763804624557,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 66,
+    "pearson": 0.270759190090575,
+    "spearman": 0.31398401598222764,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 66,
+    "pearson": 0.06253949447471539,
+    "spearman": 0.07698647485362306,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 66,
+    "pearson": 0.18586811414456844,
+    "spearman": 0.11667629377877253,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 66,
+    "pearson": 0.21395558734281744,
+    "spearman": 0.1924455964641329,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 17,
+    "pearson": 0.2627632964605174,
+    "spearman": 0.02832912974224946,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 66,
+    "pearson": 0.3419593078844155,
+    "spearman": 0.38353646236184064,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 36,
+    "pearson": -0.08434823356733002,
+    "spearman": -0.04219049826293246,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 38,
+    "pearson": 0.3031695312954164,
+    "spearman": 0.30316953129541624,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.22360679774997883,
+    "spearman": 0.22360679774997896,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 77,
+    "pearson": 0.27472112789737807,
+    "spearman": 0.274721127897378,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.21550808970978552,
+    "spearman": 0.27107572189312845,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.09357695334263927,
+    "spearman": 0.2072276245300423,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 17,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.5830868864195969,
+    "spearman": 0.5880987661153466,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "task_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 36,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "task_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 36,
+    "pearson": 0.07881104062391008,
+    "spearman": 0.15205175896862125,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "task_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 36,
+    "pearson": 0.08973031700969425,
+    "spearman": 0.09617696839685294,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "task_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 36,
+    "pearson": 0.14058038927888336,
+    "spearman": 0.11118228545701703,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "task_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 36,
+    "pearson": 0.16551975770984373,
+    "spearman": 0.2934328606703147,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "task_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 6,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "task_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 36,
+    "pearson": 0.19253814742825098,
+    "spearman": 0.20780407059044903,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "submission_rate",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 38,
+    "pearson": 0.8050764858994134,
+    "spearman": 0.8050764858994133,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "submission_rate",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 38,
+    "pearson": 0.13130643285972263,
+    "spearman": 0.13130643285972254,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "submission_rate",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 38,
+    "pearson": 0.09638911155673659,
+    "spearman": 0.13046723795334902,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 38,
+    "pearson": 0.058075145479500545,
+    "spearman": 0.10157596077697424,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 6,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "submission_rate",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 38,
+    "pearson": 0.46102044555757415,
+    "spearman": 0.46370491570046085,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "late_submission_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 77,
+    "pearson": -0.10750164544594122,
+    "spearman": -0.10750164544594146,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "late_submission_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": -0.05782688859506429,
+    "spearman": -0.10896155347813374,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.045874388931571766,
+    "spearman": -0.07943572375971042,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 17,
+    "pearson": 0.057301011873318326,
+    "spearman": 0.13827745440500422,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "late_submission_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.5215287659291669,
+    "spearman": 0.5973988061265963,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "materials_accessed",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.7844612875580811,
+    "spearman": 0.98673052184901,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.3406252517192448,
+    "spearman": 0.7543199393366354,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 17,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "materials_accessed",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.535717346950225,
+    "spearman": 0.5089239424781328,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.5073236687264528,
+    "spearman": 0.765330303015161,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 17,
+    "pearson": -0.11231721764449153,
+    "spearman": -0.34292915729319845,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "material_session_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.6614928971049963,
+    "spearman": 0.5399983641741175,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 17,
+    "pearson": 0.8290649301405831,
+    "spearman": 0.9207145338285078,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.3871603252520692,
+    "spearman": 0.6178983004890651,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_2",
+    "feature_a": "reading_avg_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 17,
+    "pearson": -0.10237233328993527,
+    "spearman": -0.008587305029977382,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_avg",
+    "feature_b": "quiz_attempt_count",
+    "pairwise_available_n": 67,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_avg",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 32,
+    "pearson": 0.1669476854225205,
+    "spearman": 0.21720028374226827,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 33,
+    "pearson": 0.21069052579338932,
+    "spearman": 0.2185056679781126,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 67,
+    "pearson": 0.22743379458364962,
+    "spearman": 0.2589940069860717,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 67,
+    "pearson": 0.10961019673265421,
+    "spearman": 0.12596575439684096,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 67,
+    "pearson": 0.21488327477214852,
+    "spearman": 0.15836559234683187,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 67,
+    "pearson": 0.2313687135815155,
+    "spearman": 0.25984180502775583,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": 0.2366054831276107,
+    "spearman": 0.09705965662863054,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 67,
+    "pearson": 0.3376751911786953,
+    "spearman": 0.3624701030887814,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 35,
+    "pearson": -0.0906419463676424,
+    "spearman": -0.04995541684356422,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 37,
+    "pearson": 0.30169076223397384,
+    "spearman": 0.3016907622339737,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.18793248506733956,
+    "spearman": 0.18793248506733945,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 77,
+    "pearson": 0.2599742205013037,
+    "spearman": 0.25997422050130375,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.20186735323600988,
+    "spearman": 0.25695398229629857,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.0907986653932411,
+    "spearman": 0.21090738907313358,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.5472545282070385,
+    "spearman": 0.5529677674977952,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "task_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 35,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "task_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 35,
+    "pearson": 0.07615446736568679,
+    "spearman": 0.14689830812025678,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "task_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 35,
+    "pearson": -1.621356110258234e-17,
+    "spearman": 0.007739059899518949,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "task_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 35,
+    "pearson": 0.10181323058072907,
+    "spearman": 0.03133088328701601,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "task_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 35,
+    "pearson": -0.1456485502301166,
+    "spearman": 0.057409063166473956,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "task_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 8,
+    "pearson": -0.5696592090804312,
+    "spearman": -0.1259881576697424,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "task_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 35,
+    "pearson": 0.07520470408331542,
+    "spearman": 0.04643719944491857,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "submission_rate",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 37,
+    "pearson": 0.8047478161629567,
+    "spearman": 0.8047478161629564,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "submission_rate",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 37,
+    "pearson": 0.14547859349066164,
+    "spearman": 0.14547859349066158,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "submission_rate",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 37,
+    "pearson": 0.10601302391103297,
+    "spearman": 0.14431319212754634,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 37,
+    "pearson": 0.06616006945494768,
+    "spearman": 0.12434209208128053,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 8,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "submission_rate",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 37,
+    "pearson": 0.46340089887391106,
+    "spearman": 0.4413339600904329,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "late_submission_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 77,
+    "pearson": -0.033731883343272366,
+    "spearman": -0.03373188334327247,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "late_submission_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": -0.00040193042920454397,
+    "spearman": -0.03406478749739485,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.13664594918674972,
+    "spearman": 0.006345604380137972,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": 0.24675359680373343,
+    "spearman": 0.12656160007843834,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "late_submission_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.556941120147995,
+    "spearman": 0.6303646036952937,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "materials_accessed",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.7764898875232813,
+    "spearman": 0.9883825473188023,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.3492602659531228,
+    "spearman": 0.8112627039190446,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "materials_accessed",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.5861093878488775,
+    "spearman": 0.5690996663230166,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.3887764074050931,
+    "spearman": 0.8095879714573216,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": -0.1372855683532633,
+    "spearman": -0.23355813919925025,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "material_session_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.6788227584900637,
+    "spearman": 0.5895719629688342,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": 0.9354165079864541,
+    "spearman": 0.9420544337137841,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.3696789625199111,
+    "spearman": 0.6518066891499185,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_3",
+    "feature_a": "reading_avg_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 19,
+    "pearson": 0.012458721941175508,
+    "spearman": 0.10364659064067698,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_avg",
+    "feature_b": "quiz_attempt_count",
+    "pairwise_available_n": 67,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_avg",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 33,
+    "pearson": 0.1859798626646719,
+    "spearman": 0.23742188283760962,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 34,
+    "pearson": 0.21018255595388796,
+    "spearman": 0.21749089913081474,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 67,
+    "pearson": 0.22663615931555386,
+    "spearman": 0.2655158578428988,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 67,
+    "pearson": 0.09011795864763408,
+    "spearman": 0.09739198881427304,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 67,
+    "pearson": 0.18639832956827915,
+    "spearman": 0.12644337411329568,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 67,
+    "pearson": 0.2249912672711706,
+    "spearman": 0.22060948934100433,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 18,
+    "pearson": 0.2773886306756137,
+    "spearman": 0.08968000833293391,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 67,
+    "pearson": 0.32019007974254776,
+    "spearman": 0.33951150537605296,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 36,
+    "pearson": -0.08434823356733004,
+    "spearman": -0.04219049826293246,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 38,
+    "pearson": 0.3031695312954164,
+    "spearman": 0.30316953129541624,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.1974967724404075,
+    "spearman": 0.1974967724404075,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 77,
+    "pearson": 0.2678742272174535,
+    "spearman": 0.26787422721745346,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.20963624308521733,
+    "spearman": 0.2645492738810853,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.08961203231260441,
+    "spearman": 0.21091746779764822,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 18,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.5537857714104832,
+    "spearman": 0.5564751616535528,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "task_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 36,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "task_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 36,
+    "pearson": 0.07881104062391008,
+    "spearman": 0.15205175896862125,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "task_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 36,
+    "pearson": -0.15036188231122252,
+    "spearman": -0.14132895061368209,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "task_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 36,
+    "pearson": 0.025224338093150018,
+    "spearman": -0.10980286148079932,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "task_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 36,
+    "pearson": -0.1545288563343869,
+    "spearman": 0.003945117346027101,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "task_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 7,
+    "pearson": -0.555442500148807,
+    "spearman": -0.15811388300841897,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "task_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 36,
+    "pearson": 0.045591588615258256,
+    "spearman": 0.0044787010458547894,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "submission_rate",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 38,
+    "pearson": 0.8050764858994134,
+    "spearman": 0.8050764858994133,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "submission_rate",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 38,
+    "pearson": 0.14085904245475278,
+    "spearman": 0.14085904245475275,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "submission_rate",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 38,
+    "pearson": 0.10287978730078641,
+    "spearman": 0.13979880506672693,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 38,
+    "pearson": 0.06254209388253569,
+    "spearman": 0.11125061036392811,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 7,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "submission_rate",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 38,
+    "pearson": 0.46116936515362317,
+    "spearman": 0.45073875682944115,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "late_submission_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 77,
+    "pearson": -0.07595545253127489,
+    "spearman": -0.07595545253127499,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "late_submission_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": -0.014569150491191325,
+    "spearman": -0.07358385286820823,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.12379036588164044,
+    "spearman": -0.07436124136965809,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 18,
+    "pearson": 0.27245854649739654,
+    "spearman": 0.02197698992796492,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "late_submission_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.5263834308812722,
+    "spearman": 0.6013469579297317,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "materials_accessed",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.782592059201873,
+    "spearman": 0.9875876325583607,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.3345302504218134,
+    "spearman": 0.7873749930650508,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 18,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "materials_accessed",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.552610799800909,
+    "spearman": 0.5304444732963759,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.40248769933852646,
+    "spearman": 0.8088150646169233,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 18,
+    "pearson": -0.12867344381199575,
+    "spearman": -0.17961626136743922,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "material_session_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.6992794829412337,
+    "spearman": 0.5644590285492083,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 18,
+    "pearson": 0.9351319416336848,
+    "spearman": 0.9347846121883456,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.3623188477335683,
+    "spearman": 0.6428514941446698,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_4",
+    "feature_a": "reading_avg_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 18,
+    "pearson": -0.015785055850733615,
+    "spearman": -0.0876832845315108,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_avg",
+    "feature_b": "quiz_attempt_count",
+    "pairwise_available_n": 67,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_avg",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 34,
+    "pearson": 0.13399059588216203,
+    "spearman": 0.1797650508471099,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 34,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 67,
+    "pearson": 0.2715781896714997,
+    "spearman": 0.3182630244524771,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 67,
+    "pearson": 0.1322092257935988,
+    "spearman": 0.15069575865208995,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 67,
+    "pearson": 0.2120131480330733,
+    "spearman": 0.1767209980019421,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 67,
+    "pearson": 0.22963215344206242,
+    "spearman": 0.23783344863762118,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 20,
+    "pearson": 0.2502227009112134,
+    "spearman": 0.11568324016000686,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 67,
+    "pearson": 0.3509723983312248,
+    "spearman": 0.3984410372443083,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 37,
+    "pearson": -0.10916295677672633,
+    "spearman": -0.07795354699127034,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 38,
+    "pearson": 0.4793012932694109,
+    "spearman": 0.4793012932694108,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.2071508121281107,
+    "spearman": 0.20715081212811098,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 77,
+    "pearson": 0.28389613404443026,
+    "spearman": 0.28389613404443026,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.22157307684133892,
+    "spearman": 0.2798834832698031,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.09108669758575391,
+    "spearman": 0.21821153541851987,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 20,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.5770593959326632,
+    "spearman": 0.5644188194207354,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "task_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 37,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "task_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 37,
+    "pearson": 0.05802588531856591,
+    "spearman": 0.11247031897159646,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "task_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 37,
+    "pearson": -0.03602699654096445,
+    "spearman": -0.02992729220493798,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "task_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 37,
+    "pearson": 0.08897668040548654,
+    "spearman": -0.0025819950377762675,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "task_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 37,
+    "pearson": -0.11419659167882412,
+    "spearman": 0.09486907097256354,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "task_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 8,
+    "pearson": -0.5696592090804312,
+    "spearman": -0.1259881576697424,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "task_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 37,
+    "pearson": 0.09428685604761985,
+    "spearman": 0.06168427285515179,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "submission_rate",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 38,
+    "pearson": 0.6974858324629157,
+    "spearman": 0.6974858324629157,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "submission_rate",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 38,
+    "pearson": 0.10493336462255946,
+    "spearman": 0.10493336462255945,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "submission_rate",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 38,
+    "pearson": 0.07631517427095234,
+    "spearman": 0.10401577648518337,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 38,
+    "pearson": 0.044852421500001904,
+    "spearman": 0.08412398163512359,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 8,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "submission_rate",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 38,
+    "pearson": 0.4369125464501042,
+    "spearman": 0.33741095691478934,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "late_submission_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 77,
+    "pearson": -0.08855232125879696,
+    "spearman": -0.08855232125879699,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "late_submission_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": -0.026539252371074948,
+    "spearman": -0.08660229753141571,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.12311361516833814,
+    "spearman": -0.04797445130670279,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 20,
+    "pearson": 0.25673686734242734,
+    "spearman": 0.15050496060026455,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "late_submission_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.5662727286320175,
+    "spearman": 0.6114442076834536,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "materials_accessed",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.780472328681526,
+    "spearman": 0.9858657787358275,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.32084514955564264,
+    "spearman": 0.768631584762508,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 20,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "materials_accessed",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.5392492621495676,
+    "spearman": 0.5306013259293098,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.39064871397118384,
+    "spearman": 0.7663759812802298,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 20,
+    "pearson": -0.11379052571175999,
+    "spearman": -0.3022894316489311,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "material_session_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.6379817978004939,
+    "spearman": 0.5561132053294701,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 20,
+    "pearson": 0.9358470072730694,
+    "spearman": 0.9800527604171819,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.3715041973091422,
+    "spearman": 0.6372812231421345,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_5",
+    "feature_a": "reading_avg_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 20,
+    "pearson": 0.055404843182378,
+    "spearman": 0.08807043183544876,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_avg",
+    "feature_b": "quiz_attempt_count",
+    "pairwise_available_n": 68,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_avg",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 35,
+    "pearson": 0.15877780103054656,
+    "spearman": 0.21027339731041061,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 36,
+    "pearson": 0.21507576798509026,
+    "spearman": 0.217353269253075,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 68,
+    "pearson": 0.19732619956661618,
+    "spearman": 0.24588740723648123,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 68,
+    "pearson": 0.12373407085433928,
+    "spearman": 0.1508008923068873,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 68,
+    "pearson": 0.21463716435098157,
+    "spearman": 0.18072380626708295,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 68,
+    "pearson": 0.2105446225904941,
+    "spearman": 0.2662029800228294,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 18,
+    "pearson": 0.20435846447266867,
+    "spearman": 0.11545639468151225,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 68,
+    "pearson": 0.35072714823106,
+    "spearman": 0.3921675989935677,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 37,
+    "pearson": -0.15548576840284814,
+    "spearman": -0.15548576840284828,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 39,
+    "pearson": 0.36913583036771336,
+    "spearman": 0.3691358303677134,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.18808166563554837,
+    "spearman": 0.18808166563554876,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 77,
+    "pearson": 0.24481300481223273,
+    "spearman": 0.2448130048122326,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.1920463249659667,
+    "spearman": 0.24156446399379847,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.08549723740935421,
+    "spearman": 0.19168000422933207,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 18,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.5573372650127733,
+    "spearman": 0.5493072905599099,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "task_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 37,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "task_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 37,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "task_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 37,
+    "pearson": -0.13674728041105141,
+    "spearman": -0.1367472804110513,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "task_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 37,
+    "pearson": 0.029720279720279706,
+    "spearman": -0.10709354521386541,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "task_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 37,
+    "pearson": -0.14092036190975873,
+    "spearman": 0.04613658413336228,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "task_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 8,
+    "pearson": -0.5696592090804312,
+    "spearman": -0.1259881576697424,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "task_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 37,
+    "pearson": 0.056034096317909864,
+    "spearman": 0.0,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "submission_rate",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 39,
+    "pearson": 1.0000000000000002,
+    "spearman": 1.0,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "submission_rate",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 39,
+    "pearson": 0.13652592788242307,
+    "spearman": 0.13652592788242301,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "submission_rate",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 39,
+    "pearson": 0.09992674723486712,
+    "spearman": 0.1355585360738177,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 39,
+    "pearson": 0.0625527404388807,
+    "spearman": 0.11709514186275029,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 8,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "submission_rate",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 39,
+    "pearson": 0.47951745766648673,
+    "spearman": 0.4561593457065284,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "late_submission_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 77,
+    "pearson": -0.08600181047946226,
+    "spearman": -0.0860018104794624,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "late_submission_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": -0.05488685367949429,
+    "spearman": -0.09205218856608496,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.11747623834078562,
+    "spearman": -0.012084299820496693,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 18,
+    "pearson": 0.231870179809228,
+    "spearman": 0.12929913477618468,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "late_submission_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.5577005816552081,
+    "spearman": 0.6353185899301709,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "materials_accessed",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.784461287558081,
+    "spearman": 0.98673052184901,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.34923486795535724,
+    "spearman": 0.7829649588115114,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 18,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "materials_accessed",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.5414538294639198,
+    "spearman": 0.5136362012047822,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 77,
+    "pearson": 0.3787986774610718,
+    "spearman": 0.7864173476759801,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 18,
+    "pearson": -0.17582731276367297,
+    "spearman": -0.36518671962288624,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "material_session_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.6604960256817218,
+    "spearman": 0.5434748780767353,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 18,
+    "pearson": 0.9347555900357748,
+    "spearman": 0.947752782606773,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 77,
+    "pearson": 0.3638447464001407,
+    "spearman": 0.6331099292895206,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_6",
+    "feature_a": "reading_avg_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 18,
+    "pearson": -0.015582741323066555,
+    "spearman": -0.07368292853784168,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_avg",
+    "feature_b": "quiz_attempt_count",
+    "pairwise_available_n": 68,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_avg",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 35,
+    "pearson": 0.14538279075237778,
+    "spearman": 0.19151409897712005,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 36,
+    "pearson": 0.21630400621165707,
+    "spearman": 0.2174271461694033,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 68,
+    "pearson": 0.21770639346618498,
+    "spearman": 0.24886219851011415,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 68,
+    "pearson": 0.1107808807793838,
+    "spearman": 0.11704585050288577,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 68,
+    "pearson": 0.20664124671889086,
+    "spearman": 0.15209272113366426,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 68,
+    "pearson": 0.2048374113689433,
+    "spearman": 0.22939453755532682,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": 0.20853476911243687,
+    "spearman": 0.10076478282731273,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 68,
+    "pearson": 0.32917465922879435,
+    "spearman": 0.3575607658644166,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 38,
+    "pearson": -0.08803230948123698,
+    "spearman": -0.0494499994469408,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 40,
+    "pearson": 0.30588764516074907,
+    "spearman": 0.305887645160749,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.2107009659425637,
+    "spearman": 0.21070096594256393,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 78,
+    "pearson": 0.2711630722733203,
+    "spearman": 0.2711630722733202,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.2119628721871911,
+    "spearman": 0.267164844394281,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.08979026815450684,
+    "spearman": 0.2076788850938964,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.5679168147058234,
+    "spearman": 0.5630594811526836,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "task_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 38,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "task_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 38,
+    "pearson": 0.07175719408909674,
+    "spearman": 0.138838153220022,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "task_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 38,
+    "pearson": -0.12868494914498008,
+    "spearman": -0.12112726642591531,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "task_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 38,
+    "pearson": 0.03471634208298051,
+    "spearman": -0.09279796757804308,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "task_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 38,
+    "pearson": -0.13820279034810232,
+    "spearman": 0.01498534370870631,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "task_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 7,
+    "pearson": -0.5497220996419748,
+    "spearman": -0.15811388300841897,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "task_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 38,
+    "pearson": 0.049972606277240726,
+    "spearman": 0.007603171721899,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "submission_rate",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 40,
+    "pearson": 0.8056815791722831,
+    "spearman": 0.8056815791722831,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "submission_rate",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 40,
+    "pearson": 0.13245323570650444,
+    "spearman": 0.13245323570650439,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "submission_rate",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 40,
+    "pearson": 0.09713876903034852,
+    "spearman": 0.13156812806590154,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 40,
+    "pearson": 0.06051790546280734,
+    "spearman": 0.10502652254583708,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 7,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "submission_rate",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 40,
+    "pearson": 0.45883146774112343,
+    "spearman": 0.44836099662336276,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "late_submission_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 78,
+    "pearson": -0.1270838173730294,
+    "spearman": -0.1270838173730295,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "late_submission_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 78,
+    "pearson": -0.07632605466753724,
+    "spearman": -0.12933780225172126,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.11698629354519925,
+    "spearman": -0.08419920722858679,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": 0.2968175658269648,
+    "spearman": 0.2092568060702991,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "late_submission_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.5117146603530326,
+    "spearman": 0.5810470420568868,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "materials_accessed",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.7816804493701195,
+    "spearman": 0.9852552641275242,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.3311301476330904,
+    "spearman": 0.7658818855856795,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "materials_accessed",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.5350589817309716,
+    "spearman": 0.515814496835081,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.3725637232318313,
+    "spearman": 0.7720461654225563,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": -0.16032535799540912,
+    "spearman": -0.3062618105683616,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "material_session_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.6598664960989383,
+    "spearman": 0.5481276224288401,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": 0.9354025204560812,
+    "spearman": 0.9551465964102407,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.36158114391881985,
+    "spearman": 0.6341978113080289,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_7",
+    "feature_a": "reading_avg_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 19,
+    "pearson": 0.009866551009037607,
+    "spearman": 0.08272709528200824,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_avg",
+    "feature_b": "quiz_attempt_count",
+    "pairwise_available_n": 69,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_avg",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 33,
+    "pearson": -0.011656310103003617,
+    "spearman": 0.08572455790245606,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 34,
+    "pearson": 0.3218882840479337,
+    "spearman": 0.2738351045890851,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 69,
+    "pearson": 0.33942332796734914,
+    "spearman": 0.3438953515049725,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 69,
+    "pearson": 0.0426946625351679,
+    "spearman": 0.07287322278862937,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 69,
+    "pearson": 0.18641394106544526,
+    "spearman": 0.11959420506867524,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 69,
+    "pearson": 0.18293847460696722,
+    "spearman": 0.1847158852277955,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": 0.1841205135171503,
+    "spearman": 0.013443715587251503,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 69,
+    "pearson": 0.38300951559312185,
+    "spearman": 0.4195807407497292,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 35,
+    "pearson": -0.027329575124453435,
+    "spearman": 0.022593187352168566,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 37,
+    "pearson": 0.3668703279566421,
+    "spearman": 0.36687032795664193,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.23655016218476055,
+    "spearman": 0.23655016218476058,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 78,
+    "pearson": 0.2553769592276245,
+    "spearman": 0.25537695922762454,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.19781414201873612,
+    "spearman": 0.2520923001201217,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.07659989448970363,
+    "spearman": 0.1955817778686876,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.5533167449931868,
+    "spearman": 0.5470516884887872,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "task_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 35,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "task_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 35,
+    "pearson": 0.07615446736568678,
+    "spearman": 0.14689830812025678,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "task_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 35,
+    "pearson": -0.14042189949988193,
+    "spearman": -0.13156401829182215,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "task_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 35,
+    "pearson": 0.03393774352690969,
+    "spearman": -0.0988127857513582,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "task_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 35,
+    "pearson": -0.1798055808192433,
+    "spearman": 0.012757122623351996,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "task_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 7,
+    "pearson": -0.6191213436480549,
+    "spearman": -0.15811388300841897,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "task_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 35,
+    "pearson": 0.0792353169390926,
+    "spearman": 0.04437695857394129,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "submission_rate",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 37,
+    "pearson": 0.8047478161629568,
+    "spearman": 0.8047478161629564,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "submission_rate",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 37,
+    "pearson": 0.1454785934906616,
+    "spearman": 0.14547859349066158,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "submission_rate",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 37,
+    "pearson": 0.10601302391103294,
+    "spearman": 0.14431319212754634,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 37,
+    "pearson": 0.05713684094422571,
+    "spearman": 0.11464672744425256,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 7,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "submission_rate",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 37,
+    "pearson": 0.48207553909820555,
+    "spearman": 0.4719307509090404,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "late_submission_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 78,
+    "pearson": -0.07312724241271301,
+    "spearman": -0.07312724241271307,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "late_submission_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 78,
+    "pearson": -0.021241544401388313,
+    "spearman": -0.07010437156608662,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.10991842800395447,
+    "spearman": -0.05367134380393063,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": 0.2191087035950033,
+    "spearman": 0.08968148831584247,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "late_submission_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.5575952233969373,
+    "spearman": 0.6372553637562632,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "materials_accessed",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.7745966692414834,
+    "spearman": 0.9871379974237409,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.2999483380230398,
+    "spearman": 0.7658552222573851,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "materials_accessed",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.5384615384615385,
+    "spearman": 0.5202202385497794,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.3712057605903583,
+    "spearman": 0.7673021992796771,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": -0.11077008432517724,
+    "spearman": -0.3117887780572516,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "material_session_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.6616346549771003,
+    "spearman": 0.5471519280783561,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": 0.9345602075174297,
+    "spearman": 0.9494950410614602,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.3415397444445185,
+    "spearman": 0.6200569860611906,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_8",
+    "feature_a": "reading_avg_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 19,
+    "pearson": 0.015108645737142296,
+    "spearman": 0.00620637983269289,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_avg",
+    "feature_b": "quiz_attempt_count",
+    "pairwise_available_n": 67,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_avg",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 35,
+    "pearson": 0.12848783498238564,
+    "spearman": 0.18330948040551176,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 36,
+    "pearson": 0.21441049255681888,
+    "spearman": 0.2164288258423608,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 67,
+    "pearson": 0.2859742769225706,
+    "spearman": 0.32614918069735066,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 67,
+    "pearson": 0.1857132527853666,
+    "spearman": 0.20871522769504847,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 67,
+    "pearson": 0.26812858018176555,
+    "spearman": 0.24116333856586455,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 67,
+    "pearson": 0.20501941566330434,
+    "spearman": 0.25474603321563105,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": 0.19323397228333383,
+    "spearman": 0.010829813275999802,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 67,
+    "pearson": 0.40875949751776425,
+    "spearman": 0.44949919833413055,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 38,
+    "pearson": -0.10266495584829936,
+    "spearman": -0.06993285987720572,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 40,
+    "pearson": 0.30588764516074907,
+    "spearman": 0.305887645160749,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.23738167346763142,
+    "spearman": 0.23738167346763173,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 78,
+    "pearson": 0.27828577723303494,
+    "spearman": 0.2782857772330349,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.2159420681822369,
+    "spearman": 0.27493306899426595,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.0831705296877036,
+    "spearman": 0.2194349203041492,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.6060968545207192,
+    "spearman": 0.5925266937883036,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "task_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 38,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "task_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 38,
+    "pearson": 0.060765579008292755,
+    "spearman": 0.11780807955515334,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "task_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 38,
+    "pearson": -0.09175503270175442,
+    "spearman": -0.08564991147635435,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "task_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 38,
+    "pearson": 0.03950642257483885,
+    "spearman": -0.07182311771134267,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "task_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 38,
+    "pearson": -0.11884840925288702,
+    "spearman": 0.04831884598605854,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "task_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 7,
+    "pearson": -0.5485218799015912,
+    "spearman": 0.0,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "task_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 38,
+    "pearson": 0.040209636589962475,
+    "spearman": 0.011138592705614282,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "submission_rate",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 40,
+    "pearson": 0.8056815791722831,
+    "spearman": 0.8056815791722831,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "submission_rate",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 40,
+    "pearson": 0.13245323570650439,
+    "spearman": 0.13245323570650439,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "submission_rate",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 40,
+    "pearson": 0.094140119453897,
+    "spearman": 0.13195931265977595,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 40,
+    "pearson": 0.06078497224664678,
+    "spearman": 0.10502652254583708,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 7,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "submission_rate",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 40,
+    "pearson": 0.47885558878330636,
+    "spearman": 0.44884381487943903,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "late_submission_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 78,
+    "pearson": -0.10227447826616175,
+    "spearman": -0.10227447826616186,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "late_submission_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 78,
+    "pearson": -0.0793621671170067,
+    "spearman": -0.11567601735284633,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.1794238446579514,
+    "spearman": -0.07647450931770726,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": 0.42396807212019066,
+    "spearman": 0.3386481059780782,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "late_submission_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.5148590918482643,
+    "spearman": 0.5789304832653187,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "materials_accessed",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.7759723487464049,
+    "spearman": 0.9879522831813234,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.29886733887250405,
+    "spearman": 0.788523662567188,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "materials_accessed",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.5553946805667279,
+    "spearman": 0.5483076971997952,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.3906201790256994,
+    "spearman": 0.7921414859670124,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": -0.08909672110005944,
+    "spearman": -0.19832399910343593,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "material_session_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.6511683650920314,
+    "spearman": 0.5695062261391886,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 19,
+    "pearson": 0.9251392869739568,
+    "spearman": 0.9257165214772114,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.3905420745121219,
+    "spearman": 0.6407804625139949,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_9",
+    "feature_a": "reading_avg_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 19,
+    "pearson": 0.16241770552869508,
+    "spearman": 0.2497637210030407,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_avg",
+    "feature_b": "quiz_attempt_count",
+    "pairwise_available_n": 70,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_avg",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 34,
+    "pearson": 0.17200431397449528,
+    "spearman": 0.2561721997227125,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 35,
+    "pearson": 0.2240936978682316,
+    "spearman": 0.21882632899442692,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 70,
+    "pearson": 0.2180761988457802,
+    "spearman": 0.27477089296831625,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 70,
+    "pearson": 0.19772395784075394,
+    "spearman": 0.18873714353553694,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 70,
+    "pearson": 0.2551443283661754,
+    "spearman": 0.21519042591573145,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 70,
+    "pearson": 0.20657765524274793,
+    "spearman": 0.20294907907723186,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 21,
+    "pearson": 0.22603707148424138,
+    "spearman": 0.07044987372055635,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 70,
+    "pearson": 0.30899817890830567,
+    "spearman": 0.3510371395270381,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "task_avg",
+    "pairwise_available_n": 36,
+    "pearson": -0.05030506532318454,
+    "spearman": -0.013925649835303486,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 37,
+    "pearson": -0.03984095364447969,
+    "spearman": -0.03984095364447979,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.22003365147990073,
+    "spearman": 0.220033651479901,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 78,
+    "pearson": 0.2390457218668787,
+    "spearman": 0.23904572186687875,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.18685736728890628,
+    "spearman": 0.2355210558365063,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.08005165166782797,
+    "spearman": 0.1956719031246935,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 21,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "quiz_attempt_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.5309082413488353,
+    "spearman": 0.5157054413021113,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "task_avg",
+    "feature_b": "submission_rate",
+    "pairwise_available_n": 36,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "task_avg",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 36,
+    "pearson": 0.05509304809434305,
+    "spearman": 0.10675754893363332,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "task_avg",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 36,
+    "pearson": -0.023228177889462024,
+    "spearman": -0.01731185431143353,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "task_avg",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 36,
+    "pearson": 0.0995184875222083,
+    "spearman": 0.01104551534026919,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "task_avg",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 36,
+    "pearson": -0.10953939594818261,
+    "spearman": 0.10610454336457799,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "task_avg",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 8,
+    "pearson": -0.5696592090804312,
+    "spearman": -0.1259881576697424,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "task_avg",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 36,
+    "pearson": 0.133435723050944,
+    "spearman": 0.10850533238999273,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "submission_rate",
+    "feature_b": "late_submission_count",
+    "pairwise_available_n": 37,
+    "pearson": 0.6972166887783965,
+    "spearman": 0.6972166887783963,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "submission_rate",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 37,
+    "pearson": 0.10840727259799852,
+    "spearman": 0.10840727259799848,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "submission_rate",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 37,
+    "pearson": 0.07863570994927851,
+    "spearman": 0.10739711944110511,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 37,
+    "pearson": 0.04612790455472736,
+    "spearman": 0.08669338171668886,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "submission_rate",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 8,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "submission_rate",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 37,
+    "pearson": 0.27386127875258304,
+    "spearman": 0.32948867093650364,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "late_submission_count",
+    "feature_b": "materials_accessed",
+    "pairwise_available_n": 78,
+    "pearson": -0.03645413082882444,
+    "spearman": -0.036454130828824455,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "late_submission_count",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 78,
+    "pearson": -0.018098481409197443,
+    "spearman": -0.04420507605943725,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.1292774007032672,
+    "spearman": -0.05221944959135744,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "late_submission_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 21,
+    "pearson": 0.26731756965444164,
+    "spearman": 0.15389066307718666,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "late_submission_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.5309894497488947,
+    "spearman": 0.601001901526173,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "materials_accessed",
+    "feature_b": "material_session_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.781680449370119,
+    "spearman": 0.9852552641275242,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.3348800850425077,
+    "spearman": 0.8185542983013957,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "materials_accessed",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 21,
+    "pearson": null,
+    "spearman": null,
+    "constant_or_insufficient": true
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "materials_accessed",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.6057132317646489,
+    "spearman": 0.6056853939763079,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_total_seconds",
+    "pairwise_available_n": 78,
+    "pearson": 0.37429467759826807,
+    "spearman": 0.814686978569756,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "material_session_count",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 21,
+    "pearson": -0.13617377238196118,
+    "spearman": -0.3085817105156709,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "material_session_count",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.6965006441906488,
+    "spearman": 0.6290785291531642,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "reading_avg_seconds",
+    "pairwise_available_n": 21,
+    "pearson": 0.9363315831650357,
+    "spearman": 0.9446982623787074,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "reading_total_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 78,
+    "pearson": 0.3594208498150079,
+    "spearman": 0.6545648787668148,
+    "constant_or_insufficient": false
+  },
+  {
+    "scope": "training_fold_10",
+    "feature_a": "reading_avg_seconds",
+    "feature_b": "activity_count",
+    "pairwise_available_n": 21,
+    "pearson": 0.021592055488786187,
+    "spearman": 0.03713089503448662,
+    "constant_or_insufficient": false
+  }
+]
