@@ -1,0 +1,14 @@
+{
+  "algorithm": "SHA-256",
+  "artifact_sha256": {
+    "class-readiness.csv": "40063eabe8f1f4983dec0c58ab0562e5677aeb0638df41e427cc298ebb514b50",
+    "future-comparison-plan.md": "3d3bda9e8a0d58c50b3719e589481147c4d66f1b490b1aab86641538e2cedb3c",
+    "historical-oop-baseline-reference.csv": "256b961464721f1c8c9021b0825657affa6ddbc009781e743dafdfece0225599",
+    "historical-oop-fold-confusion-matrices.csv": "131e26500d86ccd9e2993306cf7edd4163ff29faf5e7e4556f0c38a9bad47b8f",
+    "policy-reuse.md": "4494a21ebfdd0ca403bf16d6fb4bbef7f354aa364d6e8e8e4ad1e1f936be38d1",
+    "prospective-collection-procedure.md": "ee73fb3c9869ac4e53cae661478ad3b8dbf3614079edd68e4f85508d026360b9",
+    "readiness-audit.json": "1093b60a9bd096af0d8409670f986ab75b3f742d1b5a95c0223bdd4ea0cb06ae",
+    "README.md": "07f8260dce86613f4a9461aecf87cd64ed114a9b9f6c1cca2db730d6e38d98bf",
+    "source-integrity.json": "2b3c923083d4eb2fb3da9bc5b851cec8dd3291c22842656dea30a6f6fe88444a"
+  }
+}

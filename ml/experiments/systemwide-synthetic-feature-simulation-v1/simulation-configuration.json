@@ -1,0 +1,63 @@
+{
+  "version": "systemwide-synthetic-feature-simulation-v1",
+  "seed": 42,
+  "scenarios": [
+    {
+      "id": "sparse_new_opportunities",
+      "quiz_n": 1,
+      "task_n": 2,
+      "material_n": 1,
+      "participation_p": 0.35,
+      "repeat_p": 0.25,
+      "duration_median_seconds": 20,
+      "extra_activity_lambda": 0.5
+    },
+    {
+      "id": "moderate_new_opportunities",
+      "quiz_n": 2,
+      "task_n": 3,
+      "material_n": 2,
+      "participation_p": 0.65,
+      "repeat_p": 0.5,
+      "duration_median_seconds": 60,
+      "extra_activity_lambda": 1.0
+    },
+    {
+      "id": "dense_new_opportunities",
+      "quiz_n": 3,
+      "task_n": 4,
+      "material_n": 3,
+      "participation_p": 0.9,
+      "repeat_p": 0.75,
+      "duration_median_seconds": 120,
+      "extra_activity_lambda": 2.0
+    }
+  ],
+  "target_labels": "none",
+  "scope": "real student-class base rows with simulated feature values; not fully observed research data",
+  "score_prior": "Beta(4,2)*100; assumed, not fitted to students, labels or institutional outcomes",
+  "duration_prior": "lognormal with scenario median and sigma .7; rounded/clipped to synthetic-only bounds 1..600 seconds per session",
+  "completion": "independent common uniforms for fixed opportunity slots, thresholded by scenario participation_p",
+  "material_sessions": "one session per accessed hypothetical material plus up to two repeats, Bernoulli repeat_p",
+  "activity": "completed hypothetical quizzes + submitted hypothetical tasks + hypothetical sessions + Poisson(extra_activity_lambda)",
+  "coupling": "seed-42 SHA-256 row/component substreams reused across scenarios (common random numbers)",
+  "source_values": "all numeric values and all integrity-withheld cells immutable",
+  "overlay": "only NULL task_avg/submission_rate pairs with no elapsed task opportunity; all hypothetical submitted tasks assumed on time",
+  "additional_layer": "new quiz/material/activity/task indicators never merged into protected source predictors",
+  "hypothetical_time": "unspecified additional opportunities, not recovered history or events at the source cutoff",
+  "predictor_allowlist": [
+    "quiz_avg",
+    "quiz_attempt_count",
+    "task_avg",
+    "submission_rate",
+    "late_submission_count",
+    "materials_accessed",
+    "material_session_count",
+    "reading_total_seconds",
+    "reading_avg_seconds",
+    "activity_count"
+  ],
+  "provenance_is_not_X": true,
+  "real_participants": 446,
+  "base_rows": 455
+}

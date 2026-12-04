@@ -1,0 +1,11 @@
+predictor,rows,numeric,missing,missing_percent,zero,source_withheld,observed_min,observed_max,observed_median
+quiz_avg,455,185,270,59.34065934065934,2,77,0.0,100.0,90.0
+quiz_attempt_count,455,378,77,16.923076923076923,193,77,0.0,1.0,0.0
+task_avg,455,240,215,47.25274725274725,28,0,0.0,100.0,100.0
+submission_rate,455,285,170,37.362637362637365,45,0,0.0,100.0,100.0
+late_submission_count,455,455,0,0.0,313,0,0.0,1.0,0.0
+materials_accessed,455,455,0,0.0,284,0,0.0,1.0,0.0
+material_session_count,455,455,0,0.0,284,0,0.0,7.0,0.0
+reading_total_seconds,455,455,0,0.0,335,0,0.0,3306.0,0.0
+reading_avg_seconds,455,120,335,73.62637362637363,0,0,1.0,1274.0,13.5
+activity_count,455,455,0,0.0,94,0,0.0,11.0,2.0

@@ -1,0 +1,11 @@
+fold,training_observations,validation_observations,training_unique_students,validation_unique_students,group_overlap,validation_classes,validation_quiz_avg_available,validation_task_avg_available,validation_submission_rate_available,validation_reading_avg_seconds_available,validation_zero_observed,validation_one_observed,validation_multiple_observed,validation_unknown_withheld_quiz_count,validation_eligible_from_export,validation_insufficient_from_export,validation_indeterminate_withholding,validation_missing_predictor_cells,validation_zero_predictor_cells,validation_withheld_quiz_rows
+1,409,46,400,46,0,8,20,23,28,12,10,17,11,8,36,10,0,109,156,8
+2,409,46,400,46,0,8,18,25,29,12,10,18,10,8,37,9,0,108,154,8
+3,410,45,403,43,0,8,17,22,28,13,10,18,9,8,35,10,0,108,158,8
+4,410,45,403,43,0,8,18,25,28,12,10,18,10,7,36,9,0,104,160,7
+5,410,45,401,45,0,8,19,26,29,13,9,17,12,7,36,9,0,100,147,7
+6,409,46,400,46,0,8,21,23,28,12,9,18,11,8,38,8,0,108,157,8
+7,409,46,400,46,0,8,19,24,30,12,10,16,11,9,36,10,0,108,163,9
+8,410,45,401,45,0,8,19,24,28,12,10,18,10,7,35,10,0,104,151,7
+9,410,45,404,42,0,8,17,23,28,11,10,18,9,8,35,10,0,109,163,8
+10,409,46,402,44,0,8,17,25,29,11,10,20,9,7,37,9,0,109,169,7

@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "independent_identical_config_fits": 2,
+  "same_seed": 42,
+  "same_all_455_rows": true,
+  "cluster_assignments_exactly_equal": true,
+  "standardized_values_centers_and_pca_tolerance": 1e-12,
+  "seed_search": false
+}

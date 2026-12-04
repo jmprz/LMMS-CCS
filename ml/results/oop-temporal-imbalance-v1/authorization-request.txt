@@ -1,0 +1,307 @@
+LMMS-CCS — Run Controlled Imbalance Strategy Comparison
+
+Context:
+We have already completed and independently reproduced the first genuine temporal baseline using:
+
+Dataset:
+`storage/app/risk-datasets/oop-temporal-labeled-v1.csv`
+
+Schema:
+`storage/app/risk-datasets/oop-temporal-labeled-v1.schema.json`
+
+Provenance:
+`storage/app/risk-datasets/oop-temporal-labeled-v1.provenance.json`
+
+Existing baseline:
+`ml/results/oop-temporal-baseline-v1`
+
+The independent reproduction matched the original baseline exactly.
+
+Baseline cohort:
+- 108 genuine unique students
+- 37 `at_risk`
+- 71 `not_at_risk`
+- Prediction cutoff: 2026-10-15 17:59:59 +08
+- Seed: 42
+- Train: 86
+  - 32 at-risk
+  - 54 not-at-risk
+- Test: 22
+  - 5 at-risk
+  - 17 not-at-risk
+- Zero student overlap between train and test
+
+Important:
+The existing holdout split must remain unchanged. Do NOT create a new train/test split.
+
+OBJECTIVE
+
+Run a controlled comparison of class-imbalance handling strategies while preserving the exact same real dataset, predictors, seed, train/test split, preprocessing rules, model parameters, and holdout.
+
+We want to determine whether imbalance handling improves detection of the minority `at_risk` class before considering synthetic-data augmentation or hyperparameter tuning.
+
+Do NOT select a final model automatically.
+
+STRATEGIES TO COMPARE
+
+Run these strategies:
+
+1. `none`
+   - existing baseline behavior
+   - no class weighting
+   - no resampling
+
+2. `class_weight`
+   Apply only to algorithms that natively support it:
+   - Logistic Regression
+   - Decision Tree
+   - Random Forest
+   - SVM
+
+Use the appropriate balanced class-weight option without changing unrelated hyperparameters.
+
+Do not invent a class-weight version for Gradient Boosting or KNN if the current implementation does not natively support it.
+
+3. `random_over`
+   - RandomOverSampler
+   - training data only
+   - must be placed inside the imbalanced-learn pipeline
+   - never oversample validation or holdout data
+
+4. `smote`
+   - SMOTE
+   - training data only
+   - must be placed inside the imbalanced-learn pipeline
+   - never modify validation or holdout data
+   - use a safe/default neighbor configuration compatible with fold-level minority counts
+   - if the current implementation already defines the approved SMOTE configuration, reuse it
+
+MODELS
+
+Use the same six algorithms already used in the baseline:
+
+- Logistic Regression
+- Decision Tree
+- Random Forest
+- Gradient Boosting
+- SVM
+- KNN
+
+Do NOT perform:
+- hyperparameter tuning
+- threshold optimization
+- seed search
+- feature selection
+- synthetic FPROG augmentation
+- target redefinition
+- predictor changes
+- split changes
+
+PREDICTORS
+
+Use exactly the baseline predictor set:
+
+- quiz_avg
+- quiz_attempt_count
+- task_avg
+- submission_rate
+- late_submission_count
+- materials_accessed
+- material_session_count
+- reading_total_seconds
+- reading_avg_seconds
+- activity_count
+
+Do NOT add:
+- activity_duration_seconds
+- attendance_rate
+
+They are entirely missing for this cohort and were excluded from the baseline run.
+
+Do not include:
+- student identifiers
+- class IDs as predictors
+- experiment/control assignment
+- target/outcome fields
+- risk_reason
+- posttest fields
+- provenance metadata
+- any synthetic-origin field
+- current academic grade
+- violation count
+- topic JSON
+
+PREPROCESSING
+
+Preserve existing baseline preprocessing:
+
+- legitimate zeros remain zero
+- numeric missing values use median imputation
+- imputation must be fitted only on training folds
+- Logistic Regression, SVM and KNN use scaling
+- Decision Tree, Random Forest and Gradient Boosting remain unscaled unless the current approved pipeline already specifies otherwise
+- all preprocessing, weighting and resampling must occur inside training pipelines to avoid leakage
+
+SPLITTING
+
+Reuse the exact existing baseline split from:
+
+`ml/results/oop-temporal-baseline-v1/split-indices.json`
+
+Do not regenerate it.
+
+Expected split:
+Train:
+- 86 rows
+- 32 at-risk
+- 54 not-at-risk
+
+Holdout:
+- 22 rows
+- 5 at-risk
+- 17 not-at-risk
+
+Confirm zero student overlap.
+
+Cross-validation:
+- preserve the existing five-fold StratifiedGroupKFold setup
+- CV is performed only on the training partition
+- no holdout data may influence CV, resampling, preprocessing, threshold decisions, or model selection
+
+For RandomOverSampler and SMOTE:
+- resampling occurs separately inside each training fold
+- validation folds remain original real observations
+- final holdout remains untouched
+
+REQUIRED METRICS
+
+For every valid model × strategy combination report:
+
+Holdout:
+- confusion matrix
+- accuracy
+- precision for at-risk
+- recall/sensitivity for at-risk
+- specificity
+- F1 for at-risk
+- balanced accuracy
+- ROC-AUC
+
+Cross-validation:
+- mean and population standard deviation for:
+  - accuracy
+  - precision
+  - recall/sensitivity
+  - specificity
+  - F1
+  - balanced accuracy
+  - ROC-AUC
+
+Also report:
+- original training class counts
+- effective/resampled training counts where applicable
+- strategy used
+- whether class weighting was used
+- whether resampling was used
+- resampler configuration
+- seed
+- dataset SHA-256
+- schema/provenance hashes
+- dependency/library versions
+- Git commit hash
+- exact reused holdout indices
+
+OUTPUT
+
+Create a NEW result directory. Do not overwrite the baseline.
+
+Suggested:
+`ml/results/oop-temporal-imbalance-v1`
+
+Fail safely if that directory already exists.
+
+Generate at minimum:
+
+- `comparison.csv`
+- `comparison.json`
+- `confusion-matrices.json`
+- `manifest.json`
+- `split-indices.json`
+- `validation.json`
+- `limitations.txt`
+- per-model/per-strategy metrics JSON
+- any trained local joblib pipelines if consistent with the baseline workflow
+- a concise human-readable `report.md`
+
+The comparison output should contain one row per valid model × imbalance-strategy combination.
+
+Clearly mark unsupported combinations instead of silently changing algorithms.
+
+ANALYSIS PRIORITY
+
+Do NOT rank models by accuracy alone.
+
+Primary review order:
+
+1. at-risk recall/sensitivity
+2. at-risk F1
+3. balanced accuracy
+4. ROC-AUC
+5. specificity
+6. CV stability / standard deviation
+
+Accuracy is secondary because the cohort is imbalanced.
+
+Compare each imbalance version directly with that model’s `none` baseline.
+
+Highlight:
+- strategies that improve minority recall without collapsing specificity
+- strategies that improve F1/balanced accuracy consistently across CV
+- strategies that look strong only on the 22-row holdout but unstable in CV
+- any overfitting warning
+- any method that predicts almost everyone as at-risk
+
+IMPORTANT LIMITATIONS TO PRESERVE
+
+The cohort is small:
+- 108 students total
+- only 22 holdout students
+- only 5 holdout at-risk students
+
+Each correctly classified at-risk holdout student changes recall by 20 percentage points.
+
+Additionally:
+- 36 of the 37 total at-risk labels are due to verified posttest nonparticipation
+- only 1 at-risk label is due to below-70% performance
+
+Therefore these models primarily estimate risk of the combined research endpoint, especially later nonparticipation. Do not claim that the models have established strong low-grade prediction performance.
+
+The experiment contains two OOP classes and intervention/control differences, but experiment assignment must remain outside X.
+
+Do not use holdout performance for repeated tuning.
+
+DECISION OUTPUT
+
+At the end of `report.md`, provide a research-oriented recommendation answering:
+
+1. Did any standard imbalance method materially improve at-risk detection compared with the real-only baseline?
+2. Which model + strategy combinations appear most promising when considering recall, F1, balanced accuracy and CV stability together?
+3. Is standard imbalance handling sufficient for the next stage?
+4. Or is a separately reviewed synthetic training augmentation experiment justified?
+5. Should hyperparameter tuning happen now, or only after imbalance strategy selection?
+
+Do not automatically declare a final thesis model.
+
+TESTING
+
+Run the relevant Python tests after implementation.
+
+Do not modify:
+- Laravel database
+- real research dataset
+- label definitions
+- historical baseline result directory
+- synthetic FPROG candidate files
+- frozen v5 research definition
+
+Keep this experiment file-only and reproducible.

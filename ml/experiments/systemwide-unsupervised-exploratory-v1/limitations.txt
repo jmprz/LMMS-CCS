@@ -1,0 +1,19 @@
+These are exploratory indicator profiles, NOT At-Risk/Not At-Risk classifications.
+No valid system-wide ground truth exists; no accuracy, precision, recall or F1 is computed.
+Silhouette/CH/DB scores describe geometry on this dataset, not predictive validity.
+Class, program, report IDs, availability flags and missingness masks never enter X.
+Class opportunity/difficulty differences affect measured counts, rates and averages.
+Median imputation removes explicit missingness but can create common artificial profiles.
+77 observations have quiz features withheld because of mapped-posttest overlap. Masks
+are diagnostic only, but resulting imputed values can still reflect that redaction pattern.
+Zero reading totals do not prove no reading; legacy durations do not establish verified
+active engagement. No clipping, log transformation, new normalization or row deletion.
+Four students appear in multiple classes. All 455 rows remain, but only 446 are unique
+students; repeated memberships carry extra weight and are not independent participants.
+Standard scaling does not remove outlier sensitivity, correlated-feature weighting or
+class confounding. PCA is a lossy 2D view; clusters are fitted in ten dimensions.
+Overlapping plotted points may hide other observations; all 455 projection rows exist.
+No cluster stability, external validation, causal effect or research-consent claim is made.
+The source scope is operational membership, not the 108-person consenting OOP cohort.
+Use only as private internal exploration; broader sharing/inferential research needs review.
+No database, frozen SVM, saved risk predictions, outcomes or synthetic rows are used.

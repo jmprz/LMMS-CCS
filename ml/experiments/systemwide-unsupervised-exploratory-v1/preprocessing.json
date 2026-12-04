@@ -1,0 +1,53 @@
+{
+  "features": [
+    "quiz_avg",
+    "quiz_attempt_count",
+    "task_avg",
+    "submission_rate",
+    "late_submission_count",
+    "materials_accessed",
+    "material_session_count",
+    "reading_total_seconds",
+    "reading_avg_seconds",
+    "activity_count"
+  ],
+  "fit_rows": 455,
+  "medians": {
+    "quiz_avg": 90.0,
+    "quiz_attempt_count": 0.0,
+    "task_avg": 100.0,
+    "submission_rate": 100.0,
+    "late_submission_count": 0.0,
+    "materials_accessed": 0.0,
+    "material_session_count": 0.0,
+    "reading_total_seconds": 0.0,
+    "reading_avg_seconds": 13.5,
+    "activity_count": 2.0
+  },
+  "scale_means": [
+    88.8021978021978,
+    0.4065934065934066,
+    93.73626373626374,
+    90.10989010989012,
+    0.3120879120879121,
+    0.3758241758241758,
+    0.7450549450549451,
+    44.86153846153846,
+    31.87285714285714,
+    1.8505494505494506
+  ],
+  "scale_scales": [
+    9.587331132624374,
+    0.49119772832147274,
+    24.117311809102528,
+    29.852918037815662,
+    0.4633454944385666,
+    0.484334971574689,
+    1.2565663782367833,
+    227.34202474029684,
+    100.0453210078962,
+    1.6130221193290415
+  ],
+  "unique_imputed_standardized_profiles": 186,
+  "missingness_masks_used_as_features": false
+}

@@ -1,0 +1,11 @@
+predictor,systemwide_rows,systemwide_missing,systemwide_missing_percent,historical_oop_rows,historical_oop_missing,historical_oop_missing_percent
+quiz_avg,455,270,59.34065934065934,108,12,11.11111111111111
+quiz_attempt_count,455,77,16.923076923076923,108,0,0.0
+task_avg,455,215,47.25274725274725,108,55,50.92592592592593
+submission_rate,455,170,37.362637362637365,108,53,49.074074074074076
+late_submission_count,455,0,0.0,108,0,0.0
+materials_accessed,455,0,0.0,108,0,0.0
+material_session_count,455,0,0.0,108,0,0.0
+reading_total_seconds,455,0,0.0,108,0,0.0
+reading_avg_seconds,455,335,73.62637362637363,108,83,76.85185185185185
+activity_count,455,0,0.0,108,0,0.0

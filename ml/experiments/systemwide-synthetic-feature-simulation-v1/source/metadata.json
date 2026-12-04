@@ -1,0 +1,138 @@
+{
+  "reporting_cutoff_at": "2026-11-06 12:27:36",
+  "timezone": "Asia/Manila",
+  "cutoff_kind": "current reporting point captured during preflight, not the historical OOP prediction boundary",
+  "database_read_view_captured_at": "2026-11-06 12:33:57",
+  "feature_version": "v5",
+  "predictors": [
+    "quiz_avg",
+    "quiz_attempt_count",
+    "task_avg",
+    "submission_rate",
+    "late_submission_count",
+    "materials_accessed",
+    "material_session_count",
+    "reading_total_seconds",
+    "reading_avg_seconds",
+    "activity_count"
+  ],
+  "posttest_exclusion": {
+    "policy": "No posttest outcome columns; when the unchanged current quiz aggregate includes an eligible mapped posttest, both quiz features are withheld, not recalculated with a different formula. Availability flags are descriptive metadata, never model inputs.",
+    "affected_student_class_rows": 77,
+    "withheld_predictors": [
+      "quiz_avg",
+      "quiz_attempt_count"
+    ],
+    "flag": "unavailable_source_exclusion"
+  },
+  "local_connection": {
+    "driver": "mysql",
+    "host": "127.0.0.1",
+    "port": 3306,
+    "database": "lmms_ccs_db_prod_1018",
+    "data_directory": "C:\\xampp\\mysql\\data\\",
+    "server_version": "10.4.32-MariaDB"
+  },
+  "database_mode": "START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY; REPEATABLE READ; rolled back after SELECT-only extraction",
+  "scope": {
+    "selection_rule": "DISTINCT student user/class pairs; users.role=student; lab_sessions.is_active=1; class_student.joined_at <= shared cutoff. No semester/year, account-activation or experiment-group filter is added.",
+    "active_scope_pairs_before_test_checks": 455,
+    "student_class_rows": 455,
+    "unique_students": 446,
+    "classes": 8,
+    "raw_membership_rows_in_scope": 455,
+    "duplicate_membership_rows_collapsed": 0,
+    "all_classes_student_class_memberships_at_cutoff": 515,
+    "all_classes_unique_students_at_cutoff": 506,
+    "inactive_class_pairs_excluded": 60,
+    "known_fixture_pairs": 0,
+    "unverified_roster_pairs": 0,
+    "institutional_registry_matched_pairs": 455,
+    "institutional_registry_matched_unique_students": 446,
+    "potential_test_pattern_users": 0,
+    "explicit_synthetic_flags_in_schema": [],
+    "current_OOP_class_memberships": 113,
+    "per_class_row_counts": {
+      "C001": 58,
+      "C002": 49,
+      "C003": 51,
+      "C004": 59,
+      "C005": 63,
+      "C006": 58,
+      "C007": 63,
+      "C008": 54
+    }
+  },
+  "source_table_counts": {
+    "quizzes": 9,
+    "quiz_attempts": 336,
+    "tasks": 5,
+    "submissions": 240,
+    "submission_grades": 30,
+    "materials": 8,
+    "material_logs": 339,
+    "activity_logs": 1653,
+    "activity_duration_sessions": 0,
+    "attendance_sessions": 0,
+    "attendance_session_students": 0
+  },
+  "excluded_simulated_quiz_attempts_systemwide": 0,
+  "verified_material_duration_rows_any_cutoff": 0,
+  "feature_builder_SELECT_queries": 4380,
+  "non_SELECT_feature_builder_queries": 0,
+  "database_counts_before_equals_after_in_same_read_view": true,
+  "persisted_feature_snapshots": false,
+  "predictions_evaluated_or_saved": false,
+  "generated_labels": false,
+  "synthetic_rows_generated": 0,
+  "raw_identity_crosswalk_exported": false,
+  "source_sha256": {
+    "app/Services/StudentRiskFeatureService.php": "392abf389ecef5e9833f887b5e25c313bfe957d1f9c26ad017c0f7b0d6aa82b0",
+    "app/Services/RiskFeatureSchema.php": "fbec3c758bc2e2341d4c091e27614c1b7e50a2457e0e1862129b817a7fb671f7",
+    "app/Services/StudentRiskDatasetService.php": "693d243c4b5b94beb9e9ee86badb0edf9a0b413bab8366162f251af18a8f0a05",
+    "app/Console/Commands/ExportAllClassesRiskDataset.php": "6c474e26983da62774f07c4ff0e7d0be4a698cb9a08f5347ac25f72b2f865e1e",
+    "app/Services/ResearchSnapshotService.php": "7b923cdf438f2171cc967415c0a5b397481e6a2f0092982e4ee650e589d37db3",
+    "config/risk_features.php": "bc4087463ced6ceb780d8a9a62c67158bc8a189d9c2ccd02097367aec7a2f5cb",
+    "ml/results/oop-temporal-final-candidate-v1/feature-list.json": "aa4b259ffd4c3e1add5e0c532594d0a72057f822d661902e72f87981d7c9d61b",
+    "ml/reports/oop-feature-engineering-adviser-v1/LMMS_Feature_Dictionary.csv": "c0e7b218d0bed430da6fd3c14dc1352ea21b3a305dea2991f7e9b5795bf78cfe",
+    "database/data/Test_Student_Data.csv": "b80e4756b1603922168cba95afebdc7965bec8694b68a839297b05108c8bc215",
+    "database/data/CCS_Student_Data.csv": "a2a3e919010e5a2423999d87d8fee9ce5091291a7c2db5e5db1579bb051c53d4",
+    "database/data/students_import.csv": "afda94028a19a81e9fdf7db36e117389ae545585fe6ed408db012c685d79fbdd"
+  },
+  "reporting_transformations": {
+    "identifiers": "New report-local IDs; one student ID reused across classes; no identity crosswalk exported",
+    "program_category": "Existing lab_sessions.program only (BSCS/BSIT); no class/subject names or original class identifiers exported",
+    "feature_values": "Original builder.modelInput projection onto ten existing fitted-v5 predictors; no imputation/scaling/normalization; two quiz columns withheld only for prohibited posttest-source overlap",
+    "availability_flags": "missing, numeric_zero, numeric_nonzero, unavailable_source_exclusion; metadata only, never X",
+    "summary": "Simple descriptive counts/percentages of reported cells; not ML evaluation or global feature imputation",
+    "labels": "None",
+    "dictionary": "Verified previous dictionary reused with current coverage limitations"
+  },
+  "comparisons": {
+    "historical_supervised_OOP": {
+      "student_class_rows": 108,
+      "unique_students": 108,
+      "classes": 2,
+      "cutoff": "2026-10-15 17:59:59 Asia/Manila",
+      "labels": "37 at_risk / 71 not_at_risk in archived experiment only; no labels copied into this report"
+    },
+    "archived_baseline": {
+      "student_class_rows": 329,
+      "unique_students": 323,
+      "classes": 6,
+      "cutoff": "2026-10-03 15:54:19 Asia/Manila"
+    },
+    "current_report": {
+      "student_class_rows": 455,
+      "unique_students": 446,
+      "classes": 8,
+      "cutoff": "2026-11-06 12:27:36 Asia/Manila",
+      "labels": "not present"
+    }
+  },
+  "origin_verification_limits": [
+    "All selected students matched local institutional/registration roster IDs; zero known fixture-registry matches and zero reviewed test-account patterns.",
+    "The schema has no explicit synthetic-origin flag for users or most event types. Roster matching cannot certify the origin of every historical event. No synthetic students or observations were generated or imported for this report.",
+    "Quiz is_simulated exclusion is the unchanged builder rule. Other legacy engagement rows have no equivalent universal origin/verification proof."
+  ]
+}

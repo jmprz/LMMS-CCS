@@ -1,0 +1,108 @@
+{
+  "status": "passed_data_readiness_only",
+  "source_rows": 455,
+  "unique_students": 446,
+  "validation_assignments": 455,
+  "each_record_validated_once": true,
+  "whole_student_groups": true,
+  "group_overlap_all_folds": 0,
+  "reproduced_assignments_exactly": true,
+  "seed": 42,
+  "supervised_training": false,
+  "labels_generated": false,
+  "models_fitted": 0,
+  "preprocessors_fitted": 0,
+  "grouping_source": "report-local student_report_id, not reconstructed HMAC",
+  "global_assessment_categories": {
+    "zero_observed": 98,
+    "one_observed": 178,
+    "multiple_observed": 102,
+    "unknown_withheld_quiz_count": 77
+  },
+  "global_operational_evidence": {
+    "insufficient_from_export": 94,
+    "eligible_from_export": 361
+  },
+  "fold_checks": [
+    {
+      "fold": 1,
+      "training_observations": 409,
+      "validation_observations": 46,
+      "training_unique_students": 400,
+      "validation_unique_students": 46,
+      "group_overlap": 0
+    },
+    {
+      "fold": 2,
+      "training_observations": 409,
+      "validation_observations": 46,
+      "training_unique_students": 400,
+      "validation_unique_students": 46,
+      "group_overlap": 0
+    },
+    {
+      "fold": 3,
+      "training_observations": 410,
+      "validation_observations": 45,
+      "training_unique_students": 403,
+      "validation_unique_students": 43,
+      "group_overlap": 0
+    },
+    {
+      "fold": 4,
+      "training_observations": 410,
+      "validation_observations": 45,
+      "training_unique_students": 403,
+      "validation_unique_students": 43,
+      "group_overlap": 0
+    },
+    {
+      "fold": 5,
+      "training_observations": 410,
+      "validation_observations": 45,
+      "training_unique_students": 401,
+      "validation_unique_students": 45,
+      "group_overlap": 0
+    },
+    {
+      "fold": 6,
+      "training_observations": 409,
+      "validation_observations": 46,
+      "training_unique_students": 400,
+      "validation_unique_students": 46,
+      "group_overlap": 0
+    },
+    {
+      "fold": 7,
+      "training_observations": 409,
+      "validation_observations": 46,
+      "training_unique_students": 400,
+      "validation_unique_students": 46,
+      "group_overlap": 0
+    },
+    {
+      "fold": 8,
+      "training_observations": 410,
+      "validation_observations": 45,
+      "training_unique_students": 401,
+      "validation_unique_students": 45,
+      "group_overlap": 0
+    },
+    {
+      "fold": 9,
+      "training_observations": 410,
+      "validation_observations": 45,
+      "training_unique_students": 404,
+      "validation_unique_students": 42,
+      "group_overlap": 0
+    },
+    {
+      "fold": 10,
+      "training_observations": 409,
+      "validation_observations": 46,
+      "training_unique_students": 402,
+      "validation_unique_students": 44,
+      "group_overlap": 0
+    }
+  ]
+}

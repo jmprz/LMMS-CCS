@@ -1,0 +1,24 @@
+{
+  "algorithm": "SHA-256",
+  "artifact_sha256": {
+    "comparison-with-original-baseline.csv": "416dec581ff3f69a1dfebd5b1fc85d8e61834fcd7bdaa04b6c143ad50b5dc267",
+    "configuration.json": "e6bb96d7d3b0c1b1718cdc331c7adbda341d17637508cd14f348d99d2fef0c31",
+    "cv-summary.csv": "3ef716f641264a240f0964524f3bddb7ff22194690c5d53eacf41f4baafec9e3",
+    "fold-distribution.csv": "a82ec3b9e3c05736e332a74809188877eee45e4087bf1ed29d86cda3cfb22f42",
+    "fold-results.csv": "5a1e115b120d60832a999c687f5fc3af7e1fa2341e4d1ac2ae20d584ef73af6b",
+    "genuine-oof-predictions.csv": "41a274a75d99032a5fdd958234023e9ac32bd5159d7af440f5038b33ccc65099",
+    "manifest.json": "4e6502834416da688c7fcc26168376724dd5cc8eacb0482f2430f26ff531c77d",
+    "methodology-and-limitations.md": "8eabc7096b6aa8db7d7b424942d57148b70fa766d1485429370bb74e360694a1",
+    "pooled-oof.csv": "38f45a8087bfd7bca45af3cf61e09492d00ace6917166181b3f65d5187ee58c0",
+    "preprocessing-by-fold.json": "462b5145bef56c2e42a3bd3678d067f2cb4d1f31a3e7f1c75fbb902f7d2b575f",
+    "README.md": "1000e76602d9da63d8f5d9bd4f321f02cad289d6ba51c34e02f3fc5213575a88",
+    "results.json": "d570155957b979ba854168f89019d6e4b11070233ab3771b1c2f2ca42389b2c3",
+    "sample-size-and-balance.csv": "b2b899a01f8dbbc9da3fb7692248470a9ef30114652ee2d899f70c7532a3fd61",
+    "source/oop_augmentation.py": "806d1708acd2e4c9c9f49a64691dd1d5af80698db5f6d67e06b9a9db759ee6e2",
+    "source/run_oop_augmentation.py": "bddf4b350d12be1cd1d0bb24bfc8488a37a8e60c7dfbd014b7bc0f8a6951414c",
+    "source/test_oop_augmentation.py": "98398f8c341050af5f7d268d50b7e164c1dcd53e9694739bdf949c86a7a6b45a",
+    "split-indices.json": "fd95e574a2531bafd286fc690c775274807d9ee75ef7526e5f1941402ec1e8f6",
+    "synthetic-donor-provenance.csv": "14401af98067d42d744085427c78bd6efa1ab2c3730ae3420dfdd4375ab5ef54",
+    "synthetic-training-pool.csv": "d32dcbc1d0e5091dccb0f9f5cf8eb9dd25c4cb17bf5e57acf1e4ded1421c3271"
+  }
+}

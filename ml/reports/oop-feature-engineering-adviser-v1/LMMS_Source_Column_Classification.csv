@@ -1,0 +1,46 @@
+﻿Original column,Column category,Research role,Explanation
+student_group_key,Pseudonymous grouping identifier,Grouping metadata only,Used internally for integrity/group overlap checks; omitted from the adviser dataset.
+lab_session_id,Class/event/experiment identifier,Metadata only; never X,Omitted from the adviser dataset.
+class_code,Class/event/experiment identifier,Metadata only; never X,Omitted from the adviser dataset.
+feature_cutoff_at,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+feature_version,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+eligible_session_count,Engineered supporting count,Metadata only; never X,"Useful context/denominators, not extra predictors."
+assigned_task_count,Engineered supporting count,Metadata only; never X,"Useful context/denominators, not extra predictors."
+late_submission_count,Engineered scalar predictor,X - included,One of the ten predictors used in both frozen experiments.
+activity_count,Engineered scalar predictor,X - included,One of the ten predictors used in both frozen experiments.
+activity_duration_seconds,Engineered scalar outside fitted ten-column scope,Not fitted X in this cohort,All missing in this cohort; omitted from this presentation dataset.
+quiz_avg,Engineered scalar predictor,X - included,One of the ten predictors used in both frozen experiments.
+quiz_attempt_count,Engineered scalar predictor,X - included,One of the ten predictors used in both frozen experiments.
+reading_avg_seconds,Engineered scalar predictor,X - included,One of the ten predictors used in both frozen experiments.
+reading_total_seconds,Engineered scalar predictor,X - included,One of the ten predictors used in both frozen experiments.
+material_session_count,Engineered scalar predictor,X - included,One of the ten predictors used in both frozen experiments.
+materials_accessed,Engineered scalar predictor,X - included,One of the ten predictors used in both frozen experiments.
+attendance_rate,Engineered scalar outside fitted ten-column scope,Not fitted X in this cohort,All missing in this cohort; omitted from this presentation dataset.
+task_avg,Engineered scalar predictor,X - included,One of the ten predictors used in both frozen experiments.
+submission_rate,Engineered scalar predictor,X - included,One of the ten predictors used in both frozen experiments.
+topic_quiz_performance_json,Engineered structured topic data,Not encoded as scalar X,Omitted from the fitted ten-predictor presentation.
+topic_task_performance_json,Engineered structured topic data,Not encoded as scalar X,Omitted from the fitted ten-predictor presentation.
+dataset_contract,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+target_policy_version,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+outcome_quiz_id,Class/event/experiment identifier,Metadata only; never X,Omitted from the adviser dataset.
+outcome_completion_state,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+outcome_score,Recorded later-outcome measurement,Never X,"Later posttest evidence, not raw input for predictor feature engineering."
+outcome_max_score,Recorded later-outcome measurement,Never X,"Later posttest evidence, not raw input for predictor feature engineering."
+outcome_percentage,Derived later-outcome percentage,Never X,"Outcome-side transformation, not one of the ten predictors."
+outcome_available_at,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+outcome_closed_at,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+outcome_event_at,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+outcome_recorded_at,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+outcome_attempt_key,Class/event/experiment identifier,Metadata only; never X,Omitted from the adviser dataset.
+risk_reason,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+data_origin,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+outcome_origin,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+experiment_group,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+experiment_id,Class/event/experiment identifier,Metadata only; never X,Omitted from the adviser dataset.
+experiment_assigned_at,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+consented_at,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+posttest_mapped_at,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+eligibility_basis,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+required_opportunity_verified,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+exemption_status,Temporal/eligibility/provenance metadata,Metadata only; never X,Omitted from the adviser dataset.
+academic_risk_status,Research-defined target label,Y only,"Copied unchanged; separate from X. Predominantly later nonparticipation, not an institutional final-grade label."

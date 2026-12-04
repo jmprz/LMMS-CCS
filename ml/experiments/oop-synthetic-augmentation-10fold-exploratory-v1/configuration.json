@@ -1,0 +1,24 @@
+{
+  "version": "oop-synthetic-augmentation-10fold-exploratory-v1",
+  "seed": 42,
+  "arms": {
+    "none": null,
+    "modest": 0.8,
+    "larger": 1.0
+  },
+  "neighbor_count": 5,
+  "method": "training-minority nearest-neighbor convex interpolation; SMOTE-style, custom explicit donor audit",
+  "sampling_count": "floor(ratio * genuine majority count) - genuine minority count; never remove genuine rows",
+  "preprocessing": "genuine-training-only median and StandardScaler; no refit on augmented points",
+  "model_scaling": "original baseline convention: LR/SVM/KNN scaled; trees receive imputed original units",
+  "neighbor_geometry": "standardized genuine-training features for every algorithm",
+  "synthetic_values": "interpolation in imputed original units; fractional counts allowed as experimental vectors, not raw LMS records",
+  "label_assumption": "synthetic vector inherits at_risk from two at_risk genuine training donors, not an observed outcome",
+  "coupling": "same seed and ordered larger synthetic pool per fold; modest is its prefix; same points for all six models",
+  "selection": "none; fixed comparison, no search or automatic winner/deployment",
+  "smote_status": "experimental; no claim of adviser approval as final methodology",
+  "validation": "genuine only; exactly the saved 86-development-student ten folds",
+  "holdout": "22 historical students excluded from all fitting, generation, scoring and model selection",
+  "systemwide_simulation_used": false,
+  "supervised_systemwide_training": false
+}

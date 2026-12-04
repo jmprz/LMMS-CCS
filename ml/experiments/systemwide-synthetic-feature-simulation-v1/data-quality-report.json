@@ -1,0 +1,55 @@
+{
+  "status": "passed_simulation_constraints",
+  "scenario_checks": [
+    {
+      "rows": 455,
+      "protected_numeric_cells_unchanged": true,
+      "all_genuine_zero_cells_unchanged": true,
+      "withheld_cells_unchanged": true,
+      "no_source_values_clamped": true,
+      "conditional_task_submission_consistency": true,
+      "hypothetical_duration_consistency": true,
+      "quiz_additions_never_merged_into_X": true,
+      "models_fitted": 0,
+      "risk_labels_created": 0,
+      "original_duration_reconciliation": "not imposed: original averages can use only measured sessions, not all material opens",
+      "scenario_id": "sparse_new_opportunities",
+      "reproduced_exactly": true
+    },
+    {
+      "rows": 455,
+      "protected_numeric_cells_unchanged": true,
+      "all_genuine_zero_cells_unchanged": true,
+      "withheld_cells_unchanged": true,
+      "no_source_values_clamped": true,
+      "conditional_task_submission_consistency": true,
+      "hypothetical_duration_consistency": true,
+      "quiz_additions_never_merged_into_X": true,
+      "models_fitted": 0,
+      "risk_labels_created": 0,
+      "original_duration_reconciliation": "not imposed: original averages can use only measured sessions, not all material opens",
+      "scenario_id": "moderate_new_opportunities",
+      "reproduced_exactly": true
+    },
+    {
+      "rows": 455,
+      "protected_numeric_cells_unchanged": true,
+      "all_genuine_zero_cells_unchanged": true,
+      "withheld_cells_unchanged": true,
+      "no_source_values_clamped": true,
+      "conditional_task_submission_consistency": true,
+      "hypothetical_duration_consistency": true,
+      "quiz_additions_never_merged_into_X": true,
+      "models_fitted": 0,
+      "risk_labels_created": 0,
+      "original_duration_reconciliation": "not imposed: original averages can use only measured sessions, not all material opens",
+      "scenario_id": "dense_new_opportunities",
+      "reproduced_exactly": true
+    }
+  ],
+  "original_numeric_values_changed": 0,
+  "original_zero_values_changed": 0,
+  "withheld_values_changed": 0,
+  "no_actual_records_or_outcomes_created": true,
+  "provenance_rows": 38220
+}

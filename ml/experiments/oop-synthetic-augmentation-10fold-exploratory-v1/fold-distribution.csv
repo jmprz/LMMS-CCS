@@ -1,0 +1,11 @@
+fold,training_rows,training_unique_students,training_at_risk,training_not_at_risk,training_OOPRG_2A,training_OOPRG_2B,validation_rows,validation_unique_students,validation_at_risk,validation_not_at_risk,validation_OOPRG_2A,validation_OOPRG_2B,train_validation_overlap,train_holdout_overlap,validation_holdout_overlap,both_labels_in_validation,smote_k5_training_feasible
+1,77,77,29,48,43,34,9,9,3,6,1,8,0,0,0,True,True
+2,77,77,28,49,39,38,9,9,4,5,5,4,0,0,0,True,True
+3,77,77,31,46,40,37,9,9,1,8,4,5,0,0,0,True,True
+4,77,77,30,47,39,38,9,9,2,7,5,4,0,0,0,True,True
+5,77,77,28,49,39,38,9,9,4,5,5,4,0,0,0,True,True
+6,77,77,27,50,38,39,9,9,5,4,6,3,0,0,0,True,True
+7,78,78,26,52,38,40,8,8,6,2,6,2,0,0,0,True,True
+8,78,78,31,47,41,37,8,8,1,7,3,5,0,0,0,True,True
+9,78,78,31,47,38,40,8,8,1,7,6,2,0,0,0,True,True
+10,78,78,27,51,41,37,8,8,5,3,3,5,0,0,0,True,True
