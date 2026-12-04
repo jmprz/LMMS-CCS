@@ -27,3 +27,31 @@ Thumbs.db
 /database/data/CCS_Student_Data.csv
 /database/data/students_import.csv
 /database/data/CCS_Admin_Data.csv
+# Codex temporary ML augmentation files
+/.codex-tmp-augmentation-csv/
+
+# Local overrides; retain shareable configuration examples.
+/.env.*
+!/.env.example
+!/.env.*.example
+# Existing nested storage ignore already protects these; document the boundary explicitly.
+/storage/app/simulation/
+/storage/app/simulation-reports/
+/storage/app/risk-datasets/
+/storage/logs/
+/storage/framework/cache/
+/storage/framework/sessions/
+/storage/framework/views/
+/bootstrap/cache/*.php
+# Generated archives, database backups and failed runs (not source SQL/migrations).
+/ml.zip
+/backups/
+/database/backups/
+/*backup*.sql
+/*backup*.sql.gz
+/*dump*.sql
+/*dump*.sql.gz
+/ml/experiments/*-failed-*/
+# Known private individual-observation exports. Aggregate CSV/JSON remain reviewable.
+/ml/reports/lmms-systemwide-features-v1/LMMS_All_Students_Engineered_Features.csv
+/ml/reports/oop-feature-engineering-adviser-v1/LMMS_Feature_Engineering_Dataset.csv
