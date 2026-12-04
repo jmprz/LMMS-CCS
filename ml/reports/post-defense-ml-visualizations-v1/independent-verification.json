@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "source_hashes_checked": 33,
+  "candidate_records_checked": 9,
+  "fold_metric_coordinates_checked": 270,
+  "bar_mean_coordinates_checked": 27,
+  "importance_mean_sd_pairs_checked": 20,
+  "matrix_cells_checked": 4,
+  "svg_numeric_mean_labels_checked": 27,
+  "figures": [
+    {
+      "stem": "figure-4-1-baseline-performance",
+      "pixels": [
+        4140,
+        1950
+      ],
+      "dpi": 300,
+      "svg_vector_only": true
+    },
+    {
+      "stem": "figure-4-2-svm-strategies",
+      "pixels": [
+        4140,
+        1740
+      ],
+      "dpi": 300,
+      "svg_vector_only": true
+    },
+    {
+      "stem": "figure-4-3-smote-pooled-oof-confusion",
+      "pixels": [
+        2460,
+        2160
+      ],
+      "dpi": 300,
+      "svg_vector_only": true
+    },
+    {
+      "stem": "figure-4-4-fold-variability",
+      "pixels": [
+        4260,
+        2550
+      ],
+      "dpi": 300,
+      "svg_vector_only": true
+    },
+    {
+      "stem": "figure-4-5-smote-permutation-importance",
+      "pixels": [
+        4260,
+        2490
+      ],
+      "dpi": 300,
+      "svg_vector_only": true
+    }
+  ],
+  "new_model_fits": 0,
+  "new_predictions": 0,
+  "database_access": false,
+  "visual_qa": {
+    "all_five_figures_visually_inspected": true,
+    "baseline_and_final_vector_confusion_png_full_size_checked": true,
+    "labels_and_legends_readable": true,
+    "no_clipped_or_overlapping_plot_text_observed": true,
+    "signed_importance_and_fold_sd_visible": true
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "experiment": "oop-sop2-permutation-importance-v1",
+  "authorization": "Explicit user request: SOP 2 Cross-Validated Permutation Feature Importance",
+  "seed": 42,
+  "repeats_per_feature_fold": 100,
+  "genuine_cohort": 108,
+  "development_students": 86,
+  "excluded_holdout_students": 22,
+  "reconstruction_fits": 30,
+  "folds": 10,
+  "primary_scoring": "recall_sensitivity",
+  "secondary_scoring": [
+    "f1",
+    "balanced_accuracy"
+  ],
+  "safeguards": [
+    "precision",
+    "specificity"
+  ],
+  "supporting": [
+    "roc_auc",
+    "accuracy"
+  ],
+  "importance": "unpermuted genuine validation score minus perturbed score; negative values retained",
+  "permutation": "shuffle one raw validation column including NaNs; SHA256(42|fold|feature) substream; same orders across candidates",
+  "aggregation": "100 repeat mean within fold, then unweighted mean and population SD across ten fold means; separate repeat SD",
+  "correlations": "raw genuine development and training folds only; pairwise complete Pearson/Spearman, n>=3; undefined stays NULL",
+  "imputation_scaling": "fit on genuine training fold only, before training-only ROS/SMOTE or class weights",
+  "prediction": "fixed original SVC boundary; decision_function for AUC; no fit/resampling during predict",
+  "baseline_tolerance": 1e-12,
+  "candidate_selection_or_feature_selection": false,
+  "holdout_scoring": false,
+  "grouped_permutation": "not performed; marginal importance only",
+  "models_saved_or_deployed": false,
+  "new_measurements_or_labels": false,
+  "database_access": false,
+  "systemwide_or_FPROG_data": false,
+  "predictors": [
+    "quiz_avg",
+    "quiz_attempt_count",
+    "task_avg",
+    "submission_rate",
+    "late_submission_count",
+    "materials_accessed",
+    "material_session_count",
+    "reading_total_seconds",
+    "reading_avg_seconds",
+    "activity_count"
+  ],
+  "candidates": {
+    "svm_random_over": {
+      "source": "imbalance/svm__random_over.metrics.json",
+      "strategy": "random_over",
+      "parameters": null,
+      "status": "provisional recall-first; not an approved overall final model",
+      "hyperparameters": {
+        "C": 1.0,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": null,
+        "coef0": 0.0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "rbf",
+        "max_iter": -1,
+        "probability": false,
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+      }
+    },
+    "svm_selected_smote": {
+      "source": "svm-tuning/smote.metrics.json",
+      "strategy": "smote",
+      "parameters": {
+        "C": 2.0,
+        "gamma": "scale"
+      },
+      "status": "selected within SMOTE search; provisional globally; SMOTE final-methodology approval pending",
+      "hyperparameters": {
+        "C": 2.0,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": null,
+        "coef0": 0.0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "rbf",
+        "max_iter": -1,
+        "probability": false,
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+      }
+    },
+    "svm_selected_weighted": {
+      "source": "svm-tuning/class_weight.metrics.json",
+      "strategy": "class_weight",
+      "parameters": null,
+      "status": "selected within weighted search; non-resampling comparator; not an approved overall final model",
+      "hyperparameters": {
+        "C": 1.0,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": "balanced",
+        "coef0": 0.0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "rbf",
+        "max_iter": -1,
+        "probability": false,
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "algorithm": "SHA-256",
+  "artifact_sha256": {
+    "analysis.py": "f023e144b8f06fa52a45c7ed81395ce96d745d16f82d16a1bd6fb9aa85f1f359",
+    "chapter-4-tables.md": "523601e938fb88bf7aa4d875bb4d91082de0fc6ad9545c7e22aa93ed9eeaeda5",
+    "configuration.json": "69955bc7e4dfedc22147bfd611cac44d3abfbac38a74388aa94b8d0ac9e9d711",
+    "correlations.json": "4abad6df7c200d063dcb29faf90ef06c62d794f4495ffee031d7b514f0e13bfa",
+    "fold-importance.json": "f40b9529eec45e5416bc955c889da9171335457f73c73e09275e2cbd430a5137",
+    "importance-summary.json": "bbdc71001cb2b690f894c98676d93a93fa800766bf813b78750aa6fa8b05019f",
+    "manifest.json": "77713e895f791510a9ddffb685bb91150ed51835c74d85bed8da67f9f8e864c9",
+    "permutation-plan.json": "d57f7a2c23043f80cb530d533e056f8929702ebf2c7bc1233b275efd463ebba3",
+    "permutation-scores.json": "457e7ca2768a5fd3a0875d0f5e45c6a3b29875767c428780db770cb4a6e4cae9",
+    "quality-validation.json": "84610865af45d096489b4bbf493f0ae3107f8c19a268ca3a2968687791031ed7",
+    "ranking-and-variability.md": "dbe611dd5cbf87b70a79f3354dcd15eed9b6978acc5bf9a6f7c9df55e9db18d7",
+    "reconstruction-validation.json": "9999843bf78361d6d0608aac007efad954ee06730e723ac09fcb63625ffa6cc7",
+    "report.md": "ebc42512dbb9b5f84d85fa39f1751b678807dcfde0f018aa37bbb1d033543b47",
+    "test_analysis.py": "704c77ccd7b041452b0d2a56f5991dcc22f0c2e7ca90e7abee8b569e436ed52d",
+    "verify_results.py": "7fd7fd6076baea1fb7a1bfa7a512c73f79ceb1b2a5cfd148b109a90eb9bfc846"
+  }
+}

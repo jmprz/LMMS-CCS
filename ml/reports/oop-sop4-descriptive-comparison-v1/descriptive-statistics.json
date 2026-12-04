@@ -1,0 +1,162 @@
+{
+  "OOPRG_2A": {
+    "matched_pre": {
+      "n": 26,
+      "mean": 80.38461538461539,
+      "sample_sd": 14.691703571953589,
+      "median": 75.0,
+      "q1": 70.0,
+      "q3": 95.0,
+      "iqr": 25.0,
+      "minimum": 55.0,
+      "maximum": 100.0,
+      "sum": 2090.0,
+      "sum_squares": 173400.0
+    },
+    "matched_post": {
+      "n": 26,
+      "mean": 83.84615384615384,
+      "sample_sd": 7.785588263926151,
+      "median": 85.0,
+      "q1": 80.0,
+      "q3": 90.0,
+      "iqr": 10.0,
+      "minimum": 60.0,
+      "maximum": 95.0,
+      "sum": 2180.0,
+      "sum_squares": 184300.0
+    },
+    "matched_change": {
+      "n": 26,
+      "mean": 3.4615384615384617,
+      "sample_sd": 12.228591968761634,
+      "median": 0.0,
+      "q1": -5.0,
+      "q3": 15.0,
+      "iqr": 20.0,
+      "minimum": -15.0,
+      "maximum": 30.0,
+      "sum": 90.0,
+      "sum_squares": 4050.0
+    },
+    "all_available_pre": {
+      "n": 45,
+      "mean": 79.44444444444444,
+      "sample_sd": 14.894409499655714,
+      "median": 80.0,
+      "q1": 70.0,
+      "q3": 95.0,
+      "iqr": 25.0,
+      "minimum": 45.0,
+      "maximum": 100.0,
+      "sum": 3575.0,
+      "sum_squares": 293775.0
+    },
+    "all_available_post": {
+      "n": 29,
+      "mean": 84.3103448275862,
+      "sample_sd": 7.526635789342986,
+      "median": 85.0,
+      "q1": 80.0,
+      "q3": 90.0,
+      "iqr": 10.0,
+      "minimum": 60.0,
+      "maximum": 95.0,
+      "sum": 2445.0,
+      "sum_squares": 207725.0
+    },
+    "pre_with_missing_post": {
+      "n": 19,
+      "mean": 78.15789473684211,
+      "sample_sd": 15.474937292620165,
+      "median": 80.0,
+      "q1": 70.0,
+      "q3": 87.5,
+      "iqr": 17.5,
+      "minimum": 45.0,
+      "maximum": 100.0,
+      "sum": 1485.0,
+      "sum_squares": 120375.0
+    }
+  },
+  "OOPRG_2B": {
+    "matched_pre": {
+      "n": 43,
+      "mean": 86.3953488372093,
+      "sample_sd": 14.773108669348089,
+      "median": 90.0,
+      "q1": 85.0,
+      "q3": 97.5,
+      "iqr": 12.5,
+      "minimum": 45.0,
+      "maximum": 100.0,
+      "sum": 3715.0,
+      "sum_squares": 330125.0
+    },
+    "matched_post": {
+      "n": 43,
+      "mean": 92.79069767441861,
+      "sample_sd": 8.472808438469174,
+      "median": 95.0,
+      "q1": 90.0,
+      "q3": 100.0,
+      "iqr": 10.0,
+      "minimum": 70.0,
+      "maximum": 100.0,
+      "sum": 3990.0,
+      "sum_squares": 373250.0
+    },
+    "matched_change": {
+      "n": 43,
+      "mean": 6.395348837209302,
+      "sample_sd": 14.65173406750679,
+      "median": 5.0,
+      "q1": 0.0,
+      "q3": 10.0,
+      "iqr": 10.0,
+      "minimum": -20.0,
+      "maximum": 55.0,
+      "sum": 275.0,
+      "sum_squares": 10775.0
+    },
+    "all_available_pre": {
+      "n": 51,
+      "mean": 86.27450980392157,
+      "sample_sd": 14.554832092982108,
+      "median": 90.0,
+      "q1": 82.5,
+      "q3": 100.0,
+      "iqr": 17.5,
+      "minimum": 45.0,
+      "maximum": 100.0,
+      "sum": 4400.0,
+      "sum_squares": 390200.0
+    },
+    "all_available_post": {
+      "n": 43,
+      "mean": 92.79069767441861,
+      "sample_sd": 8.472808438469174,
+      "median": 95.0,
+      "q1": 90.0,
+      "q3": 100.0,
+      "iqr": 10.0,
+      "minimum": 70.0,
+      "maximum": 100.0,
+      "sum": 3990.0,
+      "sum_squares": 373250.0
+    },
+    "pre_with_missing_post": {
+      "n": 8,
+      "mean": 85.625,
+      "sample_sd": 14.252192813739224,
+      "median": 87.5,
+      "q1": 73.75,
+      "q3": 100.0,
+      "iqr": 26.25,
+      "minimum": 65.0,
+      "maximum": 100.0,
+      "sum": 685.0,
+      "sum_squares": 60075.0
+    }
+  }
+}

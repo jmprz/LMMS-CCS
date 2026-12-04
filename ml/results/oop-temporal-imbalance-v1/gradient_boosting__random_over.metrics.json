@@ -1,0 +1,679 @@
+{
+  "algorithm": "gradient_boosting",
+  "strategy": "random_over",
+  "estimator": "GradientBoostingClassifier",
+  "hyperparameters": {
+    "ccp_alpha": 0.0,
+    "criterion": "friedman_mse",
+    "init": null,
+    "learning_rate": 0.1,
+    "loss": "log_loss",
+    "max_depth": 3,
+    "max_features": null,
+    "max_leaf_nodes": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "n_estimators": 100,
+    "n_iter_no_change": null,
+    "random_state": 42,
+    "subsample": 1.0,
+    "tol": 0.0001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "preprocessing": {
+    "imputation": "training-fold median",
+    "scaling": "none",
+    "missing_indicators": false,
+    "retained_columns": [
+      "quiz_avg",
+      "quiz_attempt_count",
+      "task_avg",
+      "submission_rate",
+      "late_submission_count",
+      "materials_accessed",
+      "material_session_count",
+      "reading_total_seconds",
+      "reading_avg_seconds",
+      "activity_count"
+    ],
+    "training_all_missing_dropped": [],
+    "training_medians": {
+      "quiz_avg": 85.0,
+      "quiz_attempt_count": 1.0,
+      "task_avg": 100.0,
+      "submission_rate": 100.0,
+      "late_submission_count": 0.0,
+      "materials_accessed": 0.0,
+      "material_session_count": 0.0,
+      "reading_total_seconds": 0.0,
+      "reading_avg_seconds": 17.0,
+      "activity_count": 2.0
+    }
+  },
+  "cv": [
+    {
+      "metrics": {
+        "positive_class": "at_risk",
+        "confusion_matrix_order": [
+          "not_at_risk",
+          "at_risk"
+        ],
+        "confusion_matrix": [
+          [
+            8,
+            1
+          ],
+          [
+            7,
+            2
+          ]
+        ],
+        "accuracy": 0.5555555555555556,
+        "balanced_accuracy": 0.5555555555555556,
+        "precision": 0.6666666666666666,
+        "recall_sensitivity": 0.2222222222222222,
+        "specificity": 0.8888888888888888,
+        "f1": 0.3333333333333333,
+        "roc_auc": 0.4506172839506173,
+        "zero_division_policy": "precision/recall/F1 = 0 when undefined; specificity/AUC/balanced accuracy = null when unavailable",
+        "roc_score_kind": "probability_of_at_risk"
+      },
+      "preprocessing": {
+        "imputation": "training-fold median",
+        "scaling": "none",
+        "missing_indicators": false,
+        "retained_columns": [
+          "quiz_avg",
+          "quiz_attempt_count",
+          "task_avg",
+          "submission_rate",
+          "late_submission_count",
+          "materials_accessed",
+          "material_session_count",
+          "reading_total_seconds",
+          "reading_avg_seconds",
+          "activity_count"
+        ],
+        "training_all_missing_dropped": [],
+        "training_medians": {
+          "quiz_avg": 85.0,
+          "quiz_attempt_count": 1.0,
+          "task_avg": 100.0,
+          "submission_rate": 100.0,
+          "late_submission_count": 0.0,
+          "materials_accessed": 0.0,
+          "material_session_count": 0.0,
+          "reading_total_seconds": 0.0,
+          "reading_avg_seconds": 14.0,
+          "activity_count": 2.0
+        }
+      },
+      "imbalance": {
+        "resampling_strategy": "random_over",
+        "real_train_rows": 68,
+        "real_train_at_risk": 23,
+        "real_train_not_at_risk": 45,
+        "original_class_counts": {
+          "not_at_risk": 45,
+          "at_risk": 23
+        },
+        "resampled_class_counts": {
+          "not_at_risk": 45,
+          "at_risk": 45
+        },
+        "effective_training_rows_after_resampling": 90,
+        "effective_training_at_risk": 45,
+        "effective_training_not_at_risk": 45,
+        "added_training_rows": 22,
+        "duplicated_training_rows": 22,
+        "interpolated_training_rows": 0,
+        "synthetic_interpolated_rows_generated": false,
+        "test_synthetic_rows": 0,
+        "evaluation_resampled_rows": 0,
+        "class_weight_supported": false,
+        "class_weight_applied": null,
+        "class_weight_status": "not requested",
+        "sampler_parameters": {
+          "random_state": 42,
+          "sampling_strategy": "auto",
+          "shrinkage": null
+        },
+        "random_state": 42,
+        "k_neighbors": null
+      },
+      "real_validation_rows": 18,
+      "validation_synthetic_rows": 0
+    },
+    {
+      "metrics": {
+        "positive_class": "at_risk",
+        "confusion_matrix_order": [
+          "not_at_risk",
+          "at_risk"
+        ],
+        "confusion_matrix": [
+          [
+            8,
+            5
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "accuracy": 0.5882352941176471,
+        "balanced_accuracy": 0.5576923076923077,
+        "precision": 0.2857142857142857,
+        "recall_sensitivity": 0.5,
+        "specificity": 0.6153846153846154,
+        "f1": 0.36363636363636365,
+        "roc_auc": 0.5288461538461539,
+        "zero_division_policy": "precision/recall/F1 = 0 when undefined; specificity/AUC/balanced accuracy = null when unavailable",
+        "roc_score_kind": "probability_of_at_risk"
+      },
+      "preprocessing": {
+        "imputation": "training-fold median",
+        "scaling": "none",
+        "missing_indicators": false,
+        "retained_columns": [
+          "quiz_avg",
+          "quiz_attempt_count",
+          "task_avg",
+          "submission_rate",
+          "late_submission_count",
+          "materials_accessed",
+          "material_session_count",
+          "reading_total_seconds",
+          "reading_avg_seconds",
+          "activity_count"
+        ],
+        "training_all_missing_dropped": [],
+        "training_medians": {
+          "quiz_avg": 85.0,
+          "quiz_attempt_count": 1.0,
+          "task_avg": 100.0,
+          "submission_rate": 100.0,
+          "late_submission_count": 0.0,
+          "materials_accessed": 0.0,
+          "material_session_count": 0.0,
+          "reading_total_seconds": 0.0,
+          "reading_avg_seconds": 18.0,
+          "activity_count": 2.0
+        }
+      },
+      "imbalance": {
+        "resampling_strategy": "random_over",
+        "real_train_rows": 69,
+        "real_train_at_risk": 28,
+        "real_train_not_at_risk": 41,
+        "original_class_counts": {
+          "not_at_risk": 41,
+          "at_risk": 28
+        },
+        "resampled_class_counts": {
+          "not_at_risk": 41,
+          "at_risk": 41
+        },
+        "effective_training_rows_after_resampling": 82,
+        "effective_training_at_risk": 41,
+        "effective_training_not_at_risk": 41,
+        "added_training_rows": 13,
+        "duplicated_training_rows": 13,
+        "interpolated_training_rows": 0,
+        "synthetic_interpolated_rows_generated": false,
+        "test_synthetic_rows": 0,
+        "evaluation_resampled_rows": 0,
+        "class_weight_supported": false,
+        "class_weight_applied": null,
+        "class_weight_status": "not requested",
+        "sampler_parameters": {
+          "random_state": 42,
+          "sampling_strategy": "auto",
+          "shrinkage": null
+        },
+        "random_state": 42,
+        "k_neighbors": null
+      },
+      "real_validation_rows": 17,
+      "validation_synthetic_rows": 0
+    },
+    {
+      "metrics": {
+        "positive_class": "at_risk",
+        "confusion_matrix_order": [
+          "not_at_risk",
+          "at_risk"
+        ],
+        "confusion_matrix": [
+          [
+            8,
+            2
+          ],
+          [
+            1,
+            6
+          ]
+        ],
+        "accuracy": 0.8235294117647058,
+        "balanced_accuracy": 0.8285714285714285,
+        "precision": 0.75,
+        "recall_sensitivity": 0.8571428571428571,
+        "specificity": 0.8,
+        "f1": 0.8,
+        "roc_auc": 0.8285714285714285,
+        "zero_division_policy": "precision/recall/F1 = 0 when undefined; specificity/AUC/balanced accuracy = null when unavailable",
+        "roc_score_kind": "probability_of_at_risk"
+      },
+      "preprocessing": {
+        "imputation": "training-fold median",
+        "scaling": "none",
+        "missing_indicators": false,
+        "retained_columns": [
+          "quiz_avg",
+          "quiz_attempt_count",
+          "task_avg",
+          "submission_rate",
+          "late_submission_count",
+          "materials_accessed",
+          "material_session_count",
+          "reading_total_seconds",
+          "reading_avg_seconds",
+          "activity_count"
+        ],
+        "training_all_missing_dropped": [],
+        "training_medians": {
+          "quiz_avg": 85.0,
+          "quiz_attempt_count": 1.0,
+          "task_avg": 100.0,
+          "submission_rate": 100.0,
+          "late_submission_count": 0.0,
+          "materials_accessed": 0.0,
+          "material_session_count": 0.0,
+          "reading_total_seconds": 0.0,
+          "reading_avg_seconds": 18.0,
+          "activity_count": 2.0
+        }
+      },
+      "imbalance": {
+        "resampling_strategy": "random_over",
+        "real_train_rows": 69,
+        "real_train_at_risk": 25,
+        "real_train_not_at_risk": 44,
+        "original_class_counts": {
+          "not_at_risk": 44,
+          "at_risk": 25
+        },
+        "resampled_class_counts": {
+          "not_at_risk": 44,
+          "at_risk": 44
+        },
+        "effective_training_rows_after_resampling": 88,
+        "effective_training_at_risk": 44,
+        "effective_training_not_at_risk": 44,
+        "added_training_rows": 19,
+        "duplicated_training_rows": 19,
+        "interpolated_training_rows": 0,
+        "synthetic_interpolated_rows_generated": false,
+        "test_synthetic_rows": 0,
+        "evaluation_resampled_rows": 0,
+        "class_weight_supported": false,
+        "class_weight_applied": null,
+        "class_weight_status": "not requested",
+        "sampler_parameters": {
+          "random_state": 42,
+          "sampling_strategy": "auto",
+          "shrinkage": null
+        },
+        "random_state": 42,
+        "k_neighbors": null
+      },
+      "real_validation_rows": 17,
+      "validation_synthetic_rows": 0
+    },
+    {
+      "metrics": {
+        "positive_class": "at_risk",
+        "confusion_matrix_order": [
+          "not_at_risk",
+          "at_risk"
+        ],
+        "confusion_matrix": [
+          [
+            5,
+            7
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "accuracy": 0.5882352941176471,
+        "balanced_accuracy": 0.7083333333333334,
+        "precision": 0.4166666666666667,
+        "recall_sensitivity": 1.0,
+        "specificity": 0.4166666666666667,
+        "f1": 0.5882352941176471,
+        "roc_auc": 0.8083333333333333,
+        "zero_division_policy": "precision/recall/F1 = 0 when undefined; specificity/AUC/balanced accuracy = null when unavailable",
+        "roc_score_kind": "probability_of_at_risk"
+      },
+      "preprocessing": {
+        "imputation": "training-fold median",
+        "scaling": "none",
+        "missing_indicators": false,
+        "retained_columns": [
+          "quiz_avg",
+          "quiz_attempt_count",
+          "task_avg",
+          "submission_rate",
+          "late_submission_count",
+          "materials_accessed",
+          "material_session_count",
+          "reading_total_seconds",
+          "reading_avg_seconds",
+          "activity_count"
+        ],
+        "training_all_missing_dropped": [],
+        "training_medians": {
+          "quiz_avg": 85.0,
+          "quiz_attempt_count": 1.0,
+          "task_avg": 100.0,
+          "submission_rate": 100.0,
+          "late_submission_count": 0.0,
+          "materials_accessed": 0.0,
+          "material_session_count": 0.0,
+          "reading_total_seconds": 0.0,
+          "reading_avg_seconds": 17.0,
+          "activity_count": 2.0
+        }
+      },
+      "imbalance": {
+        "resampling_strategy": "random_over",
+        "real_train_rows": 69,
+        "real_train_at_risk": 27,
+        "real_train_not_at_risk": 42,
+        "original_class_counts": {
+          "not_at_risk": 42,
+          "at_risk": 27
+        },
+        "resampled_class_counts": {
+          "not_at_risk": 42,
+          "at_risk": 42
+        },
+        "effective_training_rows_after_resampling": 84,
+        "effective_training_at_risk": 42,
+        "effective_training_not_at_risk": 42,
+        "added_training_rows": 15,
+        "duplicated_training_rows": 15,
+        "interpolated_training_rows": 0,
+        "synthetic_interpolated_rows_generated": false,
+        "test_synthetic_rows": 0,
+        "evaluation_resampled_rows": 0,
+        "class_weight_supported": false,
+        "class_weight_applied": null,
+        "class_weight_status": "not requested",
+        "sampler_parameters": {
+          "random_state": 42,
+          "sampling_strategy": "auto",
+          "shrinkage": null
+        },
+        "random_state": 42,
+        "k_neighbors": null
+      },
+      "real_validation_rows": 17,
+      "validation_synthetic_rows": 0
+    },
+    {
+      "metrics": {
+        "positive_class": "at_risk",
+        "confusion_matrix_order": [
+          "not_at_risk",
+          "at_risk"
+        ],
+        "confusion_matrix": [
+          [
+            9,
+            1
+          ],
+          [
+            4,
+            3
+          ]
+        ],
+        "accuracy": 0.7058823529411765,
+        "balanced_accuracy": 0.6642857142857143,
+        "precision": 0.75,
+        "recall_sensitivity": 0.42857142857142855,
+        "specificity": 0.9,
+        "f1": 0.5454545454545454,
+        "roc_auc": 0.5571428571428572,
+        "zero_division_policy": "precision/recall/F1 = 0 when undefined; specificity/AUC/balanced accuracy = null when unavailable",
+        "roc_score_kind": "probability_of_at_risk"
+      },
+      "preprocessing": {
+        "imputation": "training-fold median",
+        "scaling": "none",
+        "missing_indicators": false,
+        "retained_columns": [
+          "quiz_avg",
+          "quiz_attempt_count",
+          "task_avg",
+          "submission_rate",
+          "late_submission_count",
+          "materials_accessed",
+          "material_session_count",
+          "reading_total_seconds",
+          "reading_avg_seconds",
+          "activity_count"
+        ],
+        "training_all_missing_dropped": [],
+        "training_medians": {
+          "quiz_avg": 85.0,
+          "quiz_attempt_count": 1.0,
+          "task_avg": 100.0,
+          "submission_rate": 100.0,
+          "late_submission_count": 0.0,
+          "materials_accessed": 0.0,
+          "material_session_count": 0.0,
+          "reading_total_seconds": 0.0,
+          "reading_avg_seconds": 17.5,
+          "activity_count": 2.0
+        }
+      },
+      "imbalance": {
+        "resampling_strategy": "random_over",
+        "real_train_rows": 69,
+        "real_train_at_risk": 25,
+        "real_train_not_at_risk": 44,
+        "original_class_counts": {
+          "not_at_risk": 44,
+          "at_risk": 25
+        },
+        "resampled_class_counts": {
+          "not_at_risk": 44,
+          "at_risk": 44
+        },
+        "effective_training_rows_after_resampling": 88,
+        "effective_training_at_risk": 44,
+        "effective_training_not_at_risk": 44,
+        "added_training_rows": 19,
+        "duplicated_training_rows": 19,
+        "interpolated_training_rows": 0,
+        "synthetic_interpolated_rows_generated": false,
+        "test_synthetic_rows": 0,
+        "evaluation_resampled_rows": 0,
+        "class_weight_supported": false,
+        "class_weight_applied": null,
+        "class_weight_status": "not requested",
+        "sampler_parameters": {
+          "random_state": 42,
+          "sampling_strategy": "auto",
+          "shrinkage": null
+        },
+        "random_state": 42,
+        "k_neighbors": null
+      },
+      "real_validation_rows": 17,
+      "validation_synthetic_rows": 0
+    }
+  ],
+  "imbalance": {
+    "resampling_strategy": "random_over",
+    "real_train_rows": 86,
+    "real_train_at_risk": 32,
+    "real_train_not_at_risk": 54,
+    "original_class_counts": {
+      "not_at_risk": 54,
+      "at_risk": 32
+    },
+    "resampled_class_counts": {
+      "not_at_risk": 54,
+      "at_risk": 54
+    },
+    "effective_training_rows_after_resampling": 108,
+    "effective_training_at_risk": 54,
+    "effective_training_not_at_risk": 54,
+    "added_training_rows": 22,
+    "duplicated_training_rows": 22,
+    "interpolated_training_rows": 0,
+    "synthetic_interpolated_rows_generated": false,
+    "test_synthetic_rows": 0,
+    "evaluation_resampled_rows": 0,
+    "class_weight_supported": false,
+    "class_weight_applied": null,
+    "class_weight_status": "not requested",
+    "sampler_parameters": {
+      "random_state": 42,
+      "sampling_strategy": "auto",
+      "shrinkage": null
+    },
+    "random_state": 42,
+    "k_neighbors": null
+  },
+  "cv_mean_metrics": {
+    "accuracy": 0.6522875816993464,
+    "precision": 0.5738095238095238,
+    "recall_sensitivity": 0.6015873015873014,
+    "specificity": 0.7241880341880341,
+    "f1": 0.5261319073083779,
+    "balanced_accuracy": 0.6628876678876678,
+    "roc_auc": 0.634702211368878
+  },
+  "cv_std_metrics": {
+    "accuracy": 0.0997583478605956,
+    "precision": 0.18889222352665433,
+    "recall_sensitivity": 0.28573192185428054,
+    "specificity": 0.18449457902478256,
+    "f1": 0.16900296981575835,
+    "balanced_accuracy": 0.10208292486028098,
+    "roc_auc": 0.1541695551904871
+  },
+  "cv_std_definition": "population SD across five folds; not a confidence interval",
+  "holdout_metrics": {
+    "positive_class": "at_risk",
+    "confusion_matrix_order": [
+      "not_at_risk",
+      "at_risk"
+    ],
+    "confusion_matrix": [
+      [
+        16,
+        1
+      ],
+      [
+        4,
+        1
+      ]
+    ],
+    "accuracy": 0.7727272727272727,
+    "balanced_accuracy": 0.5705882352941176,
+    "precision": 0.5,
+    "recall_sensitivity": 0.2,
+    "specificity": 0.9411764705882353,
+    "f1": 0.2857142857142857,
+    "roc_auc": 0.28823529411764703,
+    "zero_division_policy": "precision/recall/F1 = 0 when undefined; specificity/AUC/balanced accuracy = null when unavailable",
+    "roc_score_kind": "probability_of_at_risk"
+  },
+  "versus_same_model_none": {
+    "holdout_delta": {
+      "accuracy": 0.0,
+      "precision": 0.0,
+      "recall_sensitivity": 0.0,
+      "specificity": 0.0,
+      "f1": 0.0,
+      "balanced_accuracy": 0.0,
+      "roc_auc": 0.0117647058823529
+    },
+    "cv_mean_delta": {
+      "accuracy": 0.04640522875816999,
+      "precision": 0.07392607392607392,
+      "recall_sensitivity": 0.022222222222222143,
+      "specificity": 0.06794871794871793,
+      "f1": 0.055677361853832485,
+      "balanced_accuracy": 0.045085470085470036,
+      "roc_auc": 0.046790123456790234
+    },
+    "cv_fold_deltas": [
+      {
+        "accuracy": 0.05555555555555558,
+        "precision": 0.16666666666666663,
+        "recall_sensitivity": 0.1111111111111111,
+        "specificity": 0.0,
+        "f1": 0.1515151515151515,
+        "balanced_accuracy": 0.05555555555555558,
+        "roc_auc": -0.04938271604938271
+      },
+      {
+        "accuracy": -0.05882352941176472,
+        "precision": -0.047619047619047616,
+        "recall_sensitivity": 0.0,
+        "specificity": -0.07692307692307687,
+        "f1": -0.036363636363636376,
+        "balanced_accuracy": -0.038461538461538436,
+        "roc_auc": 0.0
+      },
+      {
+        "accuracy": 0.2941176470588235,
+        "precision": 0.28846153846153844,
+        "recall_sensitivity": 0.0,
+        "specificity": 0.5,
+        "f1": 0.20000000000000007,
+        "balanced_accuracy": 0.25,
+        "roc_auc": 0.27142857142857135
+      },
+      {
+        "accuracy": -0.05882352941176472,
+        "precision": -0.037878787878787845,
+        "recall_sensitivity": 0.0,
+        "specificity": -0.08333333333333331,
+        "f1": -0.03676470588235292,
+        "balanced_accuracy": -0.04166666666666663,
+        "roc_auc": -0.01666666666666672
+      },
+      {
+        "accuracy": 0.0,
+        "precision": 0.0,
+        "recall_sensitivity": 0.0,
+        "specificity": 0.0,
+        "f1": 0.0,
+        "balanced_accuracy": 0.0,
+        "roc_auc": 0.02857142857142858
+      }
+    ],
+    "cv_improving_fold_counts": {
+      "accuracy": 2,
+      "precision": 2,
+      "recall_sensitivity": 1,
+      "specificity": 1,
+      "f1": 2,
+      "balanced_accuracy": 2,
+      "roc_auc": 2
+    }
+  },
+  "model_sha256": "6f58db64a7578bfc57bbb79a92c0d2cf2dc9c436da6be660604dd7454a51311e"
+}

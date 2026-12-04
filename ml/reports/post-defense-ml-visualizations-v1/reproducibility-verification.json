@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "fresh_render_only": true,
+  "figure_sha256_identical": {
+    "figure-4-1-baseline-performance.png": true,
+    "figure-4-1-baseline-performance.svg": true,
+    "figure-4-2-svm-strategies.png": true,
+    "figure-4-2-svm-strategies.svg": true,
+    "figure-4-3-smote-pooled-oof-confusion.png": true,
+    "figure-4-3-smote-pooled-oof-confusion.svg": true,
+    "figure-4-4-fold-variability.png": true,
+    "figure-4-4-fold-variability.svg": true,
+    "figure-4-5-smote-permutation-importance.png": true,
+    "figure-4-5-smote-permutation-importance.svg": true
+  },
+  "new_model_fits": 0,
+  "new_predictions": 0,
+  "database_access": false
+}

@@ -1,0 +1,36 @@
+{
+  "class_weight": {
+    "order": [
+      "not_at_risk",
+      "at_risk"
+    ],
+    "axes": "actual rows, predicted columns",
+    "matrix": [
+      [
+        12,
+        5
+      ],
+      [
+        1,
+        4
+      ]
+    ]
+  },
+  "smote": {
+    "order": [
+      "not_at_risk",
+      "at_risk"
+    ],
+    "axes": "actual rows, predicted columns",
+    "matrix": [
+      [
+        12,
+        5
+      ],
+      [
+        1,
+        4
+      ]
+    ]
+  }
+}

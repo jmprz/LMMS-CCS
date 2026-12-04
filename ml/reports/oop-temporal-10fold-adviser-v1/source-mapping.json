@@ -1,0 +1,320 @@
+{
+  "source_experiment": "ml/results/oop-temporal-10fold-v1",
+  "source_integrity_sha256": "01d8c1e0d0b47dde31ff399ee49c762da63bac02537a33367401b734119aa553",
+  "metric_scale": "0 to 1, copied at stored numeric precision; no percentage conversion",
+  "null_representation": "empty CSV cell, named in Unavailable Metrics for per-model and combined tables",
+  "field_mapping": {
+    "Fold": "cv[i].fold",
+    "Training Students": "fold-summary.json[i].training_unique_students, checked against cv[i].real_training_rows",
+    "Validation Students": "fold-summary.json[i].validation_unique_students, checked against cv[i].real_validation_rows",
+    "Validation At-Risk": "cv[i].validation_class_counts.at_risk",
+    "Validation Not At-Risk": "cv[i].validation_class_counts.not_at_risk",
+    "Accuracy": "cv[i].metrics.accuracy",
+    "Precision": "cv[i].metrics.precision",
+    "Recall": "cv[i].metrics.recall_sensitivity",
+    "Specificity": "cv[i].metrics.specificity",
+    "F1-score": "cv[i].metrics.f1",
+    "Balanced accuracy": "cv[i].metrics.balanced_accuracy",
+    "ROC-AUC": "cv[i].metrics.roc_auc",
+    "Recorded CV Mean": "cv_mean_metrics",
+    "Recorded CV Population SD": "cv_std_metrics"
+  },
+  "source_sha256": {
+    "ml/results/oop-temporal-10fold-v1/integrity.json": "01d8c1e0d0b47dde31ff399ee49c762da63bac02537a33367401b734119aa553",
+    "ml/results/oop-temporal-10fold-v1/baseline/integrity.json": "106f1f7d80147a197a0956f30fe64b81a5d699ce10b82df9e3787cdb79014e93",
+    "ml/results/oop-temporal-10fold-v1/svm-tuning/integrity.json": "8820f7935d99866f41ab24efb9d98158bc7e993634e4ba1551fb2158a72f2caf",
+    "ml/results/oop-temporal-10fold-v1/fold-summary.json": "93f4d4cfba940aac54dd17a0cf437c24ebf658d83e7a5c84cf8a5b4185299160",
+    "ml/results/oop-temporal-10fold-v1/selected-configurations.json": "fdff5668c01bb3d105246ccd330f5e3edf9f4731bda5c510582cb16385290ef4",
+    "ml/results/oop-temporal-10fold-v1/baseline/manifest.json": "28543f9e2974efc920c2d9ca84a43bd5b61470e41d61fec124333a7bdeb85e2d",
+    "ml/results/oop-temporal-10fold-v1/svm-tuning/manifest.json": "52c7ea23450634acee9b47836f8c3632bc1f21e9d65e2e30eaec1fc0db61a58d",
+    "ml/results/oop-temporal-10fold-v1/baseline/logistic_regression.metrics.json": "0224781a49c3d7628900188a1eb7dd556a6069ecec7866eafc1d598cce54ba64",
+    "ml/results/oop-temporal-10fold-v1/baseline/decision_tree.metrics.json": "6936b59281a5fb4a58ccc7231001762a879b85da2374c85ab8dde418bce263f4",
+    "ml/results/oop-temporal-10fold-v1/baseline/random_forest.metrics.json": "ac01ca6daf43565b208934037af7434be0dfcff62942558ab3d2185f4e7c1d5f",
+    "ml/results/oop-temporal-10fold-v1/baseline/gradient_boosting.metrics.json": "2ae9ed6ab3147b356a06c4073c910e67263e715b87234ac3bbe6684a0427af47",
+    "ml/results/oop-temporal-10fold-v1/baseline/svm.metrics.json": "9cbe8b62793f35ec4a0be9ae7c773f18d9864b02397988adb3df5f806d00c190",
+    "ml/results/oop-temporal-10fold-v1/baseline/knn.metrics.json": "5580302e6e0fa2687065473a37169105d3c5c64edffec06f5a50a3410ade65b2",
+    "ml/results/oop-temporal-10fold-v1/svm-tuning/class_weight.metrics.json": "8fe9c27de296f10b7198e0ebb049251c82a0e3479bf76d9b8e456366898a63b1",
+    "ml/results/oop-temporal-10fold-v1/svm-tuning/smote.metrics.json": "a56afbd37c8f5d98e87effe907669d258068faec4e8e8773929840e6290a5291"
+  },
+  "files": [
+    {
+      "stage": "baseline",
+      "key": "logistic_regression",
+      "source_file": "ml/results/oop-temporal-10fold-v1/baseline/logistic_regression.metrics.json",
+      "source_sha256": "0224781a49c3d7628900188a1eb7dd556a6069ecec7866eafc1d598cce54ba64",
+      "algorithm": "Logistic Regression",
+      "strategy": "None",
+      "parameterSummary": "C=1, solver=lbfgs, max_iter=2000",
+      "filename": "10fold_Logistic_Regression_none_(C=1_solver=lbfgs_max_iter=2000).csv",
+      "methodology_status": "Baseline",
+      "hyperparameters": {
+        "C": 1,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 2000,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "stage": "baseline",
+      "key": "decision_tree",
+      "source_file": "ml/results/oop-temporal-10fold-v1/baseline/decision_tree.metrics.json",
+      "source_sha256": "6936b59281a5fb4a58ccc7231001762a879b85da2374c85ab8dde418bce263f4",
+      "algorithm": "Decision Tree",
+      "strategy": "None",
+      "parameterSummary": "criterion=gini, max_depth=None",
+      "filename": "10fold_Decision_Tree_none_(criterion=gini_max_depth=None).csv",
+      "methodology_status": "Baseline",
+      "hyperparameters": {
+        "ccp_alpha": 0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      }
+    },
+    {
+      "stage": "baseline",
+      "key": "random_forest",
+      "source_file": "ml/results/oop-temporal-10fold-v1/baseline/random_forest.metrics.json",
+      "source_sha256": "ac01ca6daf43565b208934037af7434be0dfcff62942558ab3d2185f4e7c1d5f",
+      "algorithm": "Random Forest",
+      "strategy": "None",
+      "parameterSummary": "n_estimators=200, max_depth=None",
+      "filename": "10fold_Random_Forest_none_(n=200_max_depth=None).csv",
+      "methodology_status": "Baseline",
+      "hyperparameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0,
+        "monotonic_cst": null,
+        "n_estimators": 200,
+        "n_jobs": 1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "stage": "baseline",
+      "key": "gradient_boosting",
+      "source_file": "ml/results/oop-temporal-10fold-v1/baseline/gradient_boosting.metrics.json",
+      "source_sha256": "2ae9ed6ab3147b356a06c4073c910e67263e715b87234ac3bbe6684a0427af47",
+      "algorithm": "Gradient Boosting",
+      "strategy": "None",
+      "parameterSummary": "n_estimators=100, learning_rate=0.1, max_depth=3",
+      "filename": "10fold_Gradient_Boosting_none_(n=100_learning_rate=0.1_max_depth=3).csv",
+      "methodology_status": "Baseline",
+      "hyperparameters": {
+        "ccp_alpha": 0,
+        "criterion": "friedman_mse",
+        "init": null,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_depth": 3,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0,
+        "n_estimators": 100,
+        "n_iter_no_change": null,
+        "random_state": 42,
+        "subsample": 1,
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "stage": "baseline",
+      "key": "svm",
+      "source_file": "ml/results/oop-temporal-10fold-v1/baseline/svm.metrics.json",
+      "source_sha256": "9cbe8b62793f35ec4a0be9ae7c773f18d9864b02397988adb3df5f806d00c190",
+      "algorithm": "SVM",
+      "strategy": "None",
+      "parameterSummary": "kernel=rbf, C=1, gamma=scale",
+      "filename": "10fold_SVM_none_(kernel=rbf_C=1_gamma=scale).csv",
+      "methodology_status": "Baseline",
+      "hyperparameters": {
+        "C": 1,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": null,
+        "coef0": 0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "rbf",
+        "max_iter": -1,
+        "probability": false,
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+      }
+    },
+    {
+      "stage": "baseline",
+      "key": "knn",
+      "source_file": "ml/results/oop-temporal-10fold-v1/baseline/knn.metrics.json",
+      "source_sha256": "5580302e6e0fa2687065473a37169105d3c5c64edffec06f5a50a3410ade65b2",
+      "algorithm": "k-Nearest Neighbors",
+      "strategy": "None",
+      "parameterSummary": "n_neighbors=5, weights=uniform, p=2",
+      "filename": "10fold_KNN_none_(k=5_weights=uniform_p=2).csv",
+      "methodology_status": "Baseline",
+      "hyperparameters": {
+        "algorithm": "auto",
+        "leaf_size": 30,
+        "metric": "minkowski",
+        "metric_params": null,
+        "n_jobs": null,
+        "n_neighbors": 5,
+        "p": 2,
+        "weights": "uniform"
+      }
+    },
+    {
+      "stage": "svm-tuning",
+      "key": "class_weight",
+      "source_file": "ml/results/oop-temporal-10fold-v1/svm-tuning/class_weight.metrics.json",
+      "source_sha256": "8fe9c27de296f10b7198e0ebb049251c82a0e3479bf76d9b8e456366898a63b1",
+      "algorithm": "SVM",
+      "strategy": "Balanced class weights",
+      "parameterSummary": "kernel=rbf, C=1, gamma=scale",
+      "filename": "10fold_SVM_balanced_class_weight_(kernel=rbf_C=1_gamma=scale).csv",
+      "methodology_status": "Selected within weighted-SVM tuning",
+      "hyperparameters": {
+        "C": 1,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": "balanced",
+        "coef0": 0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "rbf",
+        "max_iter": -1,
+        "probability": false,
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+      }
+    },
+    {
+      "stage": "svm-tuning",
+      "key": "smote",
+      "source_file": "ml/results/oop-temporal-10fold-v1/svm-tuning/smote.metrics.json",
+      "source_sha256": "a56afbd37c8f5d98e87effe907669d258068faec4e8e8773929840e6290a5291",
+      "algorithm": "SVM",
+      "strategy": "Experimental SMOTE",
+      "parameterSummary": "kernel=rbf, C=2, gamma=scale, SMOTE k_neighbors=5",
+      "filename": "10fold_SVM_experimental_SMOTE_(kernel=rbf_C=2_gamma=scale_k_neighbors=5).csv",
+      "methodology_status": "Experimental; adviser approval pending",
+      "hyperparameters": {
+        "C": 2,
+        "break_ties": false,
+        "cache_size": 200,
+        "class_weight": null,
+        "coef0": 0,
+        "decision_function_shape": "ovr",
+        "degree": 3,
+        "gamma": "scale",
+        "kernel": "rbf",
+        "max_iter": -1,
+        "probability": false,
+        "random_state": 42,
+        "shrinking": true,
+        "tol": 0.001,
+        "verbose": false
+      }
+    }
+  ],
+  "csv_files": [
+    {
+      "filename": "10fold_Logistic_Regression_none_(C=1_solver=lbfgs_max_iter=2000).csv",
+      "data_rows": 12,
+      "columns": 14
+    },
+    {
+      "filename": "10fold_Decision_Tree_none_(criterion=gini_max_depth=None).csv",
+      "data_rows": 12,
+      "columns": 14
+    },
+    {
+      "filename": "10fold_Random_Forest_none_(n=200_max_depth=None).csv",
+      "data_rows": 12,
+      "columns": 14
+    },
+    {
+      "filename": "10fold_Gradient_Boosting_none_(n=100_learning_rate=0.1_max_depth=3).csv",
+      "data_rows": 12,
+      "columns": 14
+    },
+    {
+      "filename": "10fold_SVM_none_(kernel=rbf_C=1_gamma=scale).csv",
+      "data_rows": 12,
+      "columns": 14
+    },
+    {
+      "filename": "10fold_KNN_none_(k=5_weights=uniform_p=2).csv",
+      "data_rows": 12,
+      "columns": 14
+    },
+    {
+      "filename": "10fold_SVM_balanced_class_weight_(kernel=rbf_C=1_gamma=scale).csv",
+      "data_rows": 12,
+      "columns": 14
+    },
+    {
+      "filename": "10fold_SVM_experimental_SMOTE_(kernel=rbf_C=2_gamma=scale_k_neighbors=5).csv",
+      "data_rows": 12,
+      "columns": 14
+    },
+    {
+      "filename": "10fold_Combined_Results.csv",
+      "data_rows": 96,
+      "columns": 18
+    },
+    {
+      "filename": "10fold_Comparison_Summary.csv",
+      "data_rows": 8,
+      "columns": 19
+    }
+  ],
+  "recomputed_predictions": false,
+  "retrained_models": false,
+  "recomputed_means_or_sd": false
+}

@@ -1,0 +1,21 @@
+{
+  "information": "Only training-fold validation metrics; no holdout input",
+  "specificity_guard": "Mean specificity >= same-strategy untuned mean minus 0.05",
+  "specificity_max_decrease": 0.05,
+  "priority": [
+    "recall_sensitivity",
+    "f1",
+    "balanced_accuracy",
+    "roc_auc",
+    "specificity"
+  ],
+  "practical_similarity_band": 0.02,
+  "stability_priority": [
+    "recall_sensitivity",
+    "f1",
+    "balanced_accuracy"
+  ],
+  "tie_break": "After CV means and SD similarity bands: smaller C (stronger regularization), then original gamma=scale",
+  "accuracy_used_for_selection": false,
+  "final_thesis_model_selection": false
+}

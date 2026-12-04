@@ -1,0 +1,253 @@
+{
+  "selected_using": "ten-fold training CV means and population SD only",
+  "holdout_evaluations_at_selection": 0,
+  "smote_approval": "experimental comparison only; pending adviser approval",
+  "selection_policy": {
+    "information": "Only training-fold validation metrics; no holdout input",
+    "specificity_guard": "Mean specificity >= same-strategy untuned mean minus 0.05",
+    "specificity_max_decrease": 0.05,
+    "priority": [
+      "recall_sensitivity",
+      "f1",
+      "balanced_accuracy",
+      "roc_auc",
+      "specificity"
+    ],
+    "practical_similarity_band": 0.02,
+    "stability_priority": [
+      "recall_sensitivity",
+      "f1",
+      "balanced_accuracy"
+    ],
+    "tie_break": "After CV means and SD similarity bands: smaller C (stronger regularization), then original gamma=scale",
+    "accuracy_used_for_selection": false,
+    "final_thesis_model_selection": false
+  },
+  "selected_at_utc": "2026-11-05T18:24:34.740565+00:00",
+  "strategies": {
+    "class_weight": {
+      "configuration_id": "class_weight__C1__gamma-scale",
+      "parameters": {
+        "C": 1.0,
+        "gamma": "scale"
+      },
+      "cv_mean_metrics": {
+        "accuracy": 0.5902777777777778,
+        "precision": 0.4114285714285715,
+        "recall_sensitivity": 0.7216666666666667,
+        "specificity": 0.5696428571428572,
+        "f1": 0.46992063492063496,
+        "balanced_accuracy": 0.6456547619047619,
+        "roc_auc": 0.6940476190476191
+      },
+      "cv_std_metrics": {
+        "accuracy": 0.15026340042130298,
+        "precision": 0.2350466736108176,
+        "recall_sensitivity": 0.3566861365402361,
+        "specificity": 0.11887755710295547,
+        "f1": 0.242550498906991,
+        "balanced_accuracy": 0.167176102802023,
+        "roc_auc": 0.22327253208302728
+      },
+      "selection_trace": [
+        {
+          "stage": "specificity_guard",
+          "remaining": [
+            "class_weight__C0.5__gamma-scale",
+            "class_weight__C0.5__gamma-auto",
+            "class_weight__C1__gamma-scale",
+            "class_weight__C1__gamma-auto",
+            "class_weight__C2__gamma-scale",
+            "class_weight__C2__gamma-auto"
+          ]
+        },
+        {
+          "stage": "mean_recall_sensitivity",
+          "best": 0.7216666666666667,
+          "remaining": [
+            "class_weight__C0.5__gamma-scale",
+            "class_weight__C0.5__gamma-auto",
+            "class_weight__C1__gamma-scale",
+            "class_weight__C1__gamma-auto",
+            "class_weight__C2__gamma-scale",
+            "class_weight__C2__gamma-auto"
+          ]
+        },
+        {
+          "stage": "mean_f1",
+          "best": 0.46992063492063496,
+          "remaining": [
+            "class_weight__C0.5__gamma-scale",
+            "class_weight__C0.5__gamma-auto",
+            "class_weight__C1__gamma-scale",
+            "class_weight__C1__gamma-auto",
+            "class_weight__C2__gamma-scale",
+            "class_weight__C2__gamma-auto"
+          ]
+        },
+        {
+          "stage": "mean_balanced_accuracy",
+          "best": 0.6456547619047619,
+          "remaining": [
+            "class_weight__C0.5__gamma-scale",
+            "class_weight__C0.5__gamma-auto",
+            "class_weight__C1__gamma-scale",
+            "class_weight__C1__gamma-auto",
+            "class_weight__C2__gamma-scale",
+            "class_weight__C2__gamma-auto"
+          ]
+        },
+        {
+          "stage": "mean_roc_auc",
+          "best": 0.7024206349206349,
+          "remaining": [
+            "class_weight__C0.5__gamma-scale",
+            "class_weight__C0.5__gamma-auto",
+            "class_weight__C1__gamma-scale",
+            "class_weight__C1__gamma-auto"
+          ]
+        },
+        {
+          "stage": "mean_specificity",
+          "best": 0.5696428571428572,
+          "remaining": [
+            "class_weight__C1__gamma-scale",
+            "class_weight__C1__gamma-auto"
+          ]
+        },
+        {
+          "stage": "sd_recall_sensitivity",
+          "best": 0.3566861365402361,
+          "remaining": [
+            "class_weight__C1__gamma-scale",
+            "class_weight__C1__gamma-auto"
+          ]
+        },
+        {
+          "stage": "sd_f1",
+          "best": 0.242550498906991,
+          "remaining": [
+            "class_weight__C1__gamma-scale",
+            "class_weight__C1__gamma-auto"
+          ]
+        },
+        {
+          "stage": "sd_balanced_accuracy",
+          "best": 0.167176102802023,
+          "remaining": [
+            "class_weight__C1__gamma-scale",
+            "class_weight__C1__gamma-auto"
+          ]
+        }
+      ]
+    },
+    "smote": {
+      "configuration_id": "smote__C2__gamma-scale",
+      "parameters": {
+        "C": 2.0,
+        "gamma": "scale"
+      },
+      "cv_mean_metrics": {
+        "accuracy": 0.6125,
+        "precision": 0.4314285714285715,
+        "recall_sensitivity": 0.7466666666666667,
+        "specificity": 0.5896428571428572,
+        "f1": 0.4921428571428571,
+        "balanced_accuracy": 0.6681547619047619,
+        "roc_auc": 0.6778571428571428
+      },
+      "cv_std_metrics": {
+        "accuracy": 0.17440927635596778,
+        "precision": 0.25766217401544866,
+        "recall_sensitivity": 0.3664241622309679,
+        "specificity": 0.13764504821115853,
+        "f1": 0.2683644109081457,
+        "balanced_accuracy": 0.18391474944212138,
+        "roc_auc": 0.20275050293380115
+      },
+      "selection_trace": [
+        {
+          "stage": "specificity_guard",
+          "remaining": [
+            "smote__C0.5__gamma-scale",
+            "smote__C0.5__gamma-auto",
+            "smote__C1__gamma-scale",
+            "smote__C1__gamma-auto",
+            "smote__C2__gamma-scale",
+            "smote__C2__gamma-auto"
+          ]
+        },
+        {
+          "stage": "mean_recall_sensitivity",
+          "best": 0.7466666666666667,
+          "remaining": [
+            "smote__C1__gamma-scale",
+            "smote__C1__gamma-auto",
+            "smote__C2__gamma-scale",
+            "smote__C2__gamma-auto"
+          ]
+        },
+        {
+          "stage": "mean_f1",
+          "best": 0.4921428571428571,
+          "remaining": [
+            "smote__C1__gamma-scale",
+            "smote__C1__gamma-auto",
+            "smote__C2__gamma-scale",
+            "smote__C2__gamma-auto"
+          ]
+        },
+        {
+          "stage": "mean_balanced_accuracy",
+          "best": 0.6681547619047619,
+          "remaining": [
+            "smote__C1__gamma-scale",
+            "smote__C1__gamma-auto",
+            "smote__C2__gamma-scale",
+            "smote__C2__gamma-auto"
+          ]
+        },
+        {
+          "stage": "mean_roc_auc",
+          "best": 0.693095238095238,
+          "remaining": [
+            "smote__C2__gamma-scale",
+            "smote__C2__gamma-auto"
+          ]
+        },
+        {
+          "stage": "mean_specificity",
+          "best": 0.5896428571428572,
+          "remaining": [
+            "smote__C2__gamma-scale",
+            "smote__C2__gamma-auto"
+          ]
+        },
+        {
+          "stage": "sd_recall_sensitivity",
+          "best": 0.3664241622309679,
+          "remaining": [
+            "smote__C2__gamma-scale",
+            "smote__C2__gamma-auto"
+          ]
+        },
+        {
+          "stage": "sd_f1",
+          "best": 0.2683644109081457,
+          "remaining": [
+            "smote__C2__gamma-scale",
+            "smote__C2__gamma-auto"
+          ]
+        },
+        {
+          "stage": "sd_balanced_accuracy",
+          "best": 0.18391474944212138,
+          "remaining": [
+            "smote__C2__gamma-scale",
+            "smote__C2__gamma-auto"
+          ]
+        }
+      ]
+    }
+  }
+}

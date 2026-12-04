@@ -1,0 +1,29 @@
+{
+  "algorithm": "SHA-256",
+  "artifact_sha256": {
+    "class_weight.metrics.json": "8fe9c27de296f10b7198e0ebb049251c82a0e3479bf76d9b8e456366898a63b1",
+    "class_weight.oof.csv": "4d4ad4bafbebd580cb903ab95e2633eae220c257255bb435cf3fcc321b637f32",
+    "class_weight__C0.5__gamma-auto.oof.csv": "2e43bd286b9c54acb55f2f65e4dec513141167dfd2b8f736b867160c74744c56",
+    "class_weight__C0.5__gamma-scale.oof.csv": "5ad73303f48f43995b46d08a861f6a782235ca84090d7b0e1d6db1f3d6353260",
+    "class_weight__C1__gamma-auto.oof.csv": "5c8605f0539c3b8f81360c9474cab25d4663298a26c18fbd056eccdbd108ab94",
+    "class_weight__C1__gamma-scale.oof.csv": "4d4ad4bafbebd580cb903ab95e2633eae220c257255bb435cf3fcc321b637f32",
+    "class_weight__C2__gamma-auto.oof.csv": "c8cc9774c986bfa9e2e6de2b04f85fe1dcdce34b868bc04816a024e6dbba9a59",
+    "class_weight__C2__gamma-scale.oof.csv": "638dfa104c101ea505da21fe777c134261a184cd3a849566637da5a6fe7db34d",
+    "comparison.csv": "598891a434c0d718a80431541b4638b93615bb09994780df1c479f5d17b9a1df",
+    "comparison.json": "d45b16d9259e73f3bfc311b0e9dd6d8f595cfb968a6773d22f650345da5407a4",
+    "confusion-matrices.json": "70b0419ca3eb50dea769334fcdcc6f293068096b8e3a3e226f7e7b4210f7cece",
+    "cv-search-results.csv": "294273e357fa02ce5b3527a16369b77b26b761d618c9e55d0c261042f68f7abf",
+    "cv-search-results.json": "352ee16fff60eafd9728c953be54e8f68dfec99d496094593b6e61eeb3358e39",
+    "manifest.json": "52c7ea23450634acee9b47836f8c3632bc1f21e9d65e2e30eaec1fc0db61a58d",
+    "smote.metrics.json": "a56afbd37c8f5d98e87effe907669d258068faec4e8e8773929840e6290a5291",
+    "smote.oof.csv": "06ff635aace5d58117213902de1df26ce88289db1000ab532419008047cbb85d",
+    "smote__C0.5__gamma-auto.oof.csv": "8f79efd8f120153be12c33c0c01fbbabf429bc37eb35fc0f69657f27d78bf603",
+    "smote__C0.5__gamma-scale.oof.csv": "33e927f8d63298b28f45ddda36310d037e8d69f2545323c1611299efd023d97a",
+    "smote__C1__gamma-auto.oof.csv": "e9a7bc06b5059863740669c4f57e28213fa9fe98ce6c7f56f490a18be575bdcf",
+    "smote__C1__gamma-scale.oof.csv": "fe686537f5b5950f7fe12d100e6d2aac8740e2aa7761d9ff19ec0295cfd65c7a",
+    "smote__C2__gamma-auto.oof.csv": "271aea1558d7476d67742f186698796fa6ccb1d77a0ce839abcbd79e6e3a2596",
+    "smote__C2__gamma-scale.oof.csv": "06ff635aace5d58117213902de1df26ce88289db1000ab532419008047cbb85d",
+    "svm__class_weight.joblib": "0aa653a7a68afd2e52cb65bc87be3bfa48f688355ac06730760a387059a08be7",
+    "svm__smote.joblib": "761e24c5e8b0064270ce87ece0568988bb9e054961a9c9915bb3c7fc8a2b490f"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "algorithm": "SHA-256",
+  "artifact_sha256": {
+    "comparison.csv": "3cfbb3cc521b36e7160d215834f0fb4d009e94009013a7424e1a87e056bff489",
+    "comparison.json": "9e160c88343e77f8ba6637c14412976254c2f89e0aaf4cf4450fe188c1e5431a",
+    "confusion-matrices.json": "0fd515468fd16d599cc81b13bf848e7596655556794834f5cdb4a30f71d04903",
+    "decision_tree.joblib": "d253eff07e70f3afa9fbb1203892413743d017d7df324a5dcb7b838be2c3826d",
+    "decision_tree.metrics.json": "6936b59281a5fb4a58ccc7231001762a879b85da2374c85ab8dde418bce263f4",
+    "decision_tree.oof.csv": "c9ea1c1bce4fe32953c10f377a68ef340a7630f15381b3cd501190f4722b4df5",
+    "gradient_boosting.joblib": "09634c7a6502b571b22b152ccad3375d6d48a0fbd664abf71dc3236ff2dc1077",
+    "gradient_boosting.metrics.json": "2ae9ed6ab3147b356a06c4073c910e67263e715b87234ac3bbe6684a0427af47",
+    "gradient_boosting.oof.csv": "20596deb97dd0420485ce08adbc49b7e7c1c548c930429aaa9ad3b5da4fa9bbe",
+    "knn.joblib": "d90284fcc42968f356b6fda8ae78044d16c2e8de67be04e33a9888070a2cc0e9",
+    "knn.metrics.json": "5580302e6e0fa2687065473a37169105d3c5c64edffec06f5a50a3410ade65b2",
+    "knn.oof.csv": "a791b1866046ee74862dee0cc4690b1187fd114ef672c1f1f7fda67814446e5b",
+    "logistic_regression.joblib": "157a62858bc00e4fc4720842400909ca71c9739bf680a3fad7da6789e58912ff",
+    "logistic_regression.metrics.json": "0224781a49c3d7628900188a1eb7dd556a6069ecec7866eafc1d598cce54ba64",
+    "logistic_regression.oof.csv": "f2eaaf36c5f4a98f242cafc6eba288a07f4594202d4a4561dd680dc976bd5005",
+    "manifest.json": "28543f9e2974efc920c2d9ca84a43bd5b61470e41d61fec124333a7bdeb85e2d",
+    "random_forest.joblib": "b52f396d001f250b397b71e28596aeb8f22bf89ebf07b9650d2364e7774a1a37",
+    "random_forest.metrics.json": "ac01ca6daf43565b208934037af7434be0dfcff62942558ab3d2185f4e7c1d5f",
+    "random_forest.oof.csv": "70260c1003619fd7ad8bfc9a33c59081b94f93bf136d895282c7adeb19c0ba0a",
+    "svm.joblib": "6e8d0e2ee92ba66612abe7d88b2ac4f955f87b50a40f14ca93143507140ed4ca",
+    "svm.metrics.json": "9cbe8b62793f35ec4a0be9ae7c773f18d9864b02397988adb3df5f806d00c190",
+    "svm.oof.csv": "06bdbf950ba9a261fc607870b7a70a4b645dfcd44640a7740f418bd216aa666d"
+  }
+}

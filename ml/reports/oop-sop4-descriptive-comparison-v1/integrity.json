@@ -1,0 +1,23 @@
+{
+  "algorithm": "SHA-256",
+  "files": {
+    "analyze.py": "5fe62967262ba24b669f0c0bc5e36c29bf96e5b2f5b072f5da99d592d4c2580d",
+    "chapter-4-tables.md": "031f37660b1caa1de69cdb658179a4810859a7a947ca03051cc20d3d3f11f86c",
+    "descriptive-statistics.json": "1bcd7e6346b8bac13839456c3ffe616abfbbb53eff911b071ebceeb97e9dbef3",
+    "extract.php": "c28a827b48b7ca35310bfa38b362d4a65dcb7e2f6e6b7e43a12a79b9204b6816",
+    "participant-flow.json": "e770234b35eb12726b82d53cd5485ddae10d51560e6d53809c5771535ae9a35b",
+    "recommendation-exposure.json": "f3a40aacdd214696d88aeed1ccab6dd7a2f11e34d0bedeb7f97d24984f79c47c",
+    "report.md": "66d4eca3a68afe068717e367250ba5fd0a43e3a522e8df9e23c6a1c055863aaf",
+    "score-change.json": "cb914afef7eef31ec2229cffb1f28aef8d56c914833de111300dd49c57e561e1",
+    "source-aggregates.json": "9e8ded2a1347197cf1a61c91fc2503447d52ac80cd26c180d25058ac1471606b",
+    "test_analysis.py": "0cf4deddfff8e287fb25c4178ab23babb1d8b79caadc1ee39f7b0b3ffe57e653",
+    "validation.json": "be9722ae19f75949d6b182ee52567f2537e123db4b39e20908e337fa4c6a2622"
+  },
+  "source_record_fingerprints": {
+    "roster": "860d43c290f8811e6dfb3b6c6907aca50831da76a3ef674998fabac330406e8a",
+    "assessment_mappings": "8b042723ef1263d6f6b47831b8688e4a7d6511c4880ec9b59ef81e5bd4ddcaa7",
+    "assessment_attempts": "2b57f3c275adf2c495abfe6afa9421449cc6fa56036b67e064a9e6bdbf19fbd2",
+    "recommendations": "894bf67b18cdef03c1b1ff627288c897bfa687e9d20cb0049c05527293f144f2",
+    "engagements": "7ff3e4168bb7003598998275ac6f0d70b005d3265c06d5b60fc0e1798cf9d30d"
+  }
+}
