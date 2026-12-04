@@ -23,45 +23,19 @@ class LearningRecommendationService
      */
     public function generateFromQuizAttempt(QuizAttempt $attempt): int
     {
-        $attempt->loadMissing('quiz.labSession');
-
-        $quiz = $attempt->quiz;
-        $session = $quiz?->labSession;
-
-        if (!$quiz || !$session || !$quiz->learning_topic_id) {
+        $questionPolicy = app(QuestionTopicPersonalizationService::class);
+        if ($questionPolicy->applicable($attempt)) return $questionPolicy->generate($attempt);
+        $weak = $this->weakTopicContext($attempt);
+        if ($weak === null) {
             return 0;
         }
-
-        $totalPoints = (float) ($attempt->total_points ?? 0);
-        if ($totalPoints <= 0) {
-            return 0;
-        }
-
-        $percentage = round(((float) $attempt->score / $totalPoints) * 100, 2);
-
-        $context = $this->resolveEligibleExperiment(
-            (int) $quiz->id,
-            (int) $session->id,
-            (int) $attempt->user_id
-        );
-
-        if (!$context) {
-            return 0;
-        }
-
-        if ($percentage >= (float) $context->weak_topic_threshold) {
-            return 0;
-        }
+        ['quiz' => $quiz, 'session' => $session, 'percentage' => $percentage, 'context' => $context] = $weak;
 
         $created = 0;
         $topicId = (int) $quiz->learning_topic_id;
 
         // 1) Professor materials: SAME CLASS ONLY + standardized topic match.
-        $materialIds = DB::table('materials')
-            ->join('professor_material_topic', 'professor_material_topic.material_id', '=', 'materials.id')
-            ->where('materials.lab_session_id', $session->id)
-            ->where('professor_material_topic.learning_topic_id', $topicId)
-            ->pluck('materials.id');
+        $materialIds = $this->matchingMaterialIds($session, $topicId);
 
         foreach ($materialIds as $materialId) {
             $recommendation = LearningRecommendation::firstOrCreate(
@@ -87,24 +61,8 @@ class LearningRecommendationService
             }
         }
 
-        // 2) Admin library resources.
-        // During transition we accept either the class code OR a canonical key
-        // generated from the subject name (e.g. "Automata Theory" => AUTOMATA_THEORY).
-        $subjectKeys = collect([
-            strtoupper(trim((string) $session->class_code)),
-            strtoupper(Str::slug((string) $session->subject_name, '_')),
-        ])->filter()->unique()->values()->all();
-
-        $resourceIds = DB::table('learning_resources')
-            ->join('learning_resource_topic', 'learning_resource_topic.learning_resource_id', '=', 'learning_resources.id')
-            ->where('learning_resource_topic.learning_topic_id', $topicId)
-            ->where('learning_resources.status', 'approved')
-            ->whereIn('learning_resources.subject_key', $subjectKeys)
-            ->where(function ($query) use ($session) {
-                $query->whereNull('learning_resources.program')
-                    ->orWhere('learning_resources.program', $session->program);
-            })
-            ->pluck('learning_resources.id');
+        // 2) Admin library resources, using the same read-only scope as support summaries.
+        $resourceIds = $this->matchingLibraryResourceIds($session, $topicId);
 
         foreach ($resourceIds as $resourceId) {
             $recommendation = LearningRecommendation::firstOrCreate(
@@ -131,6 +89,73 @@ class LearningRecommendationService
         }
 
         return $created;
+    }
+
+    /** Shared original pretest/threshold check; this method never creates records. */
+    public function weakTopicContext(QuizAttempt $attempt): ?array
+    {
+        $attempt->loadMissing('quiz.labSession');
+
+        $quiz = $attempt->quiz;
+        $session = $quiz?->labSession;
+
+        if (!$quiz || !$session || !$quiz->learning_topic_id) {
+            return null;
+        }
+
+        $totalPoints = (float) ($attempt->total_points ?? 0);
+        if ($totalPoints <= 0) {
+            return null;
+        }
+
+        $percentage = round(((float) $attempt->score / $totalPoints) * 100, 2);
+
+        $context = $this->resolveEligibleExperiment(
+            (int) $quiz->id,
+            (int) $session->id,
+            (int) $attempt->user_id
+        );
+
+        if (!$context) {
+            return null;
+        }
+
+        if ($percentage >= (float) $context->weak_topic_threshold) {
+            return null;
+        }
+
+        return compact('quiz', 'session', 'percentage', 'context');
+    }
+
+    public function matchingMaterialIds(\App\Models\LabSession $session, int $topicId): \Illuminate\Support\Collection
+    {
+        return DB::table('materials')
+            ->join('professor_material_topic', 'professor_material_topic.material_id', '=', 'materials.id')
+            ->where('materials.lab_session_id', $session->id)
+            ->where('professor_material_topic.learning_topic_id', $topicId)
+            ->pluck('materials.id');
+    }
+
+    public function matchingLibraryResourceIds(\App\Models\LabSession $session, int $topicId): \Illuminate\Support\Collection
+    {
+        // 2) Admin library resources.
+        // During transition we accept either the class code OR a canonical key
+        // generated from the subject name (e.g. "Automata Theory" => AUTOMATA_THEORY).
+        $subjectKeys = collect([
+            strtoupper(trim((string) $session->class_code)),
+            strtoupper(Str::slug((string) $session->subject_name, '_')),
+        ])->filter()->unique()->values()->all();
+
+        return DB::table('learning_resources')
+            ->join('learning_resource_topic', 'learning_resource_topic.learning_resource_id', '=', 'learning_resources.id')
+            ->where('learning_resource_topic.learning_topic_id', $topicId)
+            ->where('learning_resources.status', 'approved')
+            ->whereIn('learning_resources.subject_key', $subjectKeys)
+            ->where(function ($query) use ($session) {
+                $query->whereNull('learning_resources.program')
+                    ->orWhere('learning_resources.program', $session->program);
+            })
+            ->pluck('learning_resources.id');
     }
 
     /**

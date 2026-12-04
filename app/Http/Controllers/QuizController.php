@@ -22,7 +22,8 @@ class QuizController extends Controller
         abort_unless((int) $currentSession->faculty_id === (int) auth()->id(), 403);
 
         $learningTopics = LearningTopic::orderBy('name')->get();
-        return view('professor.quizzes.create', compact('currentSession', 'learningTopics'));
+        $questionTopics = \Illuminate\Support\Facades\Schema::hasColumn('learning_topics', 'subject_key') ? app(\App\Services\QuestionTopicPersonalizationService::class)->editorTopics($currentSession) : collect();
+        return view('professor.quizzes.create', compact('currentSession', 'learningTopics', 'questionTopics'));
     }
 
     public function store(Request $request)
@@ -37,6 +38,7 @@ class QuizController extends Controller
             'questions.*.text' => 'required|string',
             'questions.*.type' => 'required|string',
             'questions.*.points' => 'required|integer|min:1',
+            'questions.*.learning_topic_id' => 'nullable|integer|exists:learning_topics,id',
             'published_at' => 'nullable|date',
             'expires_at' => 'nullable|date|after_or_equal:published_at',
         ]);
@@ -44,6 +46,7 @@ class QuizController extends Controller
         $session = LabSession::findOrFail($request->lab_session_id);
         abort_unless((int) $session->faculty_id === (int) auth()->id(), 403);
         $learningTopic = LearningTopic::find($request->learning_topic_id);
+        $this->validateQuestionTopics($request->input('questions', []), isset($session) ? $session : $quiz->labSession);
 
         return DB::transaction(function () use ($request, $learningTopic) {
             // 2. Create the Quiz
@@ -61,8 +64,9 @@ class QuizController extends Controller
             $quiz->forceFill(['learning_topic_id' => $learningTopic?->id])->save();
 
             // 3. Single loop through questions
-            foreach ($request->questions as $qData) {
+            foreach ($request->questions as $questionIndex => $qData) {
                 $question = $quiz->questions()->create([
+                    ...$this->questionMetadata($qData, (int) $questionIndex + 1),
                     'question_text' => $qData['text'],
                     'points' => $qData['points'],
                     'type' => $qData['type'],
@@ -193,7 +197,7 @@ class QuizController extends Controller
     {
         try {
             return \DB::transaction(function () use ($request, $quizId) {
-                $quiz = Quiz::with('questions.options')->findOrFail($quizId);
+                $quiz = Quiz::with('questions.options')->lockForUpdate()->findOrFail($quizId);
 
                 // 0. Reject attempts that were *started* after the deadline (defense in depth —
                 // the "attempt" screen already blocks starting a new quiz past expires_at, this
@@ -221,27 +225,12 @@ class QuizController extends Controller
                     $pointsPossible = $question->points;
                     $pointsEarned = 0;
 
-                    // 1. Get ALL correct option texts
-                    $correctOptions = $question->options
-                        ->where('is_correct', true)
-                        ->pluck('option_text')
-                        ->map(fn($text) => strtolower(trim($text)))
-                        ->toArray();
-
-                    // 2. Normalize user input
+                    $correctOptions = $question->options->where('is_correct', true)->pluck('option_text')->toArray();
                     $userAnswerArray = is_array($userAnswer) ? $userAnswer : [$userAnswer];
-                    $cleanUser = array_map(fn($ans) => strtolower(trim($ans)), array_filter($userAnswerArray));
-
-                    // 3. Compare (handles both single radio and multi-select checkbox)
-                    if (count($cleanUser) > 0) {
-                        sort($cleanUser);
-                        sort($correctOptions);
-
-                        if ($cleanUser === $correctOptions) {
-                            $isCorrect = true;
-                            $pointsEarned = $pointsPossible; // ← award the question's actual point value
-                            $score += $pointsEarned;
-                        }
+                    $isCorrect = app(\App\Services\QuizAnswerScorer::class)->correct($correctOptions, $userAnswer);
+                    if ($isCorrect) {
+                        $pointsEarned = $pointsPossible;
+                        $score += $pointsEarned;
                     }
 
                     $details[] = [
@@ -249,6 +238,10 @@ class QuizController extends Controller
                         'is_correct' => $isCorrect,
                         'points_earned' => $pointsEarned,
                         'points_possible' => $pointsPossible,
+                        ...(\Illuminate\Support\Facades\Schema::hasColumn('quiz_attempt_details', 'answered') ? [
+                            'answered' => count(array_filter($userAnswerArray, fn($value) => trim((string) $value) !== '')) > 0, 'learning_topic_id_snapshot' => $question->learning_topic_id,
+                            'research_item_key_snapshot' => $question->research_item_key, 'original_number_snapshot' => $question->original_number,
+                        ] : []),
                     ];
                 }
 
@@ -272,6 +265,7 @@ class QuizController extends Controller
                         'is_correct' => $detail['is_correct'],
                         'points_earned' => $detail['points_earned'],
                         'points_possible' => $detail['points_possible'],
+                        ...array_intersect_key($detail, array_flip(['answered', 'learning_topic_id_snapshot', 'research_item_key_snapshot', 'original_number_snapshot'])),
                     ]);
                 }
 
@@ -285,10 +279,12 @@ class QuizController extends Controller
                     'duration_seconds' => null,
                 ]);
 
+                $recommendationWarning = null;
                 try {
                     app(\App\Services\LearningRecommendationService::class)
                         ->generateFromQuizAttempt($attempt);
                 } catch (\Throwable $e) {
+                    $recommendationWarning = 'Assessment saved; topic recommendations unavailable because mappings/evidence could not be verified. Contact the professor.';
                     \Log::error('Recommendation generation failed', [
                         'quiz_attempt_id' => $attempt->id,
                         'message' => $e->getMessage(),
@@ -299,6 +295,7 @@ class QuizController extends Controller
                 return response()->json([
                     'success' => true,
                     'score' => $score,           // points earned
+                    'recommendation_warning' => $recommendationWarning,
                     'total' => $totalPoints,     // ← points possible, not question count
                 ]);
             });
@@ -414,6 +411,8 @@ class QuizController extends Controller
                 'type' => $q->type,
                 'text' => $q->question_text,
                 'points' => $q->points,
+                'learning_topic_id' => $q->learning_topic_id,
+                'learning_topic_id' => $q->learning_topic_id,
                 'options' => $q->options->pluck('option_text')->values()->all(),
             ];
 
@@ -433,7 +432,8 @@ class QuizController extends Controller
             return $base;
         });
 
-        return view('professor.quizzes.edit', compact('quiz', 'initialQuestions', 'hasAttempts', 'learningTopics'));
+        $questionTopics = \Illuminate\Support\Facades\Schema::hasColumn('learning_topics', 'subject_key') ? app(\App\Services\QuestionTopicPersonalizationService::class)->editorTopics($quiz->labSession) : collect();
+        return view('professor.quizzes.edit', compact('questionTopics', 'quiz', 'initialQuestions', 'hasAttempts', 'learningTopics'));
     }
 
     public function update(Request $request, $id)
@@ -446,6 +446,7 @@ class QuizController extends Controller
             'questions.*.text' => 'required|string',
             'questions.*.type' => 'required|string',
             'questions.*.points' => 'required|integer|min:1',
+            'questions.*.learning_topic_id' => 'nullable|integer|exists:learning_topics,id',
             'published_at' => 'nullable|date',
             'expires_at' => 'nullable|date|after_or_equal:published_at',
         ]);
@@ -453,6 +454,7 @@ class QuizController extends Controller
         $quiz = Quiz::with('labSession')->findOrFail($id);
         abort_unless((int) $quiz->labSession->faculty_id === (int) auth()->id(), 403);
         $learningTopic = LearningTopic::find($request->learning_topic_id);
+        $this->validateQuestionTopics($request->input('questions', []), isset($session) ? $session : $quiz->labSession);
 
         if ($quiz->attempts()->exists()) {
             $message = 'This quiz already has student attempts and can no longer be edited, to keep past scores intact. Delete the quiz and create a new one if changes are needed.';
@@ -488,9 +490,10 @@ class QuizController extends Controller
                 $quiz->questions()->delete();
 
                 // 3. Re-populate the questions & choices payload
-                foreach ($request->questions as $qData) {
+                foreach ($request->questions as $questionIndex => $qData) {
                     $question = $quiz->questions()->create([
-                        'question_text' => $qData['text'],
+                        ...$this->questionMetadata($qData, (int) $questionIndex + 1),
+                    'question_text' => $qData['text'],
                         'points' => $qData['points'],
                         'type' => $qData['type'],
                     ]);
@@ -614,6 +617,20 @@ class QuizController extends Controller
             'log_type' => 'professor_activity',
             'content' => $content,
         ]);
+    }
+
+    private function validateQuestionTopics(array $rows, LabSession $class): void
+    {
+        foreach ($rows as $row) if (!empty($row['learning_topic_id'])) {
+            abort_unless(\Illuminate\Support\Facades\Schema::hasColumn('questions', 'learning_topic_id'), 503, 'Question-topic migration is required.');
+            app(\App\Services\QuestionTopicPersonalizationService::class)->assertTopic((int) $row['learning_topic_id'], $class);
+        }
+    }
+    private function questionMetadata(array $row, int $number): array
+    {
+        if (!\Illuminate\Support\Facades\Schema::hasColumn('questions', 'learning_topic_id')) return [];
+        return ['learning_topic_id' => ($row['learning_topic_id'] ?? null) ?: null, 'original_number' => $number,
+            'research_item_key' => hash('sha256', json_encode([$number, $row['text'], $row['points'], $row['options'] ?? [], $row['correct_option'] ?? null, $row['correct_options'] ?? [], $row['answer'] ?? null], JSON_THROW_ON_ERROR))];
     }
 
 }

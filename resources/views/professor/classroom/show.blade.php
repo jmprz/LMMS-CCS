@@ -139,6 +139,10 @@
                                 {{ $session->subject_name }} |
                                 {{ $session->program }} - {{ $session->year_level }}{{ $session->section }}
                             </h1>
+                            @if(app()->environment('local') && in_array(request()->ip(), ['127.0.0.1', '::1'], true))
+                                <a class="inline-block text-sm font-bold text-green-800 underline" href="{{ route('research-ml.classroom', $session) }}">Academic Risk Monitoring</a>
+@foreach($session->researchGroups as $researchGroup)<a class="ml-3 inline-block text-sm font-bold text-blue-800 underline" href="{{ route('experiment-statistics.show', $researchGroup->research_experiment_id) }}">Experiment Results</a>@endforeach
+                            @endif
                         </div>
 
                         <div class="flex flex-wrap gap-2 mt-4">

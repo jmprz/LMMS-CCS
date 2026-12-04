@@ -39,7 +39,12 @@ class StudentClassController extends Controller
             $q->where('user_id', $user->id)->whereNull('grade');
         })->with('labSession.faculty')->latest()->get();
 
-        return view('student.dashboard', compact('joinedClasses', 'activeSessions', 'pendingTasks'));
+        // Saved local monitoring only; no Python execution or collection changes.
+        $riskSupport = null;
+        if (app()->environment('local') && in_array(request()->ip(), ['127.0.0.1', '::1'], true)) {
+            $riskSupport = app(\App\Services\LocalRiskMonitoringService::class)->studentDashboard($user, request()->integer('risk_class'));
+        }
+        return view('student.dashboard', compact('joinedClasses', 'activeSessions', 'pendingTasks', 'riskSupport'));
     }
 
     public function markPresent(\Illuminate\Http\Request $request, \App\Models\LabSession $labSession, AttendanceSessionService $attendance)

@@ -14,6 +14,7 @@ class LearningTopic extends Model
         'slug',
         'description',
         'created_by',
+        'subject_key',
     ];
 
     public function resources(): BelongsToMany

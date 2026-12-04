@@ -11,7 +11,7 @@ class QuizAttemptDetail extends Model
         'question_id', 
         'is_correct',
         'points_earned', 
-        'points_possible'
+        'points_possible', 'answered', 'learning_topic_id_snapshot', 'research_item_key_snapshot', 'original_number_snapshot'
     ];
 
     public function attempt()

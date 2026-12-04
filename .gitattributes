@@ -1,5 +1,8 @@
 * text=auto eol=lf
 
+# ML manifests hash exact file bytes; do not normalize research data or source.
+/ml/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+
 *.blade.php diff=html
 *.css diff=css
 *.html diff=html

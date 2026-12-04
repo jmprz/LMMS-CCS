@@ -1,313 +1,188 @@
 <?php
-
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\LabSession;
-use App\Models\LearningRecommendation;
-use App\Models\LearningTopic;
-use App\Models\Quiz;
-use App\Models\QuizAttempt;
-use App\Models\QuizAttemptDetail;
-use App\Models\ResearchAssessment;
-use App\Models\ResearchExperiment;
-use App\Models\ResearchGroup;
+use App\Models\{LearningTopic,ResearchExperiment};
+use App\Services\{DockerExamImporter,LocalSimulationPortal,RosterQuizSimulation};
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class LocalQuizSimulatorController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request, LocalSimulationPortal $portal)
     {
-        $this->guardLocal();
-
-        $experiments = ResearchExperiment::query()
-            ->with(['groups.labSession.faculty', 'groups.participants'])
-            ->latest()
-            ->get();
-
-        $topics = LearningTopic::query()->orderBy('name')->get();
-
-        $recentPairs = Quiz::query()
-            ->with(['labSession.faculty', 'learningTopic'])
-            ->where('title', 'like', '[LOCAL TEST] %')
-            ->latest()
-            ->take(20)
-            ->get()
-            ->groupBy(fn (Quiz $quiz) => preg_replace('/ \[Section .*\]$/', '', $quiz->title));
-
-        return view('admin.local-quiz-simulator.index', compact('experiments', 'topics', 'recentPairs'));
+        $portal->guard();
+        $experiments=ResearchExperiment::with(['groups.labSession'=>fn($q)=>$q->withCount('students')])->latest()->get();
+        $topics=LearningTopic::with('creator:id,role')->orderBy('name')->get(\Illuminate\Support\Facades\Schema::hasColumn('learning_topics','subject_key')?['id','name','subject_key','created_by']:['id','name','created_by']);
+        return response()->view('admin.local-quiz-simulator.index',['experiments'=>$experiments,'topics'=>$topics,'history'=>array_merge(app(RosterQuizSimulation::class)->history(),$portal->history(),app(\App\Services\ArchivedSimulationReport::class)->history()),'preview'=>$request->session()->get('simulation_preview')])->header('Cache-Control','private, no-store');
     }
-
-    public function store(Request $request)
+    public function import(Request $request, LocalSimulationPortal $portal, DockerExamImporter $parser)
     {
-        $this->guardLocal();
-
-        $validated = $request->validate([
-            'experiment_id' => ['required', Rule::exists('research_experiments', 'id')],
-            'group_ids' => ['required', 'array', 'size:2'],
-            'group_ids.*' => ['required', 'integer', Rule::exists('research_groups', 'id')],
-            'title' => ['required', 'string', 'max:180'],
-            'learning_topic_id' => ['required', 'integer', Rule::exists('learning_topics', 'id')],
-            'time_limit' => ['required', 'integer', 'min:1', 'max:240'],
-            'assessment_type' => ['required', Rule::in(['pretest', 'posttest'])],
-            'questions' => ['required', 'array', 'min:1', 'max:100'],
-            'questions.*.text' => ['required', 'string', 'max:2000'],
-            'questions.*.type' => ['required', Rule::in(['multiple', 'true_false', 'select_all'])],
-            'questions.*.points' => ['required', 'integer', 'min:1', 'max:100'],
-            'questions.*.options' => ['required', 'array', 'min:2', 'max:8'],
-            'questions.*.options.*' => ['required', 'string', 'max:1000'],
-            'questions.*.correct_option' => ['nullable'],
-            'questions.*.correct_options' => ['nullable', 'array'],
+        $portal->guard();$request->validate(['examination'=>['required','file','mimes:txt','max:1024'],'points'=>['required','integer','between:1,100']]);
+        try{$exam=$parser->parse($request->file('examination')->getRealPath(),$request->integer('points'),null);}
+        catch(\InvalidArgumentException $e){throw ValidationException::withMessages(['examination'=>$e->getMessage()]);}
+        $request->session()->put('simulation_upload_source',['filename'=>basename($request->file('examination')->getClientOriginalName()),'sha256'=>$exam['source_sha256'],'normalized_sha256'=>app(\App\Services\SimulationExamSpecification::class)->exam(array_map(fn($q)=>['text'=>$q['text'],'points'=>$q['points'],'type'=>'multiple','options'=>array_values($q['options']),'answers'=>[$q['answer']]],$exam['questions']),'quiz-level-composite')['content_sha256']]);
+        return response()->json(['filename'=>basename($request->file('examination')->getClientOriginalName()),'question_count'=>$exam['question_count'],'choice_count'=>$exam['choice_count'],'correct_count'=>$exam['correct_count'],'total_points'=>$exam['total_points'],
+            'source_sha256'=>$exam['source_sha256'],'warnings'=>['Preview only: no database records created. Answer keys remain administrator-only.'],
+            'questions'=>array_map(fn($q)=>['text'=>$q['text'],'type'=>'multiple','points'=>$q['points'],'options'=>array_values($q['options']),'answers'=>[$q['answer']],'topic'=>''],$exam['questions'])])->header('Cache-Control','private, no-store');
+    }
+    public function preview(Request $request, LocalSimulationPortal $portal)
+    {
+        $portal->guard();
+        // A new submission must never leave an older examination's confirmation usable.
+        $request->session()->forget('simulation_preview');
+        if (!$request->has('engine')) $request->merge(['engine'=>RosterQuizSimulation::ENGINE]);
+        if ($request->input('engine') === RosterQuizSimulation::ENGINE) {
+            // New file-only workflow always uses the enrolled roster and internal timing.
+            $request->merge(['count_mode'=>'reference','experimental_count'=>2,'control_count'=>2,'schedule_mode'=>'automatic','allow_new_topics'=>1,
+                'pretest_title'=>'Simulation Pre-test','posttest_title'=>'Simulation Post-test','time_limit'=>60]);
+        }
+        $input=$request->validate([
+            'engine'=>'sometimes|in:roster-reference-v1,isolated-legacy-v1',
+            'input_method'=>'required|in:manual,txt','experiment_id'=>'required|integer|exists:research_experiments,id','group_ids'=>'required|array|size:2','group_ids.*'=>'required|integer|distinct',
+            'purpose'=>'required|in:pretest,posttest,both','pretest_title'=>'required|string|max:160','posttest_title'=>'required|string|max:160',
+            'time_limit'=>'required|integer|between:1,240','seed'=>'required|integer|between:0,2147483647','count_mode'=>'required|in:reference,custom',
+            'experimental_count'=>'required|integer|between:2,100','control_count'=>'required|integer|between:2,100',
+            'topic_mode'=>'required|in:quiz-level-composite,question-level','payload'=>'required|string|max:500000',
+            'allow_new_topics'=>'nullable|boolean','missing_scenarios'=>'nullable|boolean','engagement_scenarios'=>'nullable|boolean',
+            'schedule_mode'=>'sometimes|in:automatic,manual',
+            'pretest_opens_at'=>'exclude_unless:schedule_mode,manual|nullable','pretest_closes_at'=>'exclude_unless:schedule_mode,manual|nullable','posttest_opens_at'=>'exclude_unless:schedule_mode,manual|nullable','posttest_closes_at'=>'exclude_unless:schedule_mode,manual|nullable',
         ]);
-
-        $experiment = ResearchExperiment::with('groups.labSession')->findOrFail($validated['experiment_id']);
-        $groups = ResearchGroup::with('labSession')
-            ->where('research_experiment_id', $experiment->id)
-            ->whereIn('id', $validated['group_ids'])
-            ->get();
-
-        if ($groups->count() !== 2) {
-            return back()->withErrors(['group_ids' => 'Choose exactly two groups that belong to the selected experiment.'])->withInput();
+        try{$payload=json_decode($input['payload'],true,32,JSON_THROW_ON_ERROR);}catch(\Throwable){throw ValidationException::withMessages(['payload'=>'Invalid examination JSON.']);}
+        if(!is_array($payload)||!is_array($payload['questions']??null)||!is_array($payload['ranges']??[]))throw ValidationException::withMessages(['payload'=>'An examination and valid ranges are required.']);
+        $spec=$portal->specification($input+['questions'=>$payload['questions'],'ranges'=>$payload['ranges']??[]]);
+        if (($input['engine']??null) === RosterQuizSimulation::ENGINE) {
+            $spec=app(RosterQuizSimulation::class)->bind($spec);
+            $spec['warnings']=['SIMULATION — NOT RESEARCH DATA. Existing enrolled students are references only. No accounts, classes, assessments, consent or recommendations are written.',
+                'Responses and resource engagement are hypothetical. Research consent is not inferred from enrollment.'];
         }
-
-        $sessionA = $groups[0]->labSession;
-        $sessionB = $groups[1]->labSession;
-
-        if (!$sessionA || !$sessionB) {
-            return back()->withErrors(['group_ids' => 'One of the selected classes is no longer available.'])->withInput();
+        $spec['upload_source']=$input['input_method']==='txt'?$request->session()->get('simulation_upload_source'):null;
+        if($input['input_method']==='txt'&&!$spec['upload_source'])throw ValidationException::withMessages(['examination'=>'Validate the TXT upload before generating its preview.']);
+        if($spec['upload_source']){$spec['upload_source']['admin_edited']=$spec['upload_source']['normalized_sha256']!==$spec['exam']['content_sha256'];$spec['exam']['source_sha256']=$spec['upload_source']['sha256'];}
+        $token=bin2hex(random_bytes(24));$request->session()->put('simulation_preview',['token'=>$token,'specification'=>$spec]);
+        return redirect()->route('admin.local-quiz-simulator.index')->withInput($request->except(['payload','_token']))->with('success','Preview validated. Review the examination and selected roster before running.');
+    }
+    public function store(Request $request,LocalSimulationPortal $portal)
+    {
+        $portal->guard();$request->validate(['confirmation'=>'accepted','token'=>'required|string']);$preview=$request->session()->get('simulation_preview');
+        abort_unless($preview&&hash_equals($preview['token'],$request->input('token')),409,'Preview expired or already used.');
+        if (($preview['specification']['engine']??null) === RosterQuizSimulation::ENGINE) {
+            try { $run=app(RosterQuizSimulation::class)->run($preview['specification']); }
+            catch(ValidationException $e){throw $e;}
+            catch(\RuntimeException $e){return back()->withErrors(['simulation'=>$e->getMessage()]);}
+            $request->session()->forget('simulation_preview');
+            return redirect()->route('admin.local-quiz-simulator.results',$run)->with('success','Simulation completed. Genuine student records are unchanged.');
         }
-
-        if ($sessionA->faculty_id !== $sessionB->faculty_id || $sessionA->subject_name !== $sessionB->subject_name) {
-            return back()->withErrors([
-                'group_ids' => 'For this simulator, both classes must use the same professor and exact subject name.',
-            ])->withInput();
+        $spec=$portal->prepareForCreation($preview['specification']);
+        $request->session()->forget('simulation_preview');
+        try{$run=$portal->create($spec);}catch(\App\Services\SimulationExecutionFailure $e){
+            $request->session()->put('simulation_preview',['token'=>bin2hex(random_bytes(24)),'specification'=>$spec]);
+            return redirect()->route('admin.local-quiz-simulator.results',$e->diagnostic['run_id'])->withErrors(['simulation'=>$e->getMessage()]);
+        }catch(\RuntimeException $e){return back()->withErrors(['simulation'=>$e->getMessage()]);}
+        return redirect()->route('admin.local-quiz-simulator.results',$run)->with('success','Isolated draft assessments created. No attempts generated.');
+    }
+    public function simulate(Request $request,LocalSimulationPortal $portal,string $run='')
+    {
+        $portal->guard();abort_if(!$run,409,'Legacy simulation against enrolled genuine users is disabled. Use an isolated run.');
+        $request->validate(['confirmation'=>'accepted']);$folder=$portal->folder($run);$state=$this->state($folder);
+        abort_unless($state['state']==='prepared'&&$state['purpose']==='both',409,'Only a prepared paired pre/post run can simulate.');
+        try{$portal->execute($run,'run');}catch(\RuntimeException $e){return back()->withErrors(['simulation'=>$e->getMessage()]);}
+        return redirect()->route('admin.local-quiz-simulator.results',$run);
+    }
+    public function results(LocalSimulationPortal $portal,string $run)
+    {
+        if(str_starts_with($run,'roster-')){
+            $portal->guard();$service=app(RosterQuizSimulation::class);$folder=$service->folder($run);abort_unless(is_file($folder.'/state.json'),404);
+            $state=json_decode(file_get_contents($folder.'/state.json'),true,512,JSON_THROW_ON_ERROR);
+            $analytics=json_decode(file_get_contents($folder.'/analytics.json'),true,512,JSON_THROW_ON_ERROR);
+            $identities=$state['state']==='cleaned'?[]:$service->identities($run);
+            return response()->view('admin.local-quiz-simulator.roster-results',compact('run','state','analytics','identities'))->header('Cache-Control','private, no-store');
         }
-
-        $topic = LearningTopic::findOrFail($validated['learning_topic_id']);
-
-        $quizzes = DB::transaction(function () use ($validated, $groups, $topic, $experiment) {
-            $created = collect();
-
-            foreach ($groups as $group) {
-                $session = $group->labSession;
-                $sectionLabel = trim(($session->program ?? '') . ' ' . ($session->year_level ?? '') . ($session->section ?? ''));
-
-                $quiz = Quiz::create([
-                    'title' => '[LOCAL TEST] ' . $validated['title'] . ' [Section ' . $sectionLabel . ']',
-                    'topic' => $topic->name,
-                    'learning_topic_id' => $topic->id,
-                    'subject_id' => $session->id,
-                    'time_limit' => $validated['time_limit'],
-                    'published_at' => now(),
-                    'expires_at' => now()->addDays(7),
-                ]);
-
-                foreach ($validated['questions'] as $qData) {
-                    $question = $quiz->questions()->create([
-                        'question_text' => $qData['text'],
-                        'points' => $qData['points'],
-                        'type' => $qData['type'],
-                    ]);
-
-                    if ($qData['type'] === 'multiple') {
-                        foreach ($qData['options'] as $index => $text) {
-                            $question->options()->create([
-                                'option_text' => $text,
-                                'is_correct' => (string) $index === (string) ($qData['correct_option'] ?? ''),
-                            ]);
-                        }
-                    } elseif ($qData['type'] === 'true_false') {
-                        foreach ($qData['options'] as $text) {
-                            $question->options()->create([
-                                'option_text' => $text,
-                                'is_correct' => strtolower(trim($text)) === strtolower(trim((string) ($qData['correct_option'] ?? ''))),
-                            ]);
-                        }
-                    } else {
-                        $correctIndexes = array_map('strval', $qData['correct_options'] ?? []);
-                        foreach ($qData['options'] as $index => $text) {
-                            $question->options()->create([
-                                'option_text' => $text,
-                                'is_correct' => in_array((string) $index, $correctIndexes, true),
-                            ]);
-                        }
-                    }
-                }
-
-                ResearchAssessment::updateOrCreate(
-                    [
-                        'research_experiment_id' => $experiment->id,
-                        'quiz_id' => $quiz->id,
-                    ],
-                    [
-                        'assessment_type' => $validated['assessment_type'],
-                        'assessment_version' => 'LOCAL-SIM',
-                    ]
-                );
-
-                $created->push($quiz);
+        $portal->guard();$folder=$portal->folder($run);$state=$this->state($folder);
+        if(is_file($folder.'/failure.json'))$state['last_operation_failed']=true;
+        $spec=json_decode(file_get_contents($folder.'/specification.json'),true,512,JSON_THROW_ON_ERROR);
+        $schedule=array_intersect_key($spec['configuration'],array_flip(['schedule_mode','schedule_timezone',...\App\Services\SimulationSchedule::FIELDS]));
+        $file=$folder.(is_file($folder.'/analytics.simulated.json')?'/analytics.simulated.json':'/analytics.prepared.json');
+        $analytics=is_file($file)?json_decode(file_get_contents($file),true,512,JSON_THROW_ON_ERROR):null;
+        $diagnostic=is_file($folder.'/error.json')?json_decode(file_get_contents($folder.'/error.json'),true):null;
+        if(!$diagnostic&&!empty($state['last_operation_failed']))$diagnostic=['run_id'=>$run,'stage'=>'previous_execution','status'=>$state['state'],'description'=>'The previous worker did not record a detailed safe diagnostic.','corrective_action'=>'Review the private run diagnostic, then restore the configuration for a new isolated run.'];
+        return response()->view('admin.local-quiz-simulator.results',compact('state','analytics','run','schedule','diagnostic'))->header('Cache-Control','private, no-store');
+    }
+    public function export(LocalSimulationPortal $portal,string $run)
+    {
+        if(str_starts_with($run,'roster-')){
+            $portal->guard();$folder=app(RosterQuizSimulation::class)->folder($run);abort_unless(is_file($folder.'/state.json'),404);
+            // ZIP lives inside the run; no system temp or SQLite worker is needed.
+            $zip=new \ZipArchive;$file=$folder.'/statistics.zip';
+            if(!is_file($file)){
+                $handle=fopen($folder.'/export.lock','c');abort_unless($handle&&flock($handle,LOCK_EX),409);
+                try{if(!is_file($file)){
+                    if($zip->open($file.'.tmp',\ZipArchive::CREATE|\ZipArchive::OVERWRITE)!==true)abort(500,'Cannot prepare simulation export.');
+                    foreach(['participant_scores.csv','assessment_scores_long.csv','item_responses.csv','topic_scores.csv','recommendation_engagement.csv','group_summary.csv','participation_status.csv','data_dictionary.csv','metadata.json'] as $name)$zip->addFile($folder.'/'.$name,$name);
+                    $zip->close();rename($file.'.tmp',$file);
+                }}finally{flock($handle,LOCK_UN);fclose($handle);}
             }
-
-            return $created;
-        });
-
-        return redirect()
-            ->route('admin.local-quiz-simulator.index', ['quiz_ids' => $quizzes->pluck('id')->implode(',')])
-            ->with('success', 'Local test quiz created for both sections and mapped to the experiment.');
-    }
-
-    public function simulate(Request $request)
-    {
-        $this->guardLocal();
-
-        $validated = $request->validate([
-            'quiz_ids' => ['required', 'array', 'size:2'],
-            'quiz_ids.*' => ['required', 'integer', Rule::exists('quizzes', 'id')],
-            'performance_mode' => ['required', Rule::in(['random_answers', 'mixed', 'mostly_low', 'mostly_high'])],
-            'replace_existing' => ['nullable', 'boolean'],
-        ]);
-
-        $quizzes = Quiz::with(['questions.options', 'labSession.students', 'learningTopic'])
-            ->whereIn('id', $validated['quiz_ids'])
-            ->get();
-
-        if ($quizzes->count() !== 2 || $quizzes->contains(fn (Quiz $q) => !str_starts_with($q->title, '[LOCAL TEST] '))) {
-            return back()->withErrors(['quiz_ids' => 'Only paired quizzes created by the local simulator may be simulated.']);
+            return response()->download($file,'SIMULATION-'.$run.'-statistics.zip',['Cache-Control'=>'private, no-store']);
         }
-
-        $createdAttempts = 0;
-        $skippedAttempts = 0;
-        $recommendationsBefore = LearningRecommendation::count();
-
-        foreach ($quizzes as $quiz) {
-            $students = $quiz->labSession?->students ?? collect();
-
-            foreach ($students as $student) {
-                $existing = QuizAttempt::where('quiz_id', $quiz->id)
-                    ->where('user_id', $student->id)
-                    ->first();
-
-                if ($existing && empty($validated['replace_existing'])) {
-                    $skippedAttempts++;
-                    continue;
-                }
-
-                DB::transaction(function () use ($quiz, $student, $existing, $validated, &$createdAttempts) {
-                    if ($existing) {
-                        LearningRecommendation::where('quiz_attempt_id', $existing->id)->delete();
-                        $existing->details()->delete();
-                        $existing->delete();
-                    }
-
-                    $studentProbability = $this->studentCorrectProbability($validated['performance_mode']);
-                    $totalPoints = (float) $quiz->questions->sum('points');
-                    $score = 0.0;
-                    $details = [];
-
-                    foreach ($quiz->questions as $question) {
-                        $isCorrect = $validated['performance_mode'] === 'random_answers'
-                            ? $this->naturalRandomCorrect($question)
-                            : $this->roll($studentProbability);
-
-                        $pointsPossible = (float) $question->points;
-                        $pointsEarned = $isCorrect ? $pointsPossible : 0.0;
-                        $score += $pointsEarned;
-
-                        $details[] = [
-                            'question_id' => $question->id,
-                            'is_correct' => $isCorrect,
-                            'points_earned' => $pointsEarned,
-                            'points_possible' => $pointsPossible,
-                        ];
-                    }
-
-                    $attempt = QuizAttempt::create([
-                        'user_id' => $student->id,
-                        'quiz_id' => $quiz->id,
-                        'score' => $score,
-                        'total_questions' => $quiz->questions->count(),
-                        'total_points' => $totalPoints,
-                        'time_spent' => random_int(120, max(121, $quiz->time_limit * 60)),
-                        'is_simulated' => true,
-                    ]);
-
-                    foreach ($details as $detail) {
-                        QuizAttemptDetail::create($detail + ['quiz_attempt_id' => $attempt->id]);
-                    }
-
-                    // Exercise the real recommendation pipeline, if installed.
-                    if (class_exists(\App\Services\LearningRecommendationService::class)) {
-                        app(\App\Services\LearningRecommendationService::class)->generateFromQuizAttempt($attempt);
-                    }
-
-                    $createdAttempts++;
-                });
-            }
+        $portal->guard();$folder=$portal->folder($run);$this->state($folder);$file=$folder.(is_file($folder.'/statistics.simulated.zip')?'/statistics.simulated.zip':'/statistics.prepared.zip');abort_unless(is_file($file),404);
+        return response()->download($file,'SIMULATION-'.$run.'-statistics.zip',['Cache-Control'=>'private, no-store']);
+    }
+    public function archive(LocalSimulationPortal $portal,string $archive)
+    {
+        $portal->guard();$analytics=app(\App\Services\ArchivedSimulationReport::class)->read($archive);
+        $state=['state'=>'archived','question_count'=>'Historical','counts'=>array_column($analytics['group_summary'],'assigned'),'purpose'=>'saved evidence'];$run=$archive;
+        $exportUrl=route('admin.local-quiz-simulator.archive-export',$archive);
+        return response()->view('admin.local-quiz-simulator.results',compact('state','analytics','run','exportUrl'))->header('Cache-Control','private, no-store');
+    }
+    public function archiveExport(LocalSimulationPortal $portal,string $archive)
+    {
+        $portal->guard();$service=app(\App\Services\ArchivedSimulationReport::class);$service->read($archive);$folder=$service->folder($archive);
+        $tmp=tempnam(sys_get_temp_dir(),'lmms-archive-');$zip=new \ZipArchive;if($zip->open($tmp,\ZipArchive::OVERWRITE)!==true){@unlink($tmp);abort(500);}
+        foreach([...$service::TABLES,'metadata'] as $name){$file=$name.($name==='metadata'?'.json':'.csv');$zip->addFile($folder.'/'.$file,$file);}$zip->close();
+        return response()->download($tmp,'SIMULATION-'.$archive.'.zip',['Cache-Control'=>'private, no-store'])->deleteFileAfterSend(true);
+    }
+    public function restore(Request $request,LocalSimulationPortal $portal,string $run)
+    {
+        $portal->guard();$folder=$portal->folder($run);$state=$this->state($folder);
+        abort_unless(in_array($state['state'],['setup_failed','prepared'],true)&&is_file($folder.'/failure.json'),409,'Only a failed run may be restored for review.');
+        $spec=json_decode(file_get_contents($folder.'/specification.json'),true,512,JSON_THROW_ON_ERROR);$cfg=$spec['configuration'];
+        $input=['experiment_id'=>$spec['reference']['experiment_id'],'group_ids'=>$spec['reference']['group_ids'],'input_method'=>empty($spec['upload_source'])?'manual':'txt',
+            'topic_mode'=>$cfg['topic_mode'],'schedule_mode'=>$cfg['schedule_mode']??'manual','count_mode'=>'custom','experimental_count'=>$cfg['students_per_group']['experimental'],'control_count'=>$cfg['students_per_group']['control'],
+            'purpose'=>$cfg['purpose'],'time_limit'=>$cfg['time_limit'],'seed'=>$cfg['seed'],'pretest_title'=>$cfg['pretest_title'],'posttest_title'=>$cfg['posttest_title'],
+            'missing_scenarios'=>$cfg['missing_scenarios']?1:0,'engagement_scenarios'=>$cfg['engagement_scenarios']?1:0];
+        foreach(\App\Services\SimulationSchedule::FIELDS as $field)$input[$field]=\Illuminate\Support\Carbon::parse($cfg[$field])->format('Y-m-d\TH:i');
+        $input['payload']=json_encode(['questions'=>array_map(fn($q)=>[...$q,'options'=>array_values($q['options']),'topic'=>$spec['exam']['topics'][$q['number']]??''],$spec['exam']['questions']),'ranges'=>[]],JSON_THROW_ON_ERROR);
+        $request->session()->forget('simulation_preview');
+        if(!empty($spec['upload_source']))$request->session()->put('simulation_upload_source',$spec['upload_source']);
+        return redirect()->route('admin.local-quiz-simulator.index')->withInput($input)->with('success','Saved configuration restored. Review topic/resource coverage and preview a new isolated run; the failed run is preserved.');
+    }
+    public function cleanupPreview(Request $request,LocalSimulationPortal $portal,string $run)
+    {
+        if(str_starts_with($run,'roster-')){
+            $portal->guard();$folder=app(RosterQuizSimulation::class)->folder($run);abort_unless(is_file($folder.'/state.json'),404);
+            $request->session()->put('cleanup_'.$run,true);
+            return back()->with('cleanup_preview',['operation'=>'Remove this run\'s private roster linkage only. Pseudonymous simulation reports and all genuine records are retained.']);
         }
-
-        $recommendationsCreated = max(0, LearningRecommendation::count() - $recommendationsBefore);
-
-        return back()->with('success', "Simulation complete: {$createdAttempts} synthetic attempts created, {$skippedAttempts} skipped, {$recommendationsCreated} recommendations generated.");
+        $portal->guard();$folder=$portal->folder($run);$this->state($folder);$portal->execute($run,'cleanup-preview');
+        $preview=json_decode(file_get_contents($folder.'/cleanup-preview.json'),true,512,JSON_THROW_ON_ERROR);$request->session()->put('cleanup_'.$run,hash('sha256',json_encode($preview)));
+        return back()->with('cleanup_preview',$preview);
     }
-
-    public function reset(Request $request)
+    public function cleanup(Request $request,LocalSimulationPortal $portal,string $run)
     {
-        $this->guardLocal();
-
-        $validated = $request->validate([
-            'quiz_ids' => ['required', 'array', 'size:2'],
-            'quiz_ids.*' => ['required', 'integer', Rule::exists('quizzes', 'id')],
-        ]);
-
-        $attempts = QuizAttempt::whereIn('quiz_id', $validated['quiz_ids'])
-            ->where('is_simulated', true)
-            ->get();
-
-        DB::transaction(function () use ($attempts) {
-            $ids = $attempts->pluck('id');
-            LearningRecommendation::whereIn('quiz_attempt_id', $ids)->delete();
-            QuizAttemptDetail::whereIn('quiz_attempt_id', $ids)->delete();
-            QuizAttempt::whereIn('id', $ids)->delete();
-        });
-
-        return back()->with('success', 'Synthetic attempts and their generated recommendations were removed. The test quizzes were kept.');
+        if(str_starts_with($run,'roster-')){
+            $portal->guard();$request->validate(['confirmation'=>'accepted','run_confirmation'=>'required|string']);
+            abort_unless($request->input('run_confirmation')===$run&&$request->session()->pull('cleanup_'.$run),409,'Preview cleanup and enter the exact run identifier first.');
+            app(RosterQuizSimulation::class)->clean($run);
+            return redirect()->route('admin.local-quiz-simulator.results',$run)->with('success','Private roster linkage removed. Pseudonymous simulated reports retained.');
+        }
+        $portal->guard();$request->validate(['confirmation'=>'accepted','run_confirmation'=>'required|string']);abort_unless($request->input('run_confirmation')===$run&&$request->session()->pull('cleanup_'.$run),409,'Preview cleanup and enter the exact run identifier first.');
+        $portal->execute($run,'cleanup');return redirect()->route('admin.local-quiz-simulator.index')->with('success','Only the selected synthetic run was cleaned. Its statistical report remains in history.');
     }
-
-    private function guardLocal(): void
-    {
-        abort_unless(app()->environment(['local', 'testing']), 404);
-        abort_unless(auth()->check() && auth()->user()->role === 'admin', 403);
-    }
-
-    private function studentCorrectProbability(string $mode): float
-    {
-        return match ($mode) {
-            'mostly_low' => random_int(25, 55) / 100,
-            'mostly_high' => random_int(75, 95) / 100,
-            'mixed' => random_int(30, 95) / 100,
-            default => 0.25,
-        };
-    }
-
-    private function naturalRandomCorrect($question): bool
-    {
-        $optionCount = max(1, $question->options->count());
-
-        $probability = match ($question->type) {
-            'true_false' => 0.50,
-            'multiple' => 1 / $optionCount,
-            'select_all' => 1 / (2 ** min($optionCount, 12)),
-            default => 0.10,
-        };
-
-        return $this->roll($probability);
-    }
-
-    private function roll(float $probability): bool
-    {
-        $probability = max(0, min(1, $probability));
-        return random_int(1, 10000) <= (int) round($probability * 10000);
+    public function reset(Request $request,LocalSimulationPortal $portal){$portal->guard();abort(409,'Legacy reset is disabled. Use run-specific cleanup with preview.');}
+    private function state(string $folder): array {
+        if(is_file($folder.'/state.json'))return json_decode(file_get_contents($folder.'/state.json'),true,512,JSON_THROW_ON_ERROR);
+        abort_unless(is_file($folder.'/failure.json')&&is_file($folder.'/specification.json'),404);
+        $spec=json_decode(file_get_contents($folder.'/specification.json'),true,512,JSON_THROW_ON_ERROR);
+        return ['run_id'=>basename($folder),'state'=>'setup_failed','purpose'=>$spec['configuration']['purpose'],'question_count'=>$spec['exam']['question_count'],'counts'=>$spec['configuration']['students_per_group']];
     }
 }

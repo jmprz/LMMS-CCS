@@ -163,6 +163,7 @@ class LearningTopicController extends Controller
             'name' => ['required', 'string', 'max:191',
                 Rule::unique('learning_topics', 'name')->ignore($learningTopic?->id)],
             'description' => ['nullable', 'string', 'max:3000'],
+            'subject_key' => ['nullable', 'string', 'max:255', 'regex:/^[A-Z0-9_]+$/'],
         ]);
     }
 
@@ -191,6 +192,7 @@ class LearningTopicController extends Controller
             'name' => trim($validated['name']),
             'slug' => $slug,
             'description' => $validated['description'] ?? null,
+            ...(Schema::hasColumn('learning_topics', 'subject_key') && array_key_exists('subject_key', $validated) ? ['subject_key' => $validated['subject_key']] : []),
             'created_by' => auth()->id(),
         ]);
         return redirect()->route('admin.learning-topics.index')
@@ -199,12 +201,16 @@ class LearningTopicController extends Controller
 
     public function update(Request $request, LearningTopic $learningTopic)
     {
+        if (Schema::hasColumn('questions', 'learning_topic_id') && DB::table('questions')->join('quiz_attempt_details','quiz_attempt_details.question_id','=','questions.id')->where('questions.learning_topic_id',$learningTopic->id)->exists()) {
+            throw ValidationException::withMessages(['name'=>'This question topic has historical attempt evidence and is locked. Create a new topic instead.']);
+        }
         $validated = $this->validatedTopic($request, $learningTopic);
         $slug = $this->topicSlug($validated['name'], $learningTopic);
         $learningTopic->update([
             'name' => trim($validated['name']),
             'slug' => $slug,
             'description' => $validated['description'] ?? null,
+            ...(Schema::hasColumn('learning_topics', 'subject_key') && array_key_exists('subject_key', $validated) ? ['subject_key' => $validated['subject_key']] : []),
         ]);
         return redirect()->route('admin.learning-topics.index', $request->only(['search', 'usage', 'sort', 'page']))
             ->with('success', 'Learning topic updated. Existing quiz records and resource tags were preserved.');
@@ -222,7 +228,7 @@ class LearningTopicController extends Controller
             $linkedRecommendations = $this->hasRecommendationTags()
                 && DB::table('learning_recommendations')->where('learning_topic_id', $topic->id)->exists();
 
-            if ($linkedResources || $linkedMaterials || $linkedQuizzes || $linkedRecommendations) {
+            if ($linkedResources || $linkedMaterials || $linkedQuizzes || $linkedRecommendations || (Schema::hasColumn('questions','learning_topic_id') && DB::table('questions')->where('learning_topic_id',$topic->id)->exists())) {
                 throw ValidationException::withMessages([
                     'delete' => 'This topic is already used by a resource, classroom material, quiz, or recommendation. It cannot be deleted because that would break existing records.',
                 ]);

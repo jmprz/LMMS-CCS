@@ -56,6 +56,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         })->name('dashboard');
 
         Route::post('student/log-behavior', [StudentClassController::class, 'logBehavior']);
+        require __DIR__.'/research_ml.php';
         Route::get('/official-outcomes/{classId}', [\App\Http\Controllers\OfficialOutcomeController::class, 'index'])->name('outcomes.index');
         Route::post('/official-outcomes/{classId}/preview', [\App\Http\Controllers\OfficialOutcomeController::class, 'preview'])->name('outcomes.preview');
         Route::post('/official-outcomes/{classId}/commit/{importId}', [\App\Http\Controllers\OfficialOutcomeController::class, 'commit'])->name('outcomes.commit');
@@ -372,6 +373,16 @@ Route::middleware(['auth', 'verified'])->group(function () {
                 Route::patch('/{experiment}/participants/{participant}/consent', 'consent')->name('participants.consent');
                 Route::delete('/{experiment}/participants/{participant}', 'removeParticipant')->name('participants.destroy');
             });
+            Route::get('/local-quiz-simulator/archives/{archive}', [LocalQuizSimulatorController::class,'archive'])->name('local-quiz-simulator.archive');
+            Route::get('/local-quiz-simulator/archives/{archive}/export', [LocalQuizSimulatorController::class,'archiveExport'])->name('local-quiz-simulator.archive-export');
+            Route::post('/local-quiz-simulator/import', [LocalQuizSimulatorController::class,'import'])->name('local-quiz-simulator.import');
+            Route::post('/local-quiz-simulator/preview', [LocalQuizSimulatorController::class,'preview'])->name('local-quiz-simulator.preview');
+            Route::post('/local-quiz-simulator/runs/{run}/restore', [LocalQuizSimulatorController::class,'restore'])->name('local-quiz-simulator.restore');
+            Route::get('/local-quiz-simulator/runs/{run}', [LocalQuizSimulatorController::class,'results'])->name('local-quiz-simulator.results');
+            Route::get('/local-quiz-simulator/runs/{run}/export', [LocalQuizSimulatorController::class,'export'])->name('local-quiz-simulator.export');
+            Route::post('/local-quiz-simulator/runs/{run}/simulate', [LocalQuizSimulatorController::class,'simulate'])->name('local-quiz-simulator.run');
+            Route::post('/local-quiz-simulator/runs/{run}/cleanup-preview', [LocalQuizSimulatorController::class,'cleanupPreview'])->name('local-quiz-simulator.cleanup-preview');
+            Route::delete('/local-quiz-simulator/runs/{run}', [LocalQuizSimulatorController::class,'cleanup'])->name('local-quiz-simulator.cleanup');
             Route::get('/local-quiz-simulator', [LocalQuizSimulatorController::class, 'index'])
                 ->name('local-quiz-simulator.index');
             Route::post('/local-quiz-simulator', [LocalQuizSimulatorController::class, 'store'])
@@ -394,3 +405,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 require __DIR__ . '/auth.php';
+
+// Shared read-only research results; explicit experiment ownership checked in controller.
+Route::middleware(['auth', 'verified', 'activated'])->group(function () {
+    Route::get('/experiment-statistics/{experiment}', [\App\Http\Controllers\ExperimentStatisticsController::class, 'show'])->name('experiment-statistics.show');
+    Route::get('/experiment-statistics/{experiment}/export', [\App\Http\Controllers\ExperimentStatisticsController::class, 'export'])->name('experiment-statistics.export');
+});

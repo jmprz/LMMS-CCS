@@ -55,11 +55,26 @@ class LearningRoadmapController extends Controller
             'topics' => $recommendations->pluck('learning_topic_id')->unique()->count(),
         ];
 
+        $topicWeaknesses = collect();
+        if ($accessAllowed && \Illuminate\Support\Facades\Schema::hasTable('quiz_topic_results')) {
+            // Roster access is checked by the same recommendation authorization policy.
+            $topicWeaknesses = DB::table('quiz_topic_results as tr')->join('quiz_attempts as qa','qa.id','=','tr.quiz_attempt_id')
+                ->join('quizzes as q','q.id','=','qa.quiz_id')->join('learning_topics as t','t.id','=','tr.learning_topic_id')
+                ->join('research_assessments as ra','ra.quiz_id','=','q.id')->join('research_experiments as exp','exp.id','=','ra.research_experiment_id')
+                ->join('research_groups as rg',function($j){$j->on('rg.research_experiment_id','=','exp.id')->on('rg.lab_session_id','=','q.subject_id');})
+                ->join('research_participants as rp',function($j){$j->on('rp.research_group_id','=','rg.id')->on('rp.user_id','=','qa.user_id');})
+                ->where('qa.user_id',$user->id)->where('tr.weak',true)->where('ra.assessment_type','pretest')->where('exp.status','active')
+                ->where('rg.group_type','experimental')->where('rg.recommendations_enabled',true)->where('rp.consent_status','consented')
+                ->whereNotNull('rp.consented_at')->whereColumn('rp.consented_at','<=','qa.created_at')
+                ->whereRaw('ROUND(100.0 * qa.score / NULLIF(qa.total_points,0),2) < exp.weak_topic_threshold')
+                ->select('t.name','tr.percentage','tr.learning_topic_id','tr.quiz_attempt_id')->get()->unique(fn($r)=>$r->quiz_attempt_id.':'.$r->learning_topic_id)
+                ->map(function($r)use($recommendations){$r->resource_available=$recommendations->contains(fn($rec)=>(int)$rec->quiz_attempt_id===(int)$r->quiz_attempt_id&&(int)$rec->learning_topic_id===(int)$r->learning_topic_id);return $r;});
+        }
         return view('student.learning-roadmap.index', compact(
             'joinedClasses',
             'recommendations',
             'stats',
-            'accessAllowed'
+            'accessAllowed', 'topicWeaknesses'
         ));
     }
 

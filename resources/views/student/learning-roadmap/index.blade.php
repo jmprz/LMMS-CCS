@@ -394,6 +394,10 @@
         </aside>
 
         <main class="flex-1 overflow-y-auto h-full p-6 md:p-10">
+                @if(isset($topicWeaknesses) && $topicWeaknesses->isNotEmpty())
+                <section class="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-5"><h2 class="font-bold text-amber-900">Topic review needs</h2><p class="text-sm text-amber-800">Rule-based quiz feedback, separate from ML academic risk.</p>
+                @foreach($topicWeaknesses as $weakness)<p class="mt-2 text-sm">{{ $weakness->name }} ? {{ number_format($weakness->percentage,1) }}% ? {{ $weakness->resource_available ? 'Learning resource recommended below' : 'Weak topic identified; no approved matching resource was recommended. Ask your professor.' }}</p>@endforeach</section>
+                @endif
            <!-- Mobile Header Toggle Bar -->
 <div class="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-gray-200 -mt-6 -mx-6 md:-mt-10 md:-mx-10 mb-6 flex-shrink-0">
     <div class="flex items-center gap-2">
